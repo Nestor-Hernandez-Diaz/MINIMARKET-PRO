@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POS - Caja 01</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['DM Sans', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            dark: '#1B2559',
+                            primary: '#4318FF',
+                            light: '#F4F7FE',
+                            gray: '#A3AED0',
+                            success: '#05CD99',
+                            warning: '#FFCE20',
+                            danger: '#EE5D50',
+                        }
+                    },
+                    animation: {
+                        'bounce-short': 'bounce 1s infinite 200ms',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #F4F7FE; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .product-card:active { transform: scale(0.98); }
+        
+        /* Animación Check */
+        .checkmark__circle { stroke-dasharray: 166; stroke-dashoffset: 166; stroke-width: 2; stroke-miterlimit: 10; stroke: #05CD99; fill: none; animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards; }
+        .checkmark { width: 56px; height: 56px; border-radius: 50%; display: block; stroke-width: 2; stroke: #fff; stroke-miterlimit: 10; margin: 10% auto; box-shadow: inset 0px 0px 0px #05CD99; animation: fill .4s ease-in-out .4s forwards, scale .3s ease-in-out .9s both; }
+        .checkmark__check { transform-origin: 50% 50%; stroke-dasharray: 48; stroke-dashoffset: 48; animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards; }
+        @keyframes stroke { 100% { stroke-dashoffset: 0; } }
+        @keyframes scale { 0%, 100% { transform: none; } 50% { transform: scale3d(1.1, 1.1, 1); } }
+        @keyframes fill { 100% { box-shadow: inset 0px 0px 0px 30px #05CD99; } }
+    </style>
+</head>
+<body class="h-screen flex flex-col overflow-hidden text-brand-dark">
+
+    <!-- HEADER POS -->
+    <header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-6 z-20 shadow-sm">
+        <div class="flex items-center gap-4">
+            <a href="index.html" class="p-2 rounded-lg hover:bg-gray-100 text-brand-gray transition-colors" title="Volver al Dashboard">
+                <i class="ph-bold ph-arrow-left text-xl"></i>
+            </a>
+            <div>
+                <h1 class="text-lg font-bold text-brand-dark leading-tight">Punto de Venta</h1>
+                <div class="flex items-center gap-2 text-xs">
+                    <span class="w-2 h-2 rounded-full bg-brand-success animate-pulse"></span>
+                    <span class="text-brand-gray font-medium">Caja 01 - Turno Mañana</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="flex items-center gap-3">
+            <div class="text-right hidden sm:block">
+                <p class="text-sm font-bold">Juan Soto</p>
+                <p class="text-xs text-brand-gray">Cajero</p>
+            </div>
+            <button class="px-4 py-2 bg-brand-danger/10 text-brand-danger rounded-lg text-xs font-bold hover:bg-brand-danger hover:text-white transition-colors flex items-center gap-2">
+                <i class="ph-bold ph-lock-key"></i> Cerrar Caja
+            </button>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="flex-1 flex overflow-hidden">
+
+        <!-- COLUMNA IZQUIERDA: CATÁLOGO (65%) -->
+        <div class="flex-1 flex flex-col bg-brand-light p-4 md:p-6 overflow-hidden relative">
+            
+            <!-- Buscador y Filtros -->
+            <div class="mb-6 space-y-4">
+                <div class="relative shadow-sm">
+                    <i class="ph-bold ph-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-brand-gray text-xl"></i>
+                    <input type="text" autofocus placeholder="Buscar por nombre o escanear código de barras (F2)..." 
+                           class="w-full h-14 pl-12 pr-4 rounded-2xl border-none outline-none text-lg font-medium shadow-sm focus:ring-2 focus:ring-brand-primary transition-all">
+                    <div class="absolute right-2 top-2 bg-gray-100 px-2 py-1 rounded-lg text-xs font-bold text-brand-gray border border-gray-200 hidden md:block">
+                        ENTER
+                    </div>
+                </div>
+
+                <!-- Tabs Categorías -->
+                <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+                    <button class="px-5 py-2 rounded-full bg-brand-primary text-white font-bold text-sm shadow-md whitespace-nowrap transition-transform active:scale-95">Todos</button>
+                    <button class="px-5 py-2 rounded-full bg-white text-brand-gray font-medium text-sm hover:bg-blue-50 hover:text-brand-dark transition-all whitespace-nowrap">🥤 Bebidas</button>
+                    <button class="px-5 py-2 rounded-full bg-white text-brand-gray font-medium text-sm hover:bg-blue-50 hover:text-brand-dark transition-all whitespace-nowrap">🍪 Snacks</button>
+                    <button class="px-5 py-2 rounded-full bg-white text-brand-gray font-medium text-sm hover:bg-blue-50 hover:text-brand-dark transition-all whitespace-nowrap">🧼 Limpieza</button>
+                    <button class="px-5 py-2 rounded-full bg-white text-brand-gray font-medium text-sm hover:bg-blue-50 hover:text-brand-dark transition-all whitespace-nowrap">🍞 Panadería</button>
+                </div>
+            </div>
+
+            <!-- Grid de Productos -->
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 overflow-y-auto pb-20 pr-2 custom-scrollbar content-start">
+                
+                <!-- Card 1 -->
+                <div class="product-card bg-white p-3 rounded-2xl shadow-sm border border-transparent hover:border-brand-primary cursor-pointer transition-all group relative">
+                    <div class="aspect-square bg-gray-50 rounded-xl mb-3 flex items-center justify-center relative overflow-hidden">
+                        <span class="text-4xl group-hover:scale-110 transition-transform">🥛</span>
+                        <span class="absolute top-1 right-1 bg-green-100 text-brand-success text-[10px] font-bold px-2 py-0.5 rounded-full">Stock: 45</span>
+                    </div>
+                    <h3 class="text-sm font-bold text-brand-dark leading-tight mb-1 line-clamp-2">Leche Gloria Azul</h3>
+                    <p class="text-lg font-bold text-brand-primary">S/ 5.20</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="product-card bg-white p-3 rounded-2xl shadow-sm border border-transparent hover:border-brand-primary cursor-pointer transition-all group relative">
+                    <div class="aspect-square bg-gray-50 rounded-xl mb-3 flex items-center justify-center relative overflow-hidden">
+                        <span class="text-4xl group-hover:scale-110 transition-transform">🍫</span>
+                        <span class="absolute top-1 right-1 bg-red-100 text-brand-danger text-[10px] font-bold px-2 py-0.5 rounded-full">¡Solo 2!</span>
+                    </div>
+                    <h3 class="text-sm font-bold text-brand-dark leading-tight mb-1 line-clamp-2">Sublime Clásico</h3>
+                    <p class="text-lg font-bold text-brand-primary">S/ 1.50</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="product-card bg-white p-3 rounded-2xl shadow-sm border border-transparent hover:border-brand-primary cursor-pointer transition-all group relative">
+                    <div class="aspect-square bg-gray-50 rounded-xl mb-3 flex items-center justify-center relative overflow-hidden">
+                        <span class="text-4xl group-hover:scale-110 transition-transform">🥤</span>
+                        <span class="absolute top-1 right-1 bg-green-100 text-brand-success text-[10px] font-bold px-2 py-0.5 rounded-full">Stock: 12</span>
+                    </div>
+                    <h3 class="text-sm font-bold text-brand-dark leading-tight mb-1 line-clamp-2">Coca Cola 500ml</h3>
+                    <p class="text-lg font-bold text-brand-primary">S/ 3.50</p>
+                </div>
+
+                 <!-- Card 4 -->
+                 <div class="product-card bg-white p-3 rounded-2xl shadow-sm border border-transparent hover:border-brand-primary cursor-pointer transition-all group relative">
+                    <div class="aspect-square bg-gray-50 rounded-xl mb-3 flex items-center justify-center relative overflow-hidden">
+                        <span class="text-4xl group-hover:scale-110 transition-transform">🍺</span>
+                        <span class="absolute top-1 right-1 bg-green-100 text-brand-success text-[10px] font-bold px-2 py-0.5 rounded-full">Stock: 50</span>
+                    </div>
+                    <h3 class="text-sm font-bold text-brand-dark leading-tight mb-1 line-clamp-2">Pilsen Callao</h3>
+                    <p class="text-lg font-bold text-brand-primary">S/ 6.00</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- COLUMNA DERECHA: TICKET VIRTUAL (35%) -->
+        <div class="w-full md:w-[400px] lg:w-[450px] bg-white border-l border-gray-200 flex flex-col shadow-2xl z-10">
+            
+            <!-- Cliente -->
+            <div class="p-4 border-b border-gray-100 bg-gray-50">
+                <div class="flex items-center justify-between mb-1">
+                    <label class="text-xs font-bold text-brand-gray uppercase">Cliente</label>
+                    <button class="text-brand-primary text-xs font-bold hover:underline">Editar</button>
+                </div>
+                <div class="flex items-center gap-3 bg-white p-2 rounded-xl border border-gray-200 cursor-pointer hover:border-brand-primary transition-colors">
+                    <div class="w-8 h-8 rounded-full bg-brand-light flex items-center justify-center text-brand-dark"><i class="ph-fill ph-user"></i></div>
+                    <div class="flex-1">
+                        <p class="text-sm font-bold text-brand-dark">Público General</p>
+                        <p class="text-[10px] text-brand-gray">DNI: 00000000</p>
+                    </div>
+                    <i class="ph-bold ph-caret-right text-brand-gray"></i>
+                </div>
+            </div>
+
+            <!-- Lista Ítems -->
+            <div class="flex-1 overflow-y-auto p-4 space-y-3">
+                <!-- Item 1 -->
+                <div class="flex items-center gap-3 group">
+                    <div class="w-8 h-8 rounded-lg bg-gray-100 flex items-center justify-center text-sm">🥛</div>
+                    <div class="flex-1">
+                        <p class="text-sm font-bold text-brand-dark leading-tight">Leche Gloria Azul</p>
+                        <p class="text-xs text-brand-gray">S/ 5.20 c/u</p>
+                    </div>
+                    <div class="flex items-center bg-brand-light rounded-lg h-8">
+                        <button class="w-8 h-full flex items-center justify-center text-brand-dark hover:bg-gray-200 rounded-l-lg font-bold">-</button>
+                        <span class="w-6 text-center text-sm font-bold">2</span>
+                        <button class="w-8 h-full flex items-center justify-center text-brand-dark hover:bg-gray-200 rounded-r-lg font-bold">+</button>
+                    </div>
+                    <p class="font-bold text-brand-dark text-sm w-14 text-right">10.40</p>
+                    <button class="text-brand-gray hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity px-1"><i class="ph-fill ph-trash"></i></button>
+                </div>
+                <!-- Item 2 -->
+                <div class="flex items-center gap-3 group">
+                    <div class="w-8 h-8 rounded-lg bg-gray-100 flex items-center justify-center text-sm">🍫</div>
+                    <div class="flex-1">
+                        <p class="text-sm font-bold text-brand-dark leading-tight">Sublime Clásico</p>
+                        <p class="text-xs text-brand-gray">S/ 1.50 c/u</p>
+                    </div>
+                    <div class="flex items-center bg-brand-light rounded-lg h-8">
+                        <button class="w-8 h-full flex items-center justify-center text-brand-dark hover:bg-gray-200 rounded-l-lg font-bold">-</button>
+                        <span class="w-6 text-center text-sm font-bold">1</span>
+                        <button class="w-8 h-full flex items-center justify-center text-brand-dark hover:bg-gray-200 rounded-r-lg font-bold">+</button>
+                    </div>
+                    <p class="font-bold text-brand-dark text-sm w-14 text-right">1.50</p>
+                    <button class="text-brand-gray hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity px-1"><i class="ph-fill ph-trash"></i></button>
+                </div>
+            </div>
+
+            <!-- Totales -->
+            <div class="bg-gray-50 p-6 border-t border-gray-200 space-y-3">
+                <div class="flex justify-between text-sm text-brand-gray">
+                    <span>Subtotal</span>
+                    <span>S/ 10.08</span>
+                </div>
+                <div class="flex justify-between text-sm text-brand-gray">
+                    <span>IGV (18%)</span>
+                    <span>S/ 1.82</span>
+                </div>
+                <div class="flex justify-between text-xl font-extrabold text-brand-dark pt-2 border-t border-gray-200">
+                    <span>Total</span>
+                    <span>S/ 11.90</span>
+                </div>
+                <button onclick="openPaymentModal()" class="w-full bg-brand-primary text-white py-4 rounded-xl font-bold text-lg shadow-lg shadow-blue-500/30 hover:bg-blue-700 transition-all active:scale-[0.98] flex items-center justify-center gap-2 mt-2">
+                    <i class="ph-bold ph-currency-circle-dollar text-2xl"></i>
+                    COBRAR (F1)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====================== MODAL 1: COBRO (SUNAT) ====================== -->
+    <div id="paymentModal" class="fixed inset-0 z-40 hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-brand-dark/80 backdrop-blur-sm transition-opacity" onclick="closePaymentModal()"></div>
+
+        <div class="flex min-h-full items-center justify-center p-4 text-center">
+            <div class="relative transform overflow-hidden rounded-2xl bg-white text-left shadow-2xl transition-all w-full max-w-4xl flex flex-col md:flex-row h-[600px]">
+                
+                <!-- Left: Pagos -->
+                <div class="w-full md:w-1/2 bg-gray-50 p-8 border-r border-gray-100 flex flex-col">
+                    <h3 class="text-xl font-bold text-brand-dark mb-6">Método de Pago</h3>
+                    <div class="grid grid-cols-2 gap-3 mb-6">
+                        <button class="p-4 rounded-xl bg-white border-2 border-brand-primary text-brand-primary font-bold shadow-sm flex flex-col items-center gap-2"><i class="ph-fill ph-money text-3xl"></i> Efectivo</button>
+                        <button class="p-4 rounded-xl bg-white border border-gray-200 text-brand-gray hover:border-gray-300 font-medium shadow-sm flex flex-col items-center gap-2 transition-colors"><i class="ph-fill ph-credit-card text-3xl"></i> Tarjeta</button>
+                        <button class="p-4 rounded-xl bg-white border border-gray-200 text-brand-gray hover:border-gray-300 font-medium shadow-sm flex flex-col items-center gap-2 transition-colors"><i class="ph-fill ph-qr-code text-3xl"></i> Yape</button>
+                        <button class="p-4 rounded-xl bg-white border border-gray-200 text-brand-gray hover:border-gray-300 font-medium shadow-sm flex flex-col items-center gap-2 transition-colors"><i class="ph-fill ph-scales text-3xl"></i> Mixto</button>
+                    </div>
+                    <div class="space-y-4 mt-auto">
+                        <div>
+                            <label class="block text-xs font-bold text-brand-gray uppercase mb-1">Monto Recibido</label>
+                            <div class="relative">
+                                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-brand-gray font-bold">S/</span>
+                                <input type="number" value="20.00" class="w-full h-14 pl-10 pr-4 text-2xl font-bold text-brand-dark bg-white border-2 border-gray-200 rounded-xl outline-none focus:border-brand-primary">
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center p-4 bg-green-50 rounded-xl border border-green-100">
+                            <span class="text-green-700 font-bold">Vuelto / Cambio</span>
+                            <span class="text-2xl font-extrabold text-green-600">S/ 8.10</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: SUNAT -->
+                <div class="w-full md:w-1/2 bg-white p-8 flex flex-col relative">
+                    <button onclick="closePaymentModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600"><i class="ph-bold ph-x text-2xl"></i></button>
+                    <div class="text-center mb-8">
+                        <p class="text-brand-gray text-sm font-medium uppercase tracking-wide">Total a Pagar</p>
+                        <h2 class="text-5xl font-extrabold text-brand-primary mt-2">S/ 11.90</h2>
+                    </div>
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-xs font-bold text-brand-dark mb-2">Tipo de Comprobante</label>
+                            <div class="flex bg-brand-light p-1 rounded-xl">
+                                <button class="flex-1 py-2 rounded-lg text-sm font-bold bg-white text-brand-dark shadow-sm transition-all">Boleta</button>
+                                <button class="flex-1 py-2 rounded-lg text-sm font-medium text-brand-gray hover:text-brand-dark transition-all">Factura</button>
+                                <button class="flex-1 py-2 rounded-lg text-sm font-medium text-brand-gray hover:text-brand-dark transition-all">Nota</button>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <label class="block text-xs font-bold text-brand-dark">Cliente (DNI / RUC)</label>
+                            <div class="flex gap-2">
+                                <input type="text" placeholder="DNI (8 dígitos)" class="flex-1 bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-brand-primary">
+                                <button class="bg-blue-50 text-brand-primary px-4 rounded-xl hover:bg-blue-100 transition-colors font-bold"><i class="ph-bold ph-magnifying-glass"></i></button>
+                            </div>
+                            <input type="text" placeholder="Nombre Cliente" disabled class="w-full bg-gray-100 border border-transparent rounded-xl px-4 py-3 text-gray-500 cursor-not-allowed" value="Público General">
+                        </div>
+                        <button onclick="processSale()" class="w-full bg-brand-primary text-white py-4 rounded-xl font-bold text-lg shadow-xl shadow-blue-500/30 hover:bg-blue-800 hover:scale-[1.02] transition-all mt-auto">
+                            CONFIRMAR PAGO
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====================== MODAL 2: ÉXITO (POST-VENTA) ====================== -->
+    <div id="successModal" class="fixed inset-0 z-50 hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-brand-dark/90 backdrop-blur-md transition-opacity"></div>
+
+        <div class="flex min-h-full items-center justify-center p-4 text-center">
+            <div class="relative transform overflow-hidden rounded-3xl bg-white text-center shadow-2xl transition-all w-full max-w-sm p-8">
+                
+                <!-- Animación Check -->
+                <div class="mb-6 flex justify-center">
+                    <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                        <circle class="checkmark__circle" cx="26" cy="26" r="25" fill="none"/>
+                        <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                    </svg>
+                </div>
+
+                <h3 class="text-2xl font-extrabold text-brand-dark mb-1">¡Venta Exitosa!</h3>
+                <p class="text-sm text-brand-gray mb-8">Comprobante <span class="font-bold text-brand-dark">B001-000458</span> generado correctamente.</p>
+
+                <div class="space-y-3">
+                    <button class="w-full bg-brand-primary text-white py-3.5 rounded-xl font-bold shadow-lg shadow-blue-500/20 hover:bg-blue-700 transition-colors flex items-center justify-center gap-2">
+                        <i class="ph-bold ph-printer text-xl"></i> Imprimir Ticket
+                    </button>
+                    
+                    <button class="w-full bg-green-50 text-green-600 py-3.5 rounded-xl font-bold border border-green-100 hover:bg-green-100 transition-colors flex items-center justify-center gap-2">
+                        <i class="ph-bold ph-whatsapp-logo text-xl"></i> Enviar por WhatsApp
+                    </button>
+
+                    <button onclick="resetSale()" class="w-full text-brand-gray py-3 rounded-xl font-bold hover:bg-gray-50 transition-colors text-sm mt-4">
+                        Nueva Venta (Esc)
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Referencias DOM
+        const paymentModal = document.getElementById('paymentModal');
+        const successModal = document.getElementById('successModal');
+
+        function openPaymentModal() {
+            paymentModal.classList.remove('hidden');
+        }
+
+        function closePaymentModal() {
+            paymentModal.classList.add('hidden');
+        }
+
+        // Simulación de proceso de venta
+        function processSale() {
+            // 1. Cerrar modal de pago
+            closePaymentModal();
+            
+            // 2. Simular loading (opcional) o mostrar éxito directo
+            successModal.classList.remove('hidden');
+            
+            // Aquí iría la llamada al Backend (API SUNAT)
+        }
+
+        function resetSale() {
+            successModal.classList.add('hidden');
+            // Aquí lógica para limpiar el carrito
+            alert("Listo para nueva venta. Carrito limpiado.");
+        }
+    </script>
+</body>
+</html>

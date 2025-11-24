@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="description" content="Gestión de listas de precios - Minimarket Pro">
+    <title>Listas de Precios - Minimarket Pro</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="../../../assets/img/favicon.svg">
+    
+    <!-- Fuente: DM Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+    
+    <!-- Iconos: Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web@2.0.3"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['DM Sans', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            dark: '#1B2559',
+                            primary: '#4318FF',
+                            light: '#F4F7FE',
+                            gray: '#A3AED0',
+                            success: '#05CD99',
+                            warning: '#FFCE20',
+                            danger: '#EE5D50',
+                        }
+                    },
+                    boxShadow: {
+                        'card': '0px 18px 40px rgba(112, 144, 176, 0.12)',
+                        'soft': '0px 4px 12px rgba(0, 0, 0, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
+    
+    <!-- Estilos Personalizados -->
+    <link rel="stylesheet" href="../../../css/styles.css">
+</head>
+<body class="antialiased bg-brand-light">
+
+    <div class="flex h-screen w-full">
+        
+        <!-- SIDEBAR -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-white transition-transform duration-300 transform -translate-x-full lg:translate-x-0 lg:static shadow-xl lg:shadow-none flex flex-col border-r border-gray-100">
+            
+            <!-- Logo -->
+            <div class="h-20 flex items-center justify-center border-b border-gray-50 px-6">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 bg-brand-primary rounded-xl flex items-center justify-center text-white shadow-lg shadow-blue-500/30">
+                        <i class="ph-fill ph-basket text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold tracking-tight text-brand-dark leading-none">
+                            MINIMARKET <span class="text-brand-primary">PRO</span>
+                        </h1>
+                        <p class="text-[10px] text-brand-gray font-semibold uppercase tracking-wide">SaaS Multi-tenant</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navegación -->
+            <nav class="flex-1 px-4 py-6 space-y-1 overflow-y-auto custom-scrollbar" id="sidebar-nav">
+                <!-- Se carga dinámicamente desde sidebar.js -->
+            </nav>
+
+            <!-- Usuario -->
+            <div class="border-t border-gray-100 p-4">
+                <div class="flex items-center gap-3 p-3 rounded-xl hover:bg-brand-light transition-colors cursor-pointer">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-primary to-purple-600 flex items-center justify-center text-white font-bold text-sm">
+                        JS
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="font-semibold text-brand-dark text-sm truncate">Juan Soto</div>
+                        <div class="text-xs text-brand-gray">Administrador</div>
+                    </div>
+                    <i class="ph-bold ph-sign-out text-brand-gray text-lg"></i>
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- Overlay para móvil -->
+        <div id="sidebar-overlay" class="fixed inset-0 bg-brand-dark/50 z-40 hidden lg:hidden backdrop-blur-sm"></div>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <div class="flex-1 flex flex-col h-full relative overflow-hidden">
+            
+            <!-- Header -->
+            <header class="h-20 bg-brand-light/50 backdrop-blur-md flex items-center justify-between px-6 lg:px-8 z-30 sticky top-0 border-b border-gray-100">
+                <div class="flex items-center gap-4">
+                    <button id="sidebar-toggle" class="lg:hidden p-2 text-brand-dark rounded-lg hover:bg-white transition-colors shadow-sm">
+                        <i class="ph-bold ph-list text-2xl"></i>
+                    </button>
+                    <div class="flex flex-col">
+                        <span class="text-xs text-brand-gray font-medium">Catálogo / Listas de Precios</span>
+                        <h2 class="text-2xl font-bold text-brand-dark">Gestión de Precios</h2>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-3">
+                    <div class="hidden md:flex items-center gap-2 text-sm text-brand-gray">
+                        <i class="ph-duotone ph-calendar-blank"></i>
+                        <span id="current-date"></span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <main class="flex-1 overflow-y-auto p-6 lg:p-8 scroll-smooth custom-scrollbar">
+                
+                <!-- Toolbar -->
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <p class="text-brand-gray">Configura precios especiales para mayoristas, distribuidores y clientes VIP</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button id="btnExportExcel" class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg font-medium transition-colors flex items-center gap-2">
+                            <i class="ph ph-file-xls"></i>
+                            <span class="hidden sm:inline">Excel</span>
+                        </button>
+                        <button id="btnExportPDF" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg font-medium transition-colors flex items-center gap-2">
+                            <i class="ph ph-file-pdf"></i>
+                            <span class="hidden sm:inline">PDF</span>
+                        </button>
+                        <button id="btnNewPriceList" class="btn btn-primary">
+                            <i class="ph-bold ph-plus-circle"></i>
+                            Nueva Lista
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tabla de Listas de Precios -->
+                <div class="card">
+                    <div class="overflow-x-auto">
+                        <table id="priceListsTable" class="display w-full">
+                            <thead>
+                                <tr>
+                                    <th>Lista</th>
+                                    <th>Descripción</th>
+                                    <th>Ajuste</th>
+                                    <th>Estado</th>
+                                    <th>Creada</th>
+                                    <th class="text-right">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Se llena dinámicamente -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- MODAL: Crear/Editar Lista de Precios -->
+    <div id="priceListModal" class="modal-overlay hidden">
+        <div class="modal" style="max-width: 600px;">
+            
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Nueva Lista de Precios</h3>
+                <button type="button" id="btnCloseModal" class="p-2 hover:bg-gray-100 rounded-lg transition-colors">
+                    <i class="ph-bold ph-x text-xl text-brand-gray"></i>
+                </button>
+            </div>
+
+            <form id="priceListForm" class="modal-body">
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label class="form-label">Nombre de la Lista *</label>
+                        <input type="text" id="priceListName" class="form-input" placeholder="Ej: Precio Mayorista" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Código *</label>
+                        <input type="text" id="priceListCode" class="form-input" placeholder="Ej: MAYORISTA" required style="text-transform: uppercase;">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Descripción</label>
+                    <textarea id="priceListDescription" class="form-textarea" rows="2" placeholder="Descripción breve de la lista"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Tipo de Ajuste de Precios</label>
+                    <select id="adjustType" class="form-select">
+                        <option value="none">Sin ajuste (precios manuales)</option>
+                        <option value="discount">Descuento sobre precio base</option>
+                        <option value="markup">Aumento sobre precio base</option>
+                    </select>
+                </div>
+
+                <div id="adjustValueWrapper" class="form-group hidden">
+                    <label class="form-label" id="adjustLabel">Porcentaje</label>
+                    <input type="number" id="adjustValue" class="form-input" min="0" max="100" step="0.01" placeholder="Ej: 15">
+                    <span class="text-xs text-brand-gray">Se aplicará automáticamente sobre el precio base</span>
+                </div>
+
+                <div class="border-t border-gray-100 pt-4 space-y-3">
+                    <label class="flex items-center gap-3 cursor-pointer">
+                        <input type="checkbox" id="priceListActive" class="form-checkbox">
+                        <span class="text-brand-dark font-medium">Lista activa</span>
+                    </label>
+                    
+                    <label class="flex items-center gap-3 cursor-pointer">
+                        <input type="checkbox" id="priceListDefault" class="form-checkbox">
+                        <span class="text-brand-dark font-medium">Usar como precio por defecto</span>
+                    </label>
+                    <p class="text-xs text-brand-gray ml-8">Solo una lista puede ser la predeterminada</p>
+                </div>
+
+            </form>
+
+            <div class="modal-footer">
+                <button type="button" id="btnCancelModal" class="btn btn-secondary">Cancelar</button>
+                <button type="submit" form="priceListForm" class="btn btn-primary">
+                    <i class="ph-bold ph-check-circle"></i>
+                    Guardar Lista
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Asignación Masiva de Precios -->
+    <div id="massiveAssignModal" class="modal-overlay hidden">
+        <div class="modal" style="max-width: 550px;">
+            
+            <div class="modal-header">
+                <h3 class="modal-title">
+                    <i class="ph-bold ph-tag text-brand-primary"></i>
+                    Asignar Precios: <span id="massiveListName" class="text-brand-primary"></span>
+                </h3>
+                <button type="button" id="btnCloseMassive" class="p-2 hover:bg-gray-100 rounded-lg transition-colors">
+                    <i class="ph-bold ph-x text-xl text-brand-gray"></i>
+                </button>
+            </div>
+
+            <form id="massiveAssignForm" class="modal-body">
+                <input type="hidden" id="massiveListId">
+                
+                <div class="form-group">
+                    <label class="form-label">Seleccionar Productos</label>
+                    <select id="massiveCategory" class="form-select">
+                        <option value="">Seleccionar categoría</option>
+                    </select>
+                    <span class="text-xs text-brand-gray">Los precios se aplicarán a todos los productos de la categoría</span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Método de Asignación</label>
+                    <select id="massiveMethod" class="form-select">
+                        <option value="auto">Usar ajuste automático de la lista</option>
+                        <option value="custom">Definir precio personalizado</option>
+                    </select>
+                </div>
+
+                <div id="customPriceWrapper" class="form-group hidden">
+                    <label class="form-label">Precio Personalizado</label>
+                    <input type="number" id="massiveCustomPrice" class="form-input" min="0" step="0.01" placeholder="0.00">
+                    <span class="text-xs text-brand-gray">Este precio se aplicará a todos los productos seleccionados</span>
+                </div>
+
+                <div class="bg-blue-50 border-l-4 border-brand-primary p-4 rounded-lg">
+                    <p class="text-sm text-brand-dark">
+                        <i class="ph-bold ph-info text-brand-primary"></i>
+                        <strong>Nota:</strong> Esta acción sobrescribirá los precios existentes de los productos seleccionados.
+                    </p>
+                </div>
+
+            </form>
+
+            <div class="modal-footer">
+                <button type="button" id="btnCancelMassive" class="btn btn-secondary">Cancelar</button>
+                <button type="submit" form="massiveAssignForm" class="btn btn-primary">
+                    <i class="ph-bold ph-check-circle"></i>
+                    Asignar Precios
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <!-- SheetJS para Excel -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+    
+    <!-- jsPDF para PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+    
+    <script src="../../../js/app.js"></script>
+    <script src="../../../js/app/sidebar.js"></script>
+    <script src="../../../js/services/api.js"></script>
+    <script src="../../../js/utils/export-manager.js"></script>
+    <script src="../../../js/sucursal/categories.js"></script>
+    <script src="../../../js/sucursal/prices.js"></script>
+    
+    <script>
+        function initWhenReady() {
+            if (typeof jQuery !== 'undefined' && typeof jQuery.fn.DataTable !== 'undefined') {
+                if (typeof window.initPricesModule === 'function') {
+                    window.initPricesModule();
+                }
+            } else {
+                setTimeout(initWhenReady, 50);
+            }
+        }
+        
+        initWhenReady();
+    </script>
+
+</body>
+</html>

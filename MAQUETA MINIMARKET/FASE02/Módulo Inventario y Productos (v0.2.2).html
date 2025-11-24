@@ -1,0 +1,330 @@
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Inventario - Minimarket Pro</title>
+        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;500;700&display=swap" rel="stylesheet">
+        <script src="https://unpkg.com/@phosphor-icons/web"></script>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script>
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: { sans: ['DM Sans', 'sans-serif'] },
+                        colors: {
+                            brand: {
+                                dark: '#1B2559',
+                                primary: '#4318FF',
+                                light: '#F4F7FE',
+                                gray: '#A3AED0',
+                                success: '#05CD99',
+                                warning: '#FFCE20',
+                                danger: '#EE5D50',
+                            }
+                        },
+                        boxShadow: { 'card': '0px 18px 40px rgba(112, 144, 176, 0.12)' }
+                    }
+                }
+            }
+        </script>
+        <style>
+            body { background-color: #F4F7FE; color: #1B2559; }
+            .no-scrollbar::-webkit-scrollbar { display: none; }
+            .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+            
+            /* Animación suave para modales */
+            .modal-enter { animation: fade-in-up 0.3s ease-out forwards; }
+            @keyframes fade-in-up {
+                from { opacity: 0; transform: scale(0.95) translateY(10px); }
+                to { opacity: 1; transform: scale(1) translateY(0); }
+            }
+        </style>
+    </head>
+    <body class="antialiased h-screen flex overflow-hidden">
+
+        <!-- SIDEBAR -->
+        <aside class="hidden lg:flex flex-col w-72 bg-white border-r border-gray-100 shadow-xl z-20">
+            <div class="h-24 flex items-center justify-center border-b border-gray-50">
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 bg-brand-primary rounded-xl flex items-center justify-center text-white">
+                        <i class="ph-fill ph-basket text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold tracking-tight text-brand-dark">MINIMARKET <span class="text-brand-primary">PRO</span></h1>
+                        <p class="text-xs text-brand-gray font-medium">SaaS System v0.2.2</p>
+                    </div>
+                </div>
+            </div>
+            <nav class="flex-1 px-4 py-6 space-y-1">
+                <a href="#" class="flex items-center gap-3 px-4 py-3 text-brand-gray hover:bg-gray-50 hover:text-brand-dark rounded-xl transition-all">
+                    <i class="ph-bold ph-squares-four text-xl"></i> <span class="font-medium text-sm">Dashboard</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 px-4 py-3 bg-brand-primary text-white rounded-xl shadow-lg shadow-blue-500/30">
+                    <i class="ph-fill ph-package text-xl"></i> <span class="font-medium text-sm">Inventario</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 px-4 py-3 text-brand-gray hover:bg-gray-50 hover:text-brand-dark rounded-xl transition-all">
+                    <i class="ph-bold ph-shopping-cart text-xl"></i> <span class="font-medium text-sm">Ventas (POS)</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <div class="flex-1 flex flex-col relative">
+            
+            <!-- HEADER -->
+            <header class="h-20 bg-white/80 backdrop-blur-md flex items-center justify-between px-8 z-10 sticky top-0 border-b border-gray-100">
+                <div>
+                    <span class="text-xs text-brand-gray font-medium">Operaciones / Catálogo</span>
+                    <h2 class="text-2xl font-bold text-brand-dark">Gestión de Productos</h2>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button class="w-10 h-10 rounded-full bg-brand-light flex items-center justify-center text-brand-dark hover:bg-brand-primary hover:text-white transition-colors">
+                        <i class="ph-bold ph-bell text-xl"></i>
+                    </button>
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Admin" class="w-10 h-10 rounded-full border border-gray-200">
+                </div>
+            </header>
+
+            <!-- MAIN AREA -->
+            <main class="flex-1 p-8 overflow-y-auto">
+                
+                <!-- BARRA DE ACCIONES -->
+                <div class="flex flex-col md:flex-row justify-between items-center gap-4 mb-8">
+                    <div class="flex w-full md:w-auto gap-3 bg-white p-1.5 rounded-xl shadow-sm border border-gray-100">
+                        <div class="flex items-center px-3 bg-brand-light rounded-lg w-full md:w-64">
+                            <i class="ph-bold ph-magnifying-glass text-brand-gray"></i>
+                            <input type="text" placeholder="Buscar producto, código..." class="bg-transparent border-none outline-none text-sm ml-2 py-2.5 w-full text-brand-dark">
+                        </div>
+                        <select class="bg-transparent text-sm font-medium text-brand-dark px-3 outline-none border-l border-gray-100">
+                            <option>Todas las Categorías</option>
+                            <option>Abarrotes</option>
+                            <option>Lácteos</option>
+                            <option>Bebidas</option>
+                        </select>
+                    </div>
+
+                    <div class="flex gap-3 w-full md:w-auto">
+                        <button class="px-4 py-2.5 text-sm font-bold text-brand-primary bg-white border border-brand-primary/20 rounded-xl hover:bg-blue-50 transition-colors flex items-center gap-2">
+                            <i class="ph-bold ph-file-csv"></i> Exportar
+                        </button>
+                        <button onclick="openModal('productModal')" class="flex-1 md:flex-none px-6 py-2.5 text-sm font-bold text-white bg-brand-primary rounded-xl hover:bg-blue-700 transition-colors shadow-lg shadow-blue-500/30 flex items-center gap-2 justify-center">
+                            <i class="ph-bold ph-plus"></i> Nuevo Producto
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TABLA DE PRODUCTOS -->
+                <div class="bg-white rounded-[20px] shadow-card overflow-hidden border border-gray-50">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-brand-light text-brand-gray text-xs uppercase tracking-wider">
+                                    <th class="p-4 font-bold border-b border-gray-100">Producto</th>
+                                    <th class="p-4 font-bold border-b border-gray-100">Categoría</th>
+                                    <th class="p-4 font-bold border-b border-gray-100 text-right">Costo / Precio</th>
+                                    <th class="p-4 font-bold border-b border-gray-100 text-center">Stock</th>
+                                    <th class="p-4 font-bold border-b border-gray-100 text-center">Estado</th>
+                                    <th class="p-4 font-bold border-b border-gray-100 text-center">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-sm text-brand-dark divide-y divide-gray-50">
+                                <tr class="hover:bg-gray-50 transition-colors group">
+                                    <td class="p-4">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-12 h-12 rounded-lg bg-gray-100 flex items-center justify-center text-2xl">🥛</div>
+                                            <div>
+                                                <p class="font-bold text-brand-dark">Leche Gloria Azul 400g</p>
+                                                <p class="text-xs text-brand-gray">COD: 7750123001</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="p-4"><span class="px-2.5 py-1 rounded-lg bg-blue-50 text-brand-primary text-xs font-bold">Lácteos</span></td>
+                                    <td class="p-4 text-right">
+                                        <div class="flex flex-col">
+                                            <span class="font-bold">S/ 5.20</span>
+                                            <span class="text-xs text-brand-gray">Costo: S/ 4.10</span>
+                                        </div>
+                                    </td>
+                                    <td class="p-4 text-center"><span class="text-brand-success font-bold bg-green-50 px-3 py-1 rounded-full text-xs">145 und</span></td>
+                                    <td class="p-4 text-center"><span class="w-2 h-2 rounded-full bg-brand-success inline-block"></span></td>
+                                    <td class="p-4 text-center">
+                                        <button class="text-brand-gray hover:text-brand-primary p-2 rounded-lg transition-colors"><i class="ph-bold ph-pencil-simple text-lg"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- ====================== MODAL 1: PRODUCTO PRINCIPAL (z-50) ====================== -->
+        <div id="productModal" class="fixed inset-0 z-50 hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+            <!-- Overlay -->
+            <div class="fixed inset-0 bg-brand-dark/60 backdrop-blur-sm transition-opacity" onclick="closeModal('productModal')"></div>
+
+            <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
+                <div class="relative transform overflow-hidden rounded-[20px] bg-white text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-3xl modal-enter">
+                    
+                    <!-- Header -->
+                    <div class="bg-brand-primary px-6 py-4 flex justify-between items-center">
+                        <h3 class="text-lg font-bold text-white flex items-center gap-2"><i class="ph-bold ph-package"></i> Nuevo Producto</h3>
+                        <button onclick="closeModal('productModal')" class="text-white/70 hover:text-white transition-colors"><i class="ph-bold ph-x text-2xl"></i></button>
+                    </div>
+
+                    <!-- Body -->
+                    <div class="px-8 py-6 max-h-[70vh] overflow-y-auto custom-scrollbar">
+                        <form class="space-y-6">
+                            <!-- Sección Datos -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="col-span-2">
+                                    <label class="block text-xs font-bold text-brand-dark mb-1">Nombre del Producto</label>
+                                    <input type="text" placeholder="Ej: Yogurt Vainilla 1Lt" class="w-full bg-brand-light border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-xs font-bold text-brand-dark mb-1">Código de Barras</label>
+                                    <div class="flex gap-2">
+                                        <input type="text" class="w-full bg-brand-light border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-brand-primary">
+                                        <button type="button" class="p-2.5 bg-gray-100 rounded-xl text-brand-dark hover:bg-gray-200"><i class="ph-bold ph-barcode"></i></button>
+                                    </div>
+                                </div>
+
+                                <!-- CATEGORÍA CON ACCIÓN RÁPIDA -->
+                                <div>
+                                    <label class="block text-xs font-bold text-brand-dark mb-1">Categoría</label>
+                                    <div class="flex gap-2">
+                                        <select class="w-full bg-brand-light border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-brand-primary">
+                                            <option>Seleccionar...</option>
+                                            <option>Abarrotes</option>
+                                            <option>Limpieza</option>
+                                        </select>
+                                        <!-- Botón Trigger Modal Categoría -->
+                                        <button type="button" onclick="openModal('categoryModal')" class="p-2.5 bg-brand-primary/10 text-brand-primary rounded-xl hover:bg-brand-primary hover:text-white transition-colors" title="Nueva Categoría">
+                                            <i class="ph-bold ph-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="border-t border-gray-100 my-4"></div>
+                            
+                            <!-- Sección Precios y SUNAT -->
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                <div>
+                                    <label class="block text-xs font-bold text-brand-dark mb-1">Costo Compra</label>
+                                    <input type="number" class="w-full bg-brand-light border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-brand-primary">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-brand-dark mb-1">Precio Venta</label>
+                                    <input type="number" class="w-full bg-brand-light border border-gray-200 rounded-xl px-4 py-2.5 text-sm font-bold text-brand-primary outline-none focus:border-brand-primary">
+                                </div>
+                                
+                                <!-- UNIDAD MEDIDA CON ACCIÓN RÁPIDA -->
+                                <div>
+                                    <label class="block text-xs font-bold text-brand-dark mb-1">Unidad Medida</label>
+                                    <div class="flex gap-2">
+                                        <select class="w-full bg-brand-light border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none">
+                                            <option value="NIU">NIU - Unidades</option>
+                                            <option value="KGM">KGM - Kilogramos</option>
+                                        </select>
+                                        <!-- Botón Trigger Modal Unidad -->
+                                        <button type="button" onclick="openModal('unitModal')" class="p-2.5 bg-brand-primary/10 text-brand-primary rounded-xl hover:bg-brand-primary hover:text-white transition-colors" title="Nueva Unidad">
+                                            <i class="ph-bold ph-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="bg-gray-50 px-6 py-4 flex justify-end gap-3 border-t border-gray-100">
+                        <button onclick="closeModal('productModal')" class="px-6 py-2.5 text-sm font-bold text-brand-gray bg-white border border-gray-200 rounded-xl hover:bg-gray-100">Cancelar</button>
+                        <button class="px-6 py-2.5 text-sm font-bold text-white bg-brand-primary rounded-xl hover:bg-blue-700 shadow-lg shadow-blue-500/30">Guardar Producto</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ====================== MODAL 2: NUEVA CATEGORÍA (z-[60]) ====================== -->
+        <div id="categoryModal" class="fixed inset-0 z-[60] hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+            <!-- Overlay Oscuro (Sobre el modal anterior) -->
+            <div class="fixed inset-0 bg-brand-dark/70 backdrop-blur-sm transition-opacity" onclick="closeModal('categoryModal')"></div>
+
+            <div class="flex min-h-full items-center justify-center p-4 text-center">
+                <div class="relative transform overflow-hidden rounded-2xl bg-white text-left shadow-2xl transition-all w-full max-w-md modal-enter border border-gray-100">
+                    
+                    <div class="bg-white px-6 py-4 border-b border-gray-50 flex justify-between items-center">
+                        <h3 class="text-base font-bold text-brand-dark">Nueva Categoría</h3>
+                        <button onclick="closeModal('categoryModal')" class="text-brand-gray hover:text-brand-danger"><i class="ph-bold ph-x text-lg"></i></button>
+                    </div>
+
+                    <div class="p-6 space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-brand-dark mb-1">Nombre de Categoría <span class="text-red-500">*</span></label>
+                            <input type="text" placeholder="Ej: Bebidas Energizantes" class="w-full bg-brand-light border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-brand-dark mb-1">Descripción (Opcional)</label>
+                            <textarea rows="2" class="w-full bg-brand-light border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-brand-primary"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 px-6 py-3 flex justify-end gap-2">
+                        <button onclick="closeModal('categoryModal')" class="px-4 py-2 text-xs font-bold text-brand-gray bg-white border border-gray-200 rounded-lg hover:bg-gray-100">Cancelar</button>
+                        <button class="px-4 py-2 text-xs font-bold text-white bg-brand-primary rounded-lg hover:bg-blue-700">Guardar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ====================== MODAL 3: NUEVA UNIDAD (z-[60]) ====================== -->
+        <div id="unitModal" class="fixed inset-0 z-[60] hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+            <!-- Overlay Oscuro -->
+            <div class="fixed inset-0 bg-brand-dark/70 backdrop-blur-sm transition-opacity" onclick="closeModal('unitModal')"></div>
+
+            <div class="flex min-h-full items-center justify-center p-4 text-center">
+                <div class="relative transform overflow-hidden rounded-2xl bg-white text-left shadow-2xl transition-all w-full max-w-md modal-enter border border-gray-100">
+                    
+                    <div class="bg-white px-6 py-4 border-b border-gray-50 flex justify-between items-center">
+                        <h3 class="text-base font-bold text-brand-dark">Nueva Unidad de Medida</h3>
+                        <button onclick="closeModal('unitModal')" class="text-brand-gray hover:text-brand-danger"><i class="ph-bold ph-x text-lg"></i></button>
+                    </div>
+
+                    <div class="p-6 space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-brand-dark mb-1">Nombre Unidad <span class="text-red-500">*</span></label>
+                            <input type="text" placeholder="Ej: Paquete de 6" class="w-full bg-brand-light border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-brand-primary">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-brand-dark mb-1">Código SUNAT (ISO)</label>
+                            <select class="w-full bg-brand-light border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-brand-primary">
+                                <option value="NIU">NIU (Unidad)</option>
+                                <option value="KGM">KGM (Kilos)</option>
+                                <option value="LTR">LTR (Litros)</option>
+                                <option value="BX">BX (Caja)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 px-6 py-3 flex justify-end gap-2">
+                        <button onclick="closeModal('unitModal')" class="px-4 py-2 text-xs font-bold text-brand-gray bg-white border border-gray-200 rounded-lg hover:bg-gray-100">Cancelar</button>
+                        <button class="px-4 py-2 text-xs font-bold text-white bg-brand-primary rounded-lg hover:bg-blue-700">Guardar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            // Lógica para manejar múltiples modales
+            function openModal(modalID) {
+                document.getElementById(modalID).classList.remove("hidden");
+            }
+
+            function closeModal(modalID) {
+                document.getElementById(modalID).classList.add("hidden");
+            }
+        </script>
+    </body>
+    </html>

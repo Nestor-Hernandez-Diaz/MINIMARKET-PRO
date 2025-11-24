@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Tiendita App - Pedidos Online</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['DM Sans', 'sans-serif'] },
+                    colors: {
+                        shop: {
+                            bg: '#F8FAFC',       // Fondo muy claro
+                            primary: '#4318FF',  // Mismo azul corporativo para identidad
+                            dark: '#1B2559',     // Texto principal
+                            accent: '#FFCE20',   // Amarillo para ofertas/estrellas
+                        }
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-5px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #F8FAFC; color: #1B2559; -webkit-tap-highlight-color: transparent; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .glass-nav { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); }
+    </style>
+</head>
+<body class="antialiased pb-20 md:pb-0 relative">
+
+    <!-- NAVBAR SUPERIOR (Sticky) -->
+    <nav class="fixed top-0 left-0 w-full glass-nav z-40 border-b border-gray-100 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+            
+            <!-- Logo & Ubicación -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-shop-primary rounded-full flex items-center justify-center text-white shadow-lg shadow-blue-500/30">
+                    <i class="ph-fill ph-storefront text-xl"></i>
+                </div>
+                <div class="leading-tight cursor-pointer hover:opacity-80 transition-opacity" onclick="alert('Selector de ubicación en desarrollo')">
+                    <p class="text-[10px] font-bold text-gray-500 uppercase tracking-wide">Recoger en:</p>
+                    <p class="text-sm font-bold text-shop-dark flex items-center gap-1">
+                        Tienda Principal <i class="ph-bold ph-caret-down text-shop-primary"></i>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Acciones Derecha -->
+            <div class="flex items-center gap-3">
+                <!-- Buscador (Solo Desktop) -->
+                <div class="hidden md:flex bg-gray-100 rounded-full px-4 py-2 w-64 items-center">
+                    <i class="ph-bold ph-magnifying-glass text-gray-400"></i>
+                    <input type="text" placeholder="¿Qué buscas hoy?" class="bg-transparent border-none outline-none text-sm ml-2 w-full">
+                </div>
+
+                <!-- Botón Mi Cuenta -->
+                <button onclick="toggleModal('accountModal')" class="w-10 h-10 rounded-full hover:bg-gray-100 flex items-center justify-center text-shop-dark transition-colors relative">
+                    <i class="ph-bold ph-user text-xl"></i>
+                    <!-- Indicador Login (Punto Verde si está logueado) -->
+                    <span class="absolute top-2 right-2 w-2.5 h-2.5 bg-green-500 border-2 border-white rounded-full"></span>
+                </button>
+
+                <!-- Botón Carrito (Visible Mobile/Desktop) -->
+                <button onclick="toggleCart()" class="w-10 h-10 rounded-full bg-shop-dark text-white flex items-center justify-center hover:bg-shop-primary transition-colors shadow-lg relative">
+                    <i class="ph-fill ph-shopping-cart text-xl"></i>
+                    <span id="cart-badge" class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center border-2 border-white">2</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="pt-20 max-w-7xl mx-auto px-4">
+        
+        <!-- HERO BANNER (Promociones) -->
+        <div class="relative bg-gradient-to-r from-shop-primary to-indigo-500 rounded-3xl p-6 md:p-10 text-white overflow-hidden mb-8 shadow-xl shadow-indigo-500/20">
+            <div class="relative z-10 max-w-lg">
+                <span class="bg-white/20 backdrop-blur-sm text-white text-xs font-bold px-3 py-1 rounded-full border border-white/20 mb-3 inline-block">🔥 Oferta Relámpago</span>
+                <h1 class="text-2xl md:text-4xl font-extrabold mb-2 leading-tight">Pack Desayuno Familiar</h1>
+                <p class="text-blue-100 text-sm md:text-base mb-6">Leche, Cereal y Jugo con 20% de descuento solo por hoy.</p>
+                <button class="bg-white text-shop-primary px-6 py-3 rounded-xl font-bold text-sm hover:bg-blue-50 transition-transform active:scale-95 shadow-lg">
+                    Ver Oferta
+                </button>
+            </div>
+            <!-- Decoración 3D (Simulada) -->
+            <div class="absolute right-[-20px] bottom-[-20px] md:right-10 md:bottom-[-40px] text-[150px] opacity-20 rotate-12 animate-float">🥣</div>
+        </div>
+
+        <!-- CATEGORÍAS (Scroll Horizontal) -->
+        <div class="mb-8">
+            <h2 class="text-lg font-bold text-shop-dark mb-4">Categorías</h2>
+            <div class="flex gap-4 overflow-x-auto no-scrollbar pb-2">
+                <!-- Cat 1 Active -->
+                <button class="flex flex-col items-center min-w-[80px] gap-2 group">
+                    <div class="w-16 h-16 rounded-2xl bg-shop-primary text-white flex items-center justify-center text-2xl shadow-lg shadow-blue-500/30 transition-transform group-hover:-translate-y-1">
+                        <i class="ph-fill ph-squares-four"></i>
+                    </div>
+                    <span class="text-xs font-bold text-shop-primary">Todas</span>
+                </button>
+
+                <!-- Cat 2 -->
+                <button class="flex flex-col items-center min-w-[80px] gap-2 group">
+                    <div class="w-16 h-16 rounded-2xl bg-white border border-gray-100 text-shop-dark flex items-center justify-center text-3xl shadow-sm transition-transform group-hover:-translate-y-1 group-hover:border-shop-primary/50">
+                        🥛
+                    </div>
+                    <span class="text-xs font-medium text-gray-500 group-hover:text-shop-dark">Lácteos</span>
+                </button>
+
+                <!-- Cat 3 -->
+                <button class="flex flex-col items-center min-w-[80px] gap-2 group">
+                    <div class="w-16 h-16 rounded-2xl bg-white border border-gray-100 text-shop-dark flex items-center justify-center text-3xl shadow-sm transition-transform group-hover:-translate-y-1 group-hover:border-shop-primary/50">
+                        🥖
+                    </div>
+                    <span class="text-xs font-medium text-gray-500 group-hover:text-shop-dark">Panadería</span>
+                </button>
+
+                <!-- Cat 4 -->
+                <button class="flex flex-col items-center min-w-[80px] gap-2 group">
+                    <div class="w-16 h-16 rounded-2xl bg-white border border-gray-100 text-shop-dark flex items-center justify-center text-3xl shadow-sm transition-transform group-hover:-translate-y-1 group-hover:border-shop-primary/50">
+                        🥤
+                    </div>
+                    <span class="text-xs font-medium text-gray-500 group-hover:text-shop-dark">Bebidas</span>
+                </button>
+
+                 <!-- Cat 5 -->
+                 <button class="flex flex-col items-center min-w-[80px] gap-2 group">
+                    <div class="w-16 h-16 rounded-2xl bg-white border border-gray-100 text-shop-dark flex items-center justify-center text-3xl shadow-sm transition-transform group-hover:-translate-y-1 group-hover:border-shop-primary/50">
+                        🧼
+                    </div>
+                    <span class="text-xs font-medium text-gray-500 group-hover:text-shop-dark">Limpieza</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- PRODUCTOS POPULARES -->
+        <div class="mb-20">
+            <div class="flex justify-between items-end mb-6">
+                <h2 class="text-lg font-bold text-shop-dark">Lo más vendido</h2>
+                <a href="#" class="text-sm font-bold text-shop-primary hover:underline">Ver todo</a>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                
+                <!-- Product Card 1 -->
+                <div class="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-shop-primary/20 transition-all group relative">
+                    <button class="absolute top-3 right-3 w-8 h-8 rounded-full bg-gray-50 text-gray-400 hover:text-red-500 hover:bg-red-50 flex items-center justify-center transition-colors"><i class="ph-fill ph-heart"></i></button>
+                    
+                    <div class="aspect-square bg-gray-50 rounded-xl mb-4 flex items-center justify-center text-6xl group-hover:scale-105 transition-transform">
+                        🥛
+                    </div>
+                    
+                    <div class="mb-2">
+                        <p class="text-xs font-bold text-shop-primary uppercase tracking-wider mb-1">Lácteos</p>
+                        <h3 class="font-bold text-shop-dark leading-tight line-clamp-2 h-10">Leche Gloria Azul Entera 400g</h3>
+                    </div>
+                    
+                    <div class="flex items-center justify-between mt-4">
+                        <div>
+                            <span class="block text-xs text-gray-400 line-through">S/ 5.50</span>
+                            <span class="block text-lg font-extrabold text-shop-dark">S/ 5.20</span>
+                        </div>
+                        <button class="w-10 h-10 rounded-xl bg-shop-dark text-white flex items-center justify-center hover:bg-shop-primary transition-colors shadow-lg active:scale-90" onclick="addToCartAni(this)">
+                            <i class="ph-bold ph-plus"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product Card 2 -->
+                <div class="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-shop-primary/20 transition-all group relative">
+                    <button class="absolute top-3 right-3 w-8 h-8 rounded-full bg-gray-50 text-gray-400 hover:text-red-500 hover:bg-red-50 flex items-center justify-center transition-colors"><i class="ph-fill ph-heart"></i></button>
+                    
+                    <div class="aspect-square bg-gray-50 rounded-xl mb-4 flex items-center justify-center text-6xl group-hover:scale-105 transition-transform">
+                        🍫
+                    </div>
+                    
+                    <div class="mb-2">
+                        <p class="text-xs font-bold text-shop-primary uppercase tracking-wider mb-1">Snacks</p>
+                        <h3 class="font-bold text-shop-dark leading-tight line-clamp-2 h-10">Chocolate Sublime Clásico</h3>
+                    </div>
+                    
+                    <div class="flex items-center justify-between mt-4">
+                        <div>
+                            <span class="block text-xs text-gray-400 opacity-0">.</span> <!-- Espaciador -->
+                            <span class="block text-lg font-extrabold text-shop-dark">S/ 1.50</span>
+                        </div>
+                        <button class="w-10 h-10 rounded-xl bg-shop-dark text-white flex items-center justify-center hover:bg-shop-primary transition-colors shadow-lg active:scale-90" onclick="addToCartAni(this)">
+                            <i class="ph-bold ph-plus"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product Card 3 -->
+                <div class="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-shop-primary/20 transition-all group relative">
+                    <div class="absolute top-3 left-3 bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded-lg z-10">-20%</div>
+                    
+                    <div class="aspect-square bg-gray-50 rounded-xl mb-4 flex items-center justify-center text-6xl group-hover:scale-105 transition-transform">
+                        🥤
+                    </div>
+                    
+                    <div class="mb-2">
+                        <p class="text-xs font-bold text-shop-primary uppercase tracking-wider mb-1">Bebidas</p>
+                        <h3 class="font-bold text-shop-dark leading-tight line-clamp-2 h-10">Coca Cola Sabor Original 500ml</h3>
+                    </div>
+                    
+                    <div class="flex items-center justify-between mt-4">
+                        <div>
+                            <span class="block text-xs text-gray-400 line-through">S/ 3.50</span>
+                            <span class="block text-lg font-extrabold text-shop-dark">S/ 2.80</span>
+                        </div>
+                        <button class="w-10 h-10 rounded-xl bg-shop-dark text-white flex items-center justify-center hover:bg-shop-primary transition-colors shadow-lg active:scale-90" onclick="addToCartAni(this)">
+                            <i class="ph-bold ph-plus"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product Card 4 -->
+                <div class="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-shop-primary/20 transition-all group relative opacity-60">
+                    <div class="absolute inset-0 bg-white/50 z-10 rounded-2xl"></div>
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-gray-800 text-white text-xs font-bold px-3 py-1 rounded-full z-20 whitespace-nowrap">AGOTADO</div>
+                    
+                    <div class="aspect-square bg-gray-50 rounded-xl mb-4 flex items-center justify-center text-6xl">
+                        🥑
+                    </div>
+                    
+                    <div class="mb-2">
+                        <p class="text-xs font-bold text-shop-primary uppercase tracking-wider mb-1">Verduras</p>
+                        <h3 class="font-bold text-shop-dark leading-tight line-clamp-2 h-10">Palta Fuerte x Kilo</h3>
+                    </div>
+                    
+                    <div class="flex items-center justify-between mt-4">
+                        <div>
+                            <span class="block text-lg font-extrabold text-shop-dark">S/ 8.90</span>
+                        </div>
+                        <button class="w-10 h-10 rounded-xl bg-gray-200 text-gray-400 flex items-center justify-center cursor-not-allowed">
+                            <i class="ph-bold ph-prohibit"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- CART SIDEBAR (Off-Canvas) -->
+    <div id="cart-sidebar" class="fixed inset-y-0 right-0 w-full md:w-96 bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+        
+        <!-- Cart Header -->
+        <div class="p-5 border-b border-gray-100 flex items-center justify-between bg-white z-10">
+            <h3 class="text-xl font-bold text-shop-dark flex items-center gap-2">
+                <i class="ph-fill ph-shopping-bag text-shop-primary"></i> Tu Canasta
+            </h3>
+            <button onclick="toggleCart()" class="w-8 h-8 rounded-full bg-gray-50 text-gray-500 hover:bg-red-50 hover:text-red-500 transition-colors flex items-center justify-center">
+                <i class="ph-bold ph-x text-lg"></i>
+            </button>
+        </div>
+
+        <!-- Cart Items (Scroll) -->
+        <div class="flex-1 overflow-y-auto p-5 space-y-4">
+            
+            <!-- Item 1 -->
+            <div class="flex gap-4">
+                <div class="w-16 h-16 rounded-xl bg-gray-50 flex items-center justify-center text-2xl flex-shrink-0">🥛</div>
+                <div class="flex-1">
+                    <h4 class="text-sm font-bold text-shop-dark leading-tight mb-1">Leche Gloria Azul</h4>
+                    <p class="text-xs text-gray-400">400g • Lácteos</p>
+                    <div class="flex items-center justify-between mt-2">
+                        <div class="flex items-center bg-gray-100 rounded-lg h-7">
+                            <button class="w-7 h-full flex items-center justify-center text-shop-dark hover:bg-gray-200 rounded-l-lg font-bold">-</button>
+                            <span class="w-6 text-center text-xs font-bold">1</span>
+                            <button class="w-7 h-full flex items-center justify-center text-shop-dark hover:bg-gray-200 rounded-r-lg font-bold">+</button>
+                        </div>
+                        <span class="font-bold text-shop-primary">S/ 5.20</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="flex gap-4">
+                <div class="w-16 h-16 rounded-xl bg-gray-50 flex items-center justify-center text-2xl flex-shrink-0">🍫</div>
+                <div class="flex-1">
+                    <h4 class="text-sm font-bold text-shop-dark leading-tight mb-1">Sublime Clásico</h4>
+                    <p class="text-xs text-gray-400">Barra Individual</p>
+                    <div class="flex items-center justify-between mt-2">
+                        <div class="flex items-center bg-gray-100 rounded-lg h-7">
+                            <button class="w-7 h-full flex items-center justify-center text-shop-dark hover:bg-gray-200 rounded-l-lg font-bold">-</button>
+                            <span class="w-6 text-center text-xs font-bold">1</span>
+                            <button class="w-7 h-full flex items-center justify-center text-shop-dark hover:bg-gray-200 rounded-r-lg font-bold">+</button>
+                        </div>
+                        <span class="font-bold text-shop-primary">S/ 1.50</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cart Footer -->
+        <div class="p-5 bg-gray-50 border-t border-gray-100">
+            <div class="flex justify-between items-center mb-2">
+                <span class="text-sm text-gray-500">Subtotal</span>
+                <span class="font-bold text-shop-dark">S/ 6.70</span>
+            </div>
+            <div class="flex justify-between items-center mb-6">
+                <span class="text-sm text-gray-500">Delivery</span>
+                <span class="font-bold text-green-600 text-sm">Gratis</span>
+            </div>
+            <div class="flex justify-between items-end mb-4">
+                <span class="text-lg font-bold text-shop-dark">Total</span>
+                <span class="text-2xl font-extrabold text-shop-primary">S/ 6.70</span>
+            </div>
+            <button class="w-full bg-shop-dark text-white py-4 rounded-xl font-bold shadow-lg hover:bg-shop-primary transition-colors flex items-center justify-center gap-2">
+                Ir a Pagar <i class="ph-bold ph-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+    <!-- Overlay para Cart -->
+    <div id="cart-overlay" class="fixed inset-0 bg-shop-dark/50 backdrop-blur-sm z-40 hidden opacity-0 transition-opacity duration-300" onclick="toggleCart()"></div>
+
+    <!-- MODAL MI CUENTA / LOGIN (v0.6.2) -->
+    <div id="accountModal" class="fixed inset-0 z-50 hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-shop-dark/80 backdrop-blur-sm transition-opacity" onclick="toggleModal('accountModal')"></div>
+        <div class="flex min-h-full items-center justify-center p-4 text-center">
+            <div class="relative transform overflow-hidden rounded-3xl bg-white text-left shadow-2xl transition-all w-full max-w-md">
+                
+                <!-- Header con Tabs -->
+                <div class="bg-shop-primary p-6 pb-10 text-white relative overflow-hidden">
+                    <div class="relative z-10 flex items-center gap-4 mb-4">
+                        <div class="w-16 h-16 rounded-full bg-white/20 border-2 border-white/30 flex items-center justify-center text-2xl font-bold">
+                            JP
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold">Hola, Juan</h3>
+                            <p class="text-blue-100 text-xs">Miembro desde Nov 2023</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Tabs simulados -->
+                    <div class="absolute bottom-0 left-0 w-full flex px-6">
+                        <button class="pb-3 px-4 text-sm font-bold border-b-4 border-white">Mis Pedidos</button>
+                        <button class="pb-3 px-4 text-sm font-medium text-blue-200 hover:text-white">Perfil</button>
+                    </div>
+                    <button onclick="toggleModal('accountModal')" class="absolute top-4 right-4 text-white/70 hover:text-white"><i class="ph-bold ph-x text-2xl"></i></button>
+                </div>
+
+                <!-- Body: Historial de Pedidos -->
+                <div class="p-6 max-h-[400px] overflow-y-auto bg-gray-50">
+                    <h4 class="text-xs font-bold text-gray-400 uppercase mb-4 tracking-wider">Últimos Pedidos</h4>
+
+                    <!-- Pedido 1 -->
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 mb-3">
+                        <div class="flex justify-between items-start mb-2">
+                            <div>
+                                <span class="text-xs font-bold text-shop-dark block">Pedido #2045</span>
+                                <span class="text-[10px] text-gray-400">21 Nov • 10:30 AM</span>
+                            </div>
+                            <span class="bg-green-100 text-green-700 text-[10px] font-bold px-2 py-1 rounded-lg">Entregado</span>
+                        </div>
+                        <div class="flex items-center gap-2 my-3 overflow-hidden">
+                            <div class="w-8 h-8 rounded bg-gray-50 flex items-center justify-center text-xs">🥛</div>
+                            <div class="w-8 h-8 rounded bg-gray-50 flex items-center justify-center text-xs">🍪</div>
+                            <span class="text-xs text-gray-400">+2 más</span>
+                        </div>
+                        <div class="flex justify-between items-center pt-2 border-t border-gray-50">
+                            <button class="text-shop-primary text-xs font-bold hover:underline">Ver Recibo</button>
+                            <span class="font-bold text-shop-dark text-sm">S/ 15.40</span>
+                        </div>
+                    </div>
+
+                     <!-- Pedido 2 -->
+                     <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 mb-3 opacity-70">
+                        <div class="flex justify-between items-start mb-2">
+                            <div>
+                                <span class="text-xs font-bold text-shop-dark block">Pedido #1902</span>
+                                <span class="text-[10px] text-gray-400">15 Nov • 08:00 PM</span>
+                            </div>
+                            <span class="bg-gray-100 text-gray-500 text-[10px] font-bold px-2 py-1 rounded-lg">Completado</span>
+                        </div>
+                        <div class="flex justify-between items-center pt-2 border-t border-gray-50 mt-2">
+                            <button class="text-shop-primary text-xs font-bold hover:underline">Ver Recibo</button>
+                            <span class="font-bold text-shop-dark text-sm">S/ 8.90</span>
+                        </div>
+                    </div>
+
+                </div>
+                
+                <div class="p-4 bg-white border-t border-gray-100 text-center">
+                    <button class="text-red-500 text-xs font-bold hover:underline">Cerrar Sesión</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Lógica UI simple
+        const cartSidebar = document.getElementById('cart-sidebar');
+        const cartOverlay = document.getElementById('cart-overlay');
+
+        function toggleCart() {
+            if (cartSidebar.classList.contains('translate-x-full')) {
+                // Abrir
+                cartSidebar.classList.remove('translate-x-full');
+                cartOverlay.classList.remove('hidden');
+                setTimeout(() => cartOverlay.classList.remove('opacity-0'), 10);
+            } else {
+                // Cerrar
+                cartSidebar.classList.add('translate-x-full');
+                cartOverlay.classList.add('opacity-0');
+                setTimeout(() => cartOverlay.classList.add('hidden'), 300);
+            }
+        }
+
+        function toggleModal(id) {
+            document.getElementById(id).classList.toggle('hidden');
+        }
+
+        // Animación simple al agregar al carrito
+        function addToCartAni(btn) {
+            // Efecto visual de click
+            btn.classList.add('scale-90');
+            setTimeout(() => btn.classList.remove('scale-90'), 150);
+            
+            // Actualizar badge (simulado)
+            const badge = document.getElementById('cart-badge');
+            let count = parseInt(badge.innerText);
+            badge.innerText = count + 1;
+            
+            // Feedback visual
+            badge.classList.add('scale-150');
+            setTimeout(() => badge.classList.remove('scale-150'), 200);
+            
+            // Abrir carrito automáticamente la primera vez
+            if(count === 0) toggleCart();
+        }
+    </script>
+</body>
+</html>

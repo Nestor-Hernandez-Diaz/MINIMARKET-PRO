@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="description" content="Sistema SaaS de gestión para minimarkets - Minimarket Pro">
+    <title>Dashboard - Minimarket Pro</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+    
+    <!-- Fuente: DM Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+    
+    <!-- Iconos: Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web@2.0.3"></script>
+    
+    <!-- Tailwind CSS (CDN Development) -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['DM Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#1B2559',
+                            primary: '#4318FF',
+                            light: '#F4F7FE',
+                            gray: '#A3AED0',
+                            success: '#05CD99',
+                            warning: '#FFCE20',
+                            danger: '#EE5D50',
+                        }
+                    },
+                    boxShadow: {
+                        'card': '0px 18px 40px rgba(112, 144, 176, 0.12)',
+                        'soft': '0px 4px 12px rgba(0, 0, 0, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Estilos Personalizados -->
+    <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body class="antialiased overflow-hidden">
+
+    <!-- ============================================
+         CONTENEDOR PRINCIPAL
+         ============================================ -->
+    <div class="flex h-screen w-full">
+
+        <!-- ============================================
+             SIDEBAR (Navegación Lateral)
+             ============================================ -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-white transition-transform duration-300 transform -translate-x-full lg:translate-x-0 lg:static lg:inset-0 shadow-xl lg:shadow-none flex flex-col border-r border-gray-100">
+            
+            <!-- Logo Area -->
+            <div class="h-20 flex items-center justify-center border-b border-gray-50 px-6">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 bg-brand-primary rounded-xl flex items-center justify-center text-white shadow-lg shadow-blue-500/30">
+                        <i class="ph-fill ph-basket text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold tracking-tight text-brand-dark leading-none">
+                            MINIMARKET <span class="text-brand-primary">PRO</span>
+                        </h1>
+                        <p class="text-[10px] text-brand-gray font-semibold uppercase tracking-wide">SaaS Multi-tenant</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu Items -->
+            <nav class="flex-1 px-4 py-6 space-y-1 overflow-y-auto custom-scrollbar" id="sidebar-nav">
+                <!-- Se carga dinámicamente desde sidebar.js -->
+            </nav>
+
+            <!-- User Profile (Bottom Sidebar) -->
+            <div class="p-4 border-t border-gray-50">
+                <div class="flex items-center gap-3 p-3 rounded-xl bg-brand-light hover:bg-blue-50 cursor-pointer transition-colors group">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-primary to-purple-600 flex items-center justify-center text-white font-bold text-sm shadow-md">
+                        JS
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-bold text-brand-dark truncate">Juan Soto</p>
+                        <p class="text-xs text-brand-gray truncate">Administrador</p>
+                    </div>
+                    <i class="ph-bold ph-caret-right text-brand-gray group-hover:text-brand-primary transition-colors"></i>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Overlay para móvil -->
+        <div id="sidebar-overlay" class="fixed inset-0 bg-brand-dark/50 z-40 hidden lg:hidden backdrop-blur-sm"></div>
+
+        <!-- ============================================
+             ÁREA DE CONTENIDO PRINCIPAL
+             ============================================ -->
+        <div class="flex-1 flex flex-col h-full relative overflow-hidden">
+
+            <!-- ============================================
+                 HEADER SUPERIOR
+                 ============================================ -->
+            <header class="h-20 bg-brand-light/50 backdrop-blur-md flex items-center justify-between px-6 lg:px-8 z-30 sticky top-0 border-b border-gray-100">
+                
+                <!-- Left: Breadcrumbs & Mobile Toggle -->
+                <div class="flex items-center gap-4">
+                    <button id="sidebar-toggle" class="lg:hidden p-2 text-brand-dark rounded-lg hover:bg-white transition-colors shadow-sm">
+                        <i class="ph-bold ph-list text-2xl"></i>
+                    </button>
+                    
+                    <div class="flex flex-col">
+                        <span class="text-xs text-brand-gray font-medium">Páginas / Dashboard</span>
+                        <h2 class="text-2xl font-bold text-brand-dark">Panel Principal</h2>
+                    </div>
+                </div>
+
+                <!-- Right: Search & Actions -->
+                <div class="flex items-center gap-3">
+                    
+                    <!-- Search Bar (Hidden on small screens) -->
+                    <div class="hidden md:flex items-center bg-white rounded-full px-4 py-2.5 w-64 shadow-sm border border-gray-100">
+                        <i class="ph-bold ph-magnifying-glass text-brand-gray"></i>
+                        <input type="text" placeholder="Buscar..." class="bg-transparent border-none outline-none text-sm ml-2 w-full text-brand-dark placeholder-gray-400">
+                    </div>
+
+                    <!-- Notifications -->
+                    <button class="w-10 h-10 rounded-full flex items-center justify-center text-brand-gray hover:bg-white hover:text-brand-primary transition-colors relative shadow-sm border border-gray-100 bg-white">
+                        <i class="ph-bold ph-bell text-xl"></i>
+                        <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+                    </button>
+
+                    <!-- Branch Selector -->
+                    <div class="hidden sm:flex items-center gap-2 px-3 py-2 bg-white rounded-full cursor-pointer hover:shadow-md transition-all border border-gray-100">
+                        <i class="ph-fill ph-storefront text-brand-primary"></i>
+                        <span class="text-xs font-bold text-brand-dark">Tienda Principal</span>
+                        <i class="ph-bold ph-caret-down text-xs text-brand-gray"></i>
+                    </div>
+
+                    <!-- Avatar -->
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Juan" alt="Avatar" class="w-10 h-10 rounded-full border-2 border-white shadow-md cursor-pointer hover:border-brand-primary transition-colors">
+                </div>
+            </header>
+
+            <!-- ============================================
+                 CONTENIDO PRINCIPAL (Scrollable)
+                 ============================================ -->
+            <main class="flex-1 overflow-y-auto p-6 lg:p-8 scroll-smooth custom-scrollbar">
+                
+                <!-- KPIs (Estadísticas) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    
+                    <!-- Card: Ventas Hoy -->
+                    <div class="card flex items-center gap-4">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-brand-primary flex items-center justify-center shadow-lg shadow-blue-500/30">
+                            <i class="ph-fill ph-chart-bar text-2xl text-white"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-brand-gray font-medium">Ventas Hoy</p>
+                            <h3 class="text-2xl font-bold text-brand-dark">S/ 1,240.50</h3>
+                            <p class="text-xs text-brand-success flex items-center gap-1 font-bold mt-0.5">
+                                <i class="ph-bold ph-trend-up"></i> +12.5%
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card: Comprobantes SUNAT -->
+                    <div class="card flex items-center gap-4">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-green-500 to-brand-success flex items-center justify-center shadow-lg shadow-green-500/30">
+                            <i class="ph-fill ph-file-text text-2xl text-white"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-brand-gray font-medium">Docs SUNAT</p>
+                            <h3 class="text-2xl font-bold text-brand-dark">45</h3>
+                            <span class="badge badge-success text-[10px] mt-1">
+                                <i class="ph-fill ph-check-circle"></i> Aceptados
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Card: Stock Bajo -->
+                    <div class="card flex items-center gap-4">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-400 to-brand-warning flex items-center justify-center shadow-lg shadow-orange-500/30">
+                            <i class="ph-fill ph-warning text-2xl text-white"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-brand-gray font-medium">Stock Bajo</p>
+                            <h3 class="text-2xl font-bold text-brand-dark">12 Items</h3>
+                            <span class="badge badge-warning text-[10px] mt-1">
+                                <i class="ph-bold ph-arrow-right"></i> Reponer
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Card: Caja -->
+                    <div class="card flex items-center gap-4">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center shadow-lg shadow-purple-500/30">
+                            <i class="ph-fill ph-wallet text-2xl text-white"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-brand-gray font-medium">Caja Actual</p>
+                            <h3 class="text-2xl font-bold text-brand-dark">S/ 540.00</h3>
+                            <span class="badge badge-success text-[10px] mt-1">
+                                <i class="ph-fill ph-check-circle"></i> ABIERTA
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grid de Contenido -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                    
+                    <!-- Gráfico de Ventas (Placeholder) -->
+                    <div class="lg:col-span-2 card h-96 flex flex-col items-center justify-center text-center border-2 border-dashed border-gray-200">
+                        <div class="w-20 h-20 bg-brand-light rounded-2xl flex items-center justify-center mb-4">
+                            <i class="ph-duotone ph-chart-line-up text-4xl text-brand-primary"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-brand-dark mb-2">Gráfico de Ventas Semanal</h3>
+                        <p class="text-sm text-brand-gray max-w-md">
+                            Este espacio está reservado para Chart.js. Se implementará en la Fase 6.
+                        </p>
+                        <button class="btn btn-primary btn-sm mt-4">
+                            <i class="ph-bold ph-plus"></i> Ver Configuración
+                        </button>
+                    </div>
+
+                    <!-- Card de Acceso Rápido POS -->
+                    <div class="card bg-gradient-to-br from-brand-primary to-purple-700 text-white relative overflow-hidden">
+                        <!-- Decoración -->
+                        <div class="absolute -top-10 -right-10 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
+                        <div class="absolute -bottom-8 -left-8 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
+                        
+                        <div class="relative z-10">
+                            <h3 class="text-xl font-bold mb-2">Acceso Rápido POS</h3>
+                            <p class="text-blue-100 text-sm mb-6">Inicia una nueva venta en segundos</p>
+
+                            <a href="pos/terminal.html" class="btn w-full bg-white text-brand-primary hover:bg-blue-50 shadow-xl">
+                                <i class="ph-bold ph-plus-circle"></i>
+                                Nueva Venta (F1)
+                            </a>
+
+                            <div class="mt-6 pt-6 border-t border-white/20">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-sm font-medium text-blue-100">Meta Diaria</span>
+                                    <span class="text-sm font-bold">75%</span>
+                                </div>
+                                <div class="w-full bg-black/20 rounded-full h-2.5 overflow-hidden">
+                                    <div class="bg-white h-full rounded-full shadow-lg transition-all duration-500" style="width: 75%"></div>
+                                </div>
+                                <p class="text-xs text-blue-100 mt-2">S/ 1,240 de S/ 1,650 objetivo</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Productos con Stock Bajo (Tabla Ejemplo) -->
+                <div class="card">
+                    <div class="card-header flex items-center justify-between">
+                        <div>
+                            <h3 class="card-title">Productos con Stock Bajo</h3>
+                            <p class="text-sm text-brand-gray mt-0.5">Requieren reposición inmediata</p>
+                        </div>
+                        <a href="catalogo/productos.html" class="btn btn-secondary btn-sm">
+                            Ver Todos
+                        </a>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Producto</th>
+                                    <th>Categoría</th>
+                                    <th>Stock Actual</th>
+                                    <th>Stock Mín.</th>
+                                    <th>Acción</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-10 rounded-lg bg-gray-100 flex items-center justify-center text-2xl">🥤</div>
+                                            <div>
+                                                <p class="font-semibold text-sm">Coca Cola 500ml</p>
+                                                <p class="text-xs text-brand-gray">SKU: CC500ML</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge badge-gray">Bebidas</span></td>
+                                    <td><span class="font-bold text-brand-danger">3 unid.</span></td>
+                                    <td>10 unid.</td>
+                                    <td>
+                                        <button class="btn btn-primary btn-sm">
+                                            <i class="ph-bold ph-plus"></i> Reponer
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-10 rounded-lg bg-gray-100 flex items-center justify-center text-2xl">🍪</div>
+                                            <div>
+                                                <p class="font-semibold text-sm">Galletas Oreo</p>
+                                                <p class="text-xs text-brand-gray">SKU: GOR36</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge badge-gray">Snacks</span></td>
+                                    <td><span class="font-bold text-brand-warning">5 unid.</span></td>
+                                    <td>15 unid.</td>
+                                    <td>
+                                        <button class="btn btn-primary btn-sm">
+                                            <i class="ph-bold ph-plus"></i> Reponer
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <footer class="mt-10 pt-6 border-t border-gray-200 text-center">
+                    <p class="text-xs text-brand-gray">
+                        &copy; <span class="footer-year">2024</span> Minimarket Pro SaaS. Sistema de Gestión Multi-tenant. Todos los derechos reservados.
+                    </p>
+                    <p class="text-xs text-brand-gray mt-1">
+                        <span class="font-bold">Versión 1.0.0</span> | Desarrollado con ❤️ para minimarkets peruanos
+                    </p>
+                </footer>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- ============================================
+         SCRIPTS
+         ============================================ -->
+    
+    <!-- jQuery 3.7.1 -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    
+    <!-- App Principal -->
+    <script src="../../js/app.js"></script>
+    
+    <!-- Sidebar Manager -->
+    <script src="../../js/app/sidebar.js"></script>
+    
+    <!-- API Service -->
+    <script src="../../js/services/api.js"></script>
+    
+    <!-- SweetAlert2 (para notificaciones) -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <!-- Script específico del Dashboard -->
+    <script>
+        $(document).ready(function() {
+            console.log('📊 Dashboard cargado');
+            
+            // Verificar autenticación (comentado para desarrollo)
+            // MinimarketApp.session.checkAuth();
+            
+            // Simular carga de datos (remover cuando tengas backend real)
+            setTimeout(() => {
+                MinimarketApp.ui.showToast('Dashboard cargado correctamente', 'success');
+            }, 500);
+        });
+    </script>
+
+</body>
+</html>

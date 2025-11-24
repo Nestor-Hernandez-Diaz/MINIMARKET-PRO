@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="description" content="Gestión de productos e inventario - Minimarket Pro">
+    <title>Productos - Minimarket Pro</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="../../../assets/img/favicon.svg">
+    
+    <!-- Fuente: DM Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+    
+    <!-- Iconos: Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web@2.0.3"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['DM Sans', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            dark: '#1B2559',
+                            primary: '#4318FF',
+                            light: '#F4F7FE',
+                            gray: '#A3AED0',
+                            success: '#05CD99',
+                            warning: '#FFCE20',
+                            danger: '#EE5D50',
+                        }
+                    },
+                    boxShadow: {
+                        'card': '0px 18px 40px rgba(112, 144, 176, 0.12)',
+                        'soft': '0px 4px 12px rgba(0, 0, 0, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
+    
+    <!-- Estilos Personalizados -->
+    <link rel="stylesheet" href="../../../css/styles.css">
+    
+    <style>
+        /* Personalización de DataTables */
+        .dataTables_wrapper {
+            padding: 0;
+        }
+        .dataTables_filter input {
+            border: 1.5px solid #E5E7EB;
+            border-radius: 0.75rem;
+            padding: 0.5rem 1rem;
+            outline: none;
+            transition: all 0.2s;
+        }
+        .dataTables_filter input:focus {
+            border-color: #4318FF;
+            box-shadow: 0 0 0 3px rgba(67, 24, 255, 0.1);
+        }
+        .dataTables_length select {
+            border: 1.5px solid #E5E7EB;
+            border-radius: 0.75rem;
+            padding: 0.5rem;
+            outline: none;
+        }
+        table.dataTable thead th {
+            background: #F9FAFB !important;
+            color: #A3AED0 !important;
+            font-weight: 700 !important;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            padding: 1rem !important;
+        }
+        table.dataTable tbody td {
+            padding: 1rem !important;
+            vertical-align: middle;
+        }
+        table.dataTable tbody tr:hover {
+            background-color: #F4F7FE !important;
+        }
+        /* Tabs */
+        .tab-active {
+            background: #4318FF !important;
+            color: white !important;
+        }
+        /* Image Preview */
+        .image-preview {
+            width: 120px;
+            height: 120px;
+            border: 2px dashed #E5E7EB;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            overflow: hidden;
+            position: relative;
+        }
+        .image-preview:hover {
+            border-color: #4318FF;
+            background: #F4F7FE;
+        }
+        .image-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .image-preview.has-image {
+            border-style: solid;
+        }
+    </style>
+</head>
+<body class="antialiased overflow-hidden">
+
+    <div class="flex h-screen w-full">
+
+        <!-- SIDEBAR -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-white transition-transform duration-300 transform -translate-x-full lg:translate-x-0 lg:static shadow-xl lg:shadow-none flex flex-col border-r border-gray-100">
+            
+            <!-- Logo -->
+            <div class="h-20 flex items-center justify-center border-b border-gray-50 px-6">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 bg-brand-primary rounded-xl flex items-center justify-center text-white shadow-lg shadow-blue-500/30">
+                        <i class="ph-fill ph-basket text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold tracking-tight text-brand-dark leading-none">
+                            MINIMARKET <span class="text-brand-primary">PRO</span>
+                        </h1>
+                        <p class="text-[10px] text-brand-gray font-semibold uppercase tracking-wide">SaaS Multi-tenant</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu -->
+            <nav class="flex-1 px-4 py-6 space-y-1 overflow-y-auto custom-scrollbar" id="sidebar-nav">
+                <!-- Se carga dinámicamente desde sidebar.js -->
+            </nav>
+
+            <!-- User Profile -->
+            <div class="p-4 border-t border-gray-50">
+                <div class="flex items-center gap-3 p-3 rounded-xl bg-brand-light hover:bg-blue-50 cursor-pointer transition-colors group">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-primary to-purple-600 flex items-center justify-center text-white font-bold text-sm shadow-md">
+                        JS
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-bold text-brand-dark truncate">Juan Soto</p>
+                        <p class="text-xs text-brand-gray truncate">Administrador</p>
+                    </div>
+                    <i class="ph-bold ph-caret-right text-brand-gray group-hover:text-brand-primary transition-colors"></i>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Overlay -->
+        <div id="sidebar-overlay" class="fixed inset-0 bg-brand-dark/50 z-40 hidden lg:hidden backdrop-blur-sm"></div>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <div class="flex-1 flex flex-col h-full relative overflow-hidden">
+
+            <!-- HEADER -->
+            <header class="h-20 bg-brand-light/50 backdrop-blur-md flex items-center justify-between px-6 lg:px-8 z-30 sticky top-0 border-b border-gray-100">
+                
+                <div class="flex items-center gap-4">
+                    <button id="sidebar-toggle" class="lg:hidden p-2 text-brand-dark rounded-lg hover:bg-white transition-colors shadow-sm">
+                        <i class="ph-bold ph-list text-2xl"></i>
+                    </button>
+                    
+                    <div class="flex flex-col">
+                        <span class="text-xs text-brand-gray font-medium">Catálogo / Productos</span>
+                        <h2 class="text-2xl font-bold text-brand-dark">Gestión de Productos</h2>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <button class="w-10 h-10 rounded-full flex items-center justify-center text-brand-gray hover:bg-white hover:text-brand-primary transition-colors relative shadow-sm border border-gray-100 bg-white">
+                        <i class="ph-bold ph-bell text-xl"></i>
+                    </button>
+
+                    <div class="hidden sm:flex items-center gap-2 px-3 py-2 bg-white rounded-full cursor-pointer hover:shadow-md transition-all border border-gray-100">
+                        <i class="ph-fill ph-storefront text-brand-primary"></i>
+                        <span class="text-xs font-bold text-brand-dark">Tienda Principal</span>
+                        <i class="ph-bold ph-caret-down text-xs text-brand-gray"></i>
+                    </div>
+
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Juan" alt="Avatar" class="w-10 h-10 rounded-full border-2 border-white shadow-md cursor-pointer hover:border-brand-primary transition-colors">
+                </div>
+            </header>
+
+            <!-- MAIN CONTENT -->
+            <main class="flex-1 overflow-y-auto p-6 lg:p-8 scroll-smooth custom-scrollbar">
+                
+                <!-- Acciones Superiores -->
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+                    <div>
+                        <h3 class="text-lg font-bold text-brand-dark">Lista de Productos</h3>
+                        <p class="text-sm text-brand-gray">Administra tu catálogo e inventario</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <!-- Navegación rápida -->
+                        <a href="categorias.html" class="btn btn-secondary flex items-center gap-2" title="Ir a Categorías">
+                            <i class="ph-bold ph-folders"></i>
+                            <span class="hidden md:inline">Categorías</span>
+                        </a>
+                        <a href="precios.html" class="btn btn-secondary flex items-center gap-2" title="Ir a Listas de Precios">
+                            <i class="ph-bold ph-tag"></i>
+                            <span class="hidden md:inline">Precios</span>
+                        </a>
+                        <button id="btnExportExcel" class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg font-medium transition-colors flex items-center gap-2">
+                            <i class="ph ph-file-xls"></i>
+                            <span class="hidden sm:inline">Excel</span>
+                        </button>
+                        <button id="btnExportPDF" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg font-medium transition-colors flex items-center gap-2">
+                            <i class="ph ph-file-pdf"></i>
+                            <span class="hidden sm:inline">PDF</span>
+                        </button>
+                        <button id="btnNewProduct" class="btn btn-primary flex items-center gap-2">
+                            <i class="ph-bold ph-plus-circle"></i>
+                            Nuevo Producto
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tabla de Productos -->
+                <div class="card">
+                    <table id="productsTable" class="display" style="width:100%">
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Categoría</th>
+                                <th>Precio Compra</th>
+                                <th>Precio Venta</th>
+                                <th>Margen</th>
+                                <th>Stock</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Los datos se cargan dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- MODAL: CREAR/EDITAR PRODUCTO -->
+    <div id="productModal" class="modal-overlay hidden">
+        <div class="modal" style="max-width: 900px;">
+            
+            <!-- Header -->
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Nuevo Producto</h3>
+                <button id="btnCloseModal" class="p-2 hover:bg-gray-100 rounded-lg transition-colors">
+                    <i class="ph-bold ph-x text-xl text-brand-gray"></i>
+                </button>
+            </div>
+
+            <!-- Tabs -->
+            <div class="border-b border-gray-200 px-6 pt-2">
+                <div class="flex gap-2">
+                    <button type="button" data-tab="datos" class="tab-btn tab-active px-4 py-2 font-semibold text-sm rounded-t-lg transition-colors">
+                        <i class="ph-bold ph-info"></i> Datos Generales
+                    </button>
+                    <button type="button" data-tab="precios" class="tab-btn px-4 py-2 font-semibold text-sm rounded-t-lg transition-colors text-brand-gray hover:bg-gray-100">
+                        <i class="ph-bold ph-currency-circle-dollar"></i> Precios
+                    </button>
+                    <button type="button" data-tab="logistica" class="tab-btn px-4 py-2 font-semibold text-sm rounded-t-lg transition-colors text-brand-gray hover:bg-gray-100">
+                        <i class="ph-bold ph-package"></i> Logística
+                    </button>
+                </div>
+            </div>
+
+            <!-- Body -->
+            <form id="productForm" class="modal-body">
+                
+                <!-- TAB: DATOS GENERALES -->
+                <div id="content-datos" class="tab-content">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        
+                        <!-- Columna Izquierda: Imagen -->
+                        <div class="md:col-span-1">
+                            <label class="form-label">Imagen del Producto</label>
+                            <div class="image-preview" id="imagePreview">
+                                <div class="text-center text-brand-gray">
+                                    <i class="ph-bold ph-image text-4xl mb-2"></i>
+                                    <p class="text-xs">Click para subir</p>
+                                </div>
+                            </div>
+                            <input type="file" id="imageInput" accept="image/*" class="hidden">
+                            <p class="text-xs text-brand-gray mt-2">Formatos: JPG, PNG. Max: 2MB</p>
+                        </div>
+
+                        <!-- Columna Derecha: Formulario -->
+                        <div class="md:col-span-2 space-y-4">
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="form-group md:col-span-2">
+                                    <label class="form-label">Nombre del Producto *</label>
+                                    <input type="text" id="productName" class="form-input" placeholder="Ej: Coca Cola 500ml" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Código de Barras</label>
+                                    <input type="text" id="barcode" class="form-input" placeholder="7501234567890">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Código Interno (SKU)</label>
+                                    <input type="text" id="internalCode" class="form-input" placeholder="CC500ML">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Categoría *</label>
+                                    <select id="category" class="form-select" required>
+                                        <option value="">Seleccionar...</option>
+                                        <option value="1">Bebidas</option>
+                                        <option value="2">Snacks</option>
+                                        <option value="3">Limpieza</option>
+                                        <option value="4">Lácteos</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Unidad de Medida (SUNAT) *</label>
+                                    <select id="unitCode" class="form-select" required>
+                                        <option value="NIU">NIU - Unidad (Bienes)</option>
+                                        <option value="KGM">KGM - Kilogramos</option>
+                                        <option value="LTR">LTR - Litros</option>
+                                        <option value="ZZ">ZZ - Servicio</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group md:col-span-2">
+                                    <label class="form-label">Descripción</label>
+                                    <textarea id="description" class="form-textarea" rows="3" placeholder="Descripción opcional del producto"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB: PRECIOS -->
+                <div id="content-precios" class="tab-content hidden">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        
+                        <div class="space-y-4">
+                            <h4 class="font-bold text-brand-dark flex items-center gap-2">
+                                <i class="ph-bold ph-shopping-bag"></i>
+                                Precio de Compra
+                            </h4>
+
+                            <div class="form-group">
+                                <label class="form-label">Costo Unitario (S/)</label>
+                                <input type="number" id="purchasePrice" class="form-input price-input" placeholder="0.00" step="0.01">
+                                <span class="text-xs text-brand-gray">Precio al que compras el producto</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <h4 class="font-bold text-brand-dark flex items-center gap-2">
+                                <i class="ph-bold ph-currency-circle-dollar"></i>
+                                Precio de Venta
+                            </h4>
+
+                            <div class="form-group">
+                                <label class="form-label">Precio Venta Público (S/) *</label>
+                                <input type="number" id="salePrice" class="form-input price-input" placeholder="0.00" step="0.01" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Precio Mínimo (S/)</label>
+                                <input type="number" id="salePriceMin" class="form-input" placeholder="0.00" step="0.01">
+                                <span class="text-xs text-brand-gray">Precio mínimo permitido al vender</span>
+                            </div>
+                        </div>
+
+                        <!-- Cálculo de Margen -->
+                        <div class="md:col-span-2 p-4 bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl border border-blue-100">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-semibold text-brand-dark">Margen de Ganancia</p>
+                                    <p class="text-xs text-brand-gray">Diferencia entre compra y venta</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-2xl font-bold text-brand-primary" id="marginAmount">S/ 0.00</p>
+                                    <p class="text-sm font-semibold" id="marginPercent">0%</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tipo de Afectación IGV (SUNAT) -->
+                        <div class="md:col-span-2">
+                            <label class="form-label">Tipo de Afectación IGV (SUNAT) *</label>
+                            <select id="igvType" class="form-select" required>
+                                <option value="10" selected>10 - Gravado (Con IGV 18%)</option>
+                                <option value="20">20 - Exonerado (Sin IGV)</option>
+                                <option value="30">30 - Inafecto (Sin IGV)</option>
+                            </select>
+                            <p class="text-xs text-brand-gray mt-1">
+                                <i class="ph-bold ph-info"></i> Esto afecta cómo se emite el comprobante electrónico
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB: LOGÍSTICA -->
+                <div id="content-logistica" class="tab-content hidden">
+                    <div class="space-y-6">
+                        
+                        <!-- Control de Stock -->
+                        <div class="p-4 bg-gray-50 rounded-xl">
+                            <div class="flex items-center justify-between mb-4">
+                                <div>
+                                    <h4 class="font-bold text-brand-dark">Control de Stock</h4>
+                                    <p class="text-sm text-brand-gray">Activar seguimiento de inventario</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" id="stockControl" class="sr-only peer" checked>
+                                    <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-primary"></div>
+                                </label>
+                            </div>
+
+                            <div id="stockControlsWrapper" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="form-group">
+                                    <label class="form-label">Stock Mínimo</label>
+                                    <input type="number" id="stockMin" class="form-input" placeholder="5" value="5">
+                                    <span class="text-xs text-brand-gray">Alerta cuando el stock baje de este valor</span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Stock Actual</label>
+                                    <input type="number" id="currentStock" class="form-input" placeholder="0" value="0" readonly>
+                                    <span class="text-xs text-brand-gray">Se actualiza con compras/ventas</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Control de Lotes -->
+                        <div class="p-4 bg-orange-50 rounded-xl border border-orange-100">
+                            <div class="flex items-center justify-between mb-4">
+                                <div>
+                                    <h4 class="font-bold text-brand-dark flex items-center gap-2">
+                                        <i class="ph-bold ph-barcode text-brand-warning"></i>
+                                        Producto Perecible (Lotes)
+                                    </h4>
+                                    <p class="text-sm text-brand-gray">Para productos con fecha de vencimiento</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" id="hasBatches" class="sr-only peer">
+                                    <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-orange-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-warning"></div>
+                                </label>
+                            </div>
+
+                            <div id="batchControlsWrapper" class="hidden">
+                                <p class="text-sm text-brand-dark mb-3">
+                                    <i class="ph-bold ph-info"></i> 
+                                    Cuando activas esta opción, el sistema aplicará <strong>FEFO</strong> (First Expire, First Out) automáticamente al vender.
+                                </p>
+                                <div class="p-3 bg-white rounded-lg text-xs text-brand-gray">
+                                    Los lotes se gestionan desde el módulo de <strong>Compras</strong> al recibir mercadería.
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </form>
+
+            <!-- Footer -->
+            <div class="modal-footer">
+                <button type="button" id="btnCancelModal" class="btn btn-secondary">
+                    Cancelar
+                </button>
+                <button type="submit" form="productForm" class="btn btn-primary">
+                    <i class="ph-bold ph-check-circle"></i>
+                    Guardar Producto
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <!-- SheetJS para Excel -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+    
+    <!-- jsPDF para PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+    
+    <script src="../../../js/app.js"></script>
+    <script src="../../../js/app/sidebar.js"></script>
+    <script src="../../../js/services/api.js"></script>
+    <script src="../../../js/utils/export-manager.js"></script>
+    <script src="../../../js/sucursal/categories.js"></script>
+    <script src="../../../js/sucursal/products.js"></script>
+    
+    <script>
+        // Esperar a que DataTables se cargue completamente
+        function initWhenReady() {
+            console.log('🔍 Verificando DataTables...', typeof jQuery !== 'undefined' && typeof jQuery.fn.DataTable !== 'undefined');
+            
+            if (typeof jQuery !== 'undefined' && typeof jQuery.fn.DataTable !== 'undefined') {
+                console.log('✅ DataTables cargado, iniciando módulo...');
+                if (typeof window.initProductsModule === 'function') {
+                    window.initProductsModule();
+                }
+            } else {
+                console.log('⏳ Esperando DataTables...');
+                setTimeout(initWhenReady, 100);
+            }
+        }
+        
+        initWhenReady();
+    </script>
+
+</body>
+</html>

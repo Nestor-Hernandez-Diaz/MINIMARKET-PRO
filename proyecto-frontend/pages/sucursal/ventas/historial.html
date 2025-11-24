@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial de Ventas | Minimarket Pro</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#1B2559',
+                            primary: '#2563EB',
+                            light: '#F4F7FE',
+                            gray: '#A3AED0',
+                            success: '#05CD99',
+                            warning: '#FFCE20',
+                            danger: '#EE5D50'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    
+    <!-- DataTables -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.dataTables.min.css">
+    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.html5.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+    
+    <!-- SheetJS para Excel -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+    
+    <!-- jsPDF para PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+    
+    <!-- SweetAlert2 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="../../../css/styles.css">
+    
+    <style>
+        /* KPI Cards */
+        .kpi-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .kpi-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .kpi-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        
+        /* Chart containers */
+        .chart-container {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            height: 100%;
+        }
+        
+        /* DataTables customización */
+        .dataTables_wrapper .dataTables_filter input,
+        .dataTables_wrapper .dataTables_length select {
+            border: 1px solid #E9EDF7 !important;
+            border-radius: 8px !important;
+            padding: 0.5rem 0.75rem !important;
+        }
+        
+        .dataTables_wrapper .dataTables_paginate .paginate_button {
+            padding: 0.25rem 0.75rem !important;
+            margin: 0 0.125rem !important;
+            border-radius: 6px !important;
+            border: 1px solid #E9EDF7 !important;
+        }
+        
+        .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+            background: #2563EB !important;
+            color: white !important;
+            border-color: #2563EB !important;
+        }
+        
+        /* Row expansion */
+        .sale-details-row {
+            background: #F9FAFB;
+            padding: 1rem;
+        }
+        
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        
+        .action-btn-primary {
+            background: #EFF6FF;
+            color: #2563EB;
+        }
+        
+        .action-btn-primary:hover {
+            background: #2563EB;
+            color: white;
+        }
+        
+        .action-btn-success {
+            background: #F0FDF4;
+            color: #16A34A;
+        }
+        
+        .action-btn-success:hover {
+            background: #16A34A;
+            color: white;
+        }
+        
+        .action-btn-danger {
+            background: #FEF2F2;
+            color: #DC2626;
+        }
+        
+        .action-btn-danger:hover {
+            background: #DC2626;
+            color: white;
+        }
+    </style>
+</head>
+<body class="antialiased overflow-hidden">
+
+    <!-- ============================================
+         CONTENEDOR PRINCIPAL
+         ============================================ -->
+    <div class="flex h-screen w-full">
+
+        <!-- ══════════════════════════════════════════════════════════════════════════════ -->
+        <!-- SIDEBAR (Navegación Lateral) -->
+        <!-- ══════════════════════════════════════════════════════════════════════════════ -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-white transition-transform duration-300 transform -translate-x-full lg:translate-x-0 lg:static lg:inset-0 shadow-xl lg:shadow-none flex flex-col border-r border-gray-100">
+            
+            <!-- Logo Area -->
+            <div class="h-20 flex items-center justify-center border-b border-gray-50 px-6">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 bg-brand-primary rounded-xl flex items-center justify-center text-white shadow-lg shadow-blue-500/30">
+                        <i class="ph-fill ph-basket text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold tracking-tight text-brand-dark leading-none">
+                            MINIMARKET <span class="text-brand-primary">PRO</span>
+                        </h1>
+                        <p class="text-[10px] text-brand-gray font-semibold uppercase tracking-wide">SaaS Multi-tenant</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu Items -->
+            <nav class="flex-1 px-4 py-6 space-y-1 overflow-y-auto custom-scrollbar" id="sidebar-nav">
+                <!-- Se carga dinámicamente desde sidebar.js -->
+            </nav>
+
+            <!-- User Profile (Bottom Sidebar) -->
+            <div class="p-4 border-t border-gray-50">
+                <div class="flex items-center gap-3 p-3 rounded-xl bg-brand-light hover:bg-blue-50 cursor-pointer transition-colors group">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-primary to-purple-600 flex items-center justify-center text-white font-bold text-sm shadow-md">
+                        JS
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-bold text-brand-dark truncate">Juan Soto</p>
+                        <p class="text-xs text-brand-gray truncate">Administrador</p>
+                    </div>
+                    <i class="ph-bold ph-caret-right text-brand-gray group-hover:text-brand-primary transition-colors"></i>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Overlay para móvil -->
+        <div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-40 lg:hidden hidden"></div>
+
+        <!-- ══════════════════════════════════════════════════════════════════════════════ -->
+        <!-- CONTENIDO PRINCIPAL -->
+        <!-- ══════════════════════════════════════════════════════════════════════════════ -->
+        <main class="flex-1 flex flex-col overflow-hidden bg-brand-light">
+            
+            <!-- Header -->
+            <header class="h-20 bg-white border-b border-gray-100 px-6 flex items-center shadow-sm">
+                <button id="sidebar-toggle" class="lg:hidden text-brand-dark hover:text-brand-primary mr-4">
+                    <i class="ph-bold ph-list text-2xl"></i>
+                </button>
+                <div>
+                    <h1 class="text-2xl font-bold text-brand-dark">Historial de Ventas</h1>
+                    <p class="text-sm text-brand-gray">Consulta y análisis de transacciones</p>
+                </div>
+            </header>
+
+            <!-- Contenido con scroll -->
+            <div class="flex-1 overflow-y-auto p-6">
+                
+                <!-- ══════════════════════════════════════════════════════════════════════════════ -->
+                <!-- KPIs DASHBOARD -->
+                <!-- ══════════════════════════════════════════════════════════════════════════════ -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+                
+                <!-- KPI: Total Ventas -->
+                <div class="kpi-card">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="kpi-icon bg-blue-100 text-brand-primary">
+                            <i class="ph-bold ph-currency-dollar"></i>
+                        </div>
+                        <span class="text-xs font-semibold text-green-600 bg-green-50 px-2 py-1 rounded">
+                            +12.5%
+                        </span>
+                    </div>
+                    <p class="text-sm text-brand-gray mb-1">Total Ventas</p>
+                    <h3 class="text-2xl font-bold text-brand-dark" id="kpiTotalSales">S/ 0.00</h3>
+                    <p class="text-xs text-brand-gray mt-2">
+                        <i class="ph ph-calendar"></i>
+                        <span id="kpiPeriod">Hoy</span>
+                    </p>
+                </div>
+                
+                <!-- KPI: Cantidad Transacciones -->
+                <div class="kpi-card">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="kpi-icon bg-purple-100 text-purple-600">
+                            <i class="ph-bold ph-receipt"></i>
+                        </div>
+                        <span class="text-xs font-semibold text-green-600 bg-green-50 px-2 py-1 rounded">
+                            +8.3%
+                        </span>
+                    </div>
+                    <p class="text-sm text-brand-gray mb-1">Transacciones</p>
+                    <h3 class="text-2xl font-bold text-brand-dark" id="kpiTotalTrans">0</h3>
+                    <p class="text-xs text-brand-gray mt-2">
+                        <i class="ph ph-trend-up"></i>
+                        <span id="kpiAvgItems">0</span> items promedio
+                    </p>
+                </div>
+                
+                <!-- KPI: Ticket Promedio -->
+                <div class="kpi-card">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="kpi-icon bg-green-100 text-brand-success">
+                            <i class="ph-bold ph-shopping-cart"></i>
+                        </div>
+                        <span class="text-xs font-semibold text-red-600 bg-red-50 px-2 py-1 rounded">
+                            -2.1%
+                        </span>
+                    </div>
+                    <p class="text-sm text-brand-gray mb-1">Ticket Promedio</p>
+                    <h3 class="text-2xl font-bold text-brand-dark" id="kpiAvgTicket">S/ 0.00</h3>
+                    <p class="text-xs text-brand-gray mt-2">
+                        <i class="ph ph-chart-line"></i>
+                        Por transacción
+                    </p>
+                </div>
+                
+                <!-- KPI: Método Más Usado -->
+                <div class="kpi-card">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="kpi-icon bg-orange-100 text-orange-600">
+                            <i class="ph-bold ph-credit-card"></i>
+                        </div>
+                        <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-2 py-1 rounded" id="kpiMethodPercent">
+                            0%
+                        </span>
+                    </div>
+                    <p class="text-sm text-brand-gray mb-1">Método Popular</p>
+                    <h3 class="text-lg font-bold text-brand-dark" id="kpiTopMethod">Efectivo</h3>
+                    <p class="text-xs text-brand-gray mt-2">
+                        <i class="ph ph-wallet"></i>
+                        Método más usado
+                    </p>
+                </div>
+                
+            </div>
+
+            <!-- ══════════════════════════════════════════════════════════════════════════════ -->
+            <!-- FILTROS -->
+            <!-- ══════════════════════════════════════════════════════════════════════════════ -->
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-6">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+                    <div>
+                        <label class="form-label">Fecha Desde</label>
+                        <input type="date" id="filterDateFrom" class="form-input">
+                    </div>
+                    <div>
+                        <label class="form-label">Fecha Hasta</label>
+                        <input type="date" id="filterDateTo" class="form-input">
+                    </div>
+                    <div>
+                        <label class="form-label">Tipo Comprobante</label>
+                        <select id="filterDocType" class="form-input">
+                            <option value="">Todos</option>
+                            <option value="boleta">Boleta</option>
+                            <option value="factura">Factura</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="form-label">Método de Pago</label>
+                        <select id="filterPaymentMethod" class="form-input">
+                            <option value="">Todos</option>
+                            <option value="cash">Efectivo</option>
+                            <option value="card">Tarjeta</option>
+                            <option value="yape">Yape</option>
+                            <option value="plin">Plin</option>
+                            <option value="transfer">Transferencia</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between">
+                    <div class="flex gap-2">
+                        <button class="date-preset-btn" data-preset="today">Hoy</button>
+                        <button class="date-preset-btn" data-preset="yesterday">Ayer</button>
+                        <button class="date-preset-btn" data-preset="week">Semana</button>
+                        <button class="date-preset-btn" data-preset="month">Mes</button>
+                        <button class="date-preset-btn" data-preset="all">Todo</button>
+                    </div>
+                    <div class="flex gap-2">
+                        <button id="clearFiltersBtn" class="btn btn-secondary">
+                            <i class="ph ph-x-circle"></i>
+                            Limpiar
+                        </button>
+                        <button id="applyFiltersBtn" class="btn btn-primary">
+                            <i class="ph-bold ph-magnifying-glass"></i>
+                            Buscar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══════════════════════════════════════════════════════════════════════════════ -->
+            <!-- TABLA DE VENTAS -->
+            <!-- ══════════════════════════════════════════════════════════════════════════════ -->
+            <div class="bg-white rounded-2xl shadow-sm p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-bold text-brand-dark">
+                        <i class="ph-bold ph-list"></i>
+                        Listado de Ventas
+                    </h3>
+                    <div class="flex gap-2">
+                        <button onclick="window.location.href='monitor-sunat.html'" class="px-4 py-2 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-lg shadow-lg shadow-blue-500/30 hover:shadow-xl hover:shadow-blue-500/40 transition-all flex items-center gap-2 font-medium">
+                            <i class="ph-fill ph-cloud-check text-lg"></i>
+                            Monitor SUNAT
+                        </button>
+                        <button id="exportExcelBtn" class="action-btn action-btn-success">
+                            <i class="ph-bold ph-file-xls"></i>
+                            Excel
+                        </button>
+                        <button id="exportPdfBtn" class="action-btn action-btn-danger">
+                            <i class="ph-bold ph-file-pdf"></i>
+                            PDF
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="overflow-x-auto">
+                    <table id="salesTable" class="display nowrap" style="width: 100%;">
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>Fecha/Hora</th>
+                                <th>Comprobante</th>
+                                <th>Cliente</th>
+                                <th>Items</th>
+                                <th>Total</th>
+                                <th>Estado SUNAT</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Se llena dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            </div> <!-- Fin contenido con scroll -->
+            
+        </main> <!-- Fin main -->
+        
+    </div> <!-- Fin contenedor principal -->
+
+    <!-- Scripts -->
+    <script src="../../../js/app.js"></script>
+    <script src="../../../js/app/sidebar.js"></script>
+    <script src="../../../js/utils/export-manager.js"></script>
+    <script src="../../../js/sucursal/sales-history.js"></script>
+    
+    <style>
+        .date-preset-btn {
+            padding: 0.5rem 1rem;
+            background: #F4F7FE;
+            border: 1px solid #E9EDF7;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #1B2559;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .date-preset-btn:hover,
+        .date-preset-btn.active {
+            background: #2563EB;
+            color: white;
+            border-color: #2563EB;
+        }
+    </style>
+
+</body>
+</html>
