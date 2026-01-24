@@ -44,8 +44,8 @@
             <p class="px-4 text-xs font-bold text-brand-gray uppercase tracking-wider mb-3">Principal</p>
             
             <div class="menu-item">
-                <a href="${prefix}dashboard.html" class="flex items-center gap-3 px-4 py-3 text-brand-gray hover:bg-gray-50 hover:text-brand-dark rounded-xl transition-all">
-                    <i class="ph-bold ph-squares-four text-xl"></i>
+                <a href="${prefix}dashboard.html" class="flex items-center gap-3 px-4 py-3 text-brand-gray hover:bg-gray-50 hover:text-brand-dark rounded-xl transition-all group">
+                    <i class="ph-bold ph-squares-four text-xl group-hover:text-brand-primary transition-colors"></i>
                     <span class="font-semibold text-sm">Dashboard</span>
                 </a>
             </div>
@@ -124,6 +124,12 @@
                             Listas de Precios
                         </a>
                     </div>
+                    <div class="menu-item">
+                        <a href="${prefix}catalogo/unidad-medida.html" class="flex items-center gap-2 px-4 py-2 text-sm text-brand-gray hover:text-brand-primary hover:bg-blue-50 rounded-lg transition-all">
+                            <i class="ph-bold ph-ruler text-base"></i>
+                            Unidades de Medida
+                        </a>
+                    </div>
                 </div>
             </div>
 
@@ -175,8 +181,8 @@
 
             <!-- Configuración -->
             <div class="menu-item">
-                <a href="${prefix}config/empresa.html" class="flex items-center gap-3 px-4 py-3 text-brand-gray hover:bg-gray-50 hover:text-brand-dark rounded-xl transition-all">
-                    <i class="ph-bold ph-gear text-xl"></i>
+                <a href="${prefix}config/empresa.html" class="flex items-center gap-3 px-4 py-3 text-brand-gray hover:bg-gray-50 hover:text-brand-dark rounded-xl transition-all group">
+                    <i class="ph-bold ph-gear text-xl group-hover:text-brand-primary transition-colors"></i>
                     <span class="font-semibold text-sm">Configuración</span>
                 </a>
             </div>
@@ -336,39 +342,63 @@
      */
     function setActiveMenuItem() {
         const currentPath = window.location.pathname;
+        const currentFile = currentPath.split('/').pop(); // Obtener solo el nombre del archivo
         
-        // Remover clase 'active' de todos los items
-        menuItems.forEach(item => {
-            item.classList.remove('active');
-            const link = item.querySelector('a');
-            if (link) {
-                link.classList.remove('bg-brand-primary', 'text-white', 'shadow-lg', 'shadow-blue-500/30');
-                link.classList.add('text-brand-gray');
+        // Remover clase 'active' de todos los items y restablecer estilos
+        const allLinks = document.querySelectorAll('#sidebar-nav a');
+        allLinks.forEach(link => {
+            const item = link.closest('.menu-item');
+            if (item) {
+                item.classList.remove('active');
+            }
+            link.classList.remove('bg-brand-primary', 'text-white', 'shadow-lg', 'shadow-blue-500/30');
+            link.classList.add('text-brand-gray');
+            
+            // Remover estilos de iconos
+            const icon = link.querySelector('i');
+            if (icon) {
+                icon.classList.remove('text-brand-primary', 'text-white');
             }
         });
         
         // Encontrar y marcar el item activo
-        menuItems.forEach(item => {
-            const link = item.querySelector('a');
-            if (!link) return;
-            
+        let activeFound = false;
+        allLinks.forEach(link => {
             const href = link.getAttribute('href');
+            if (!href) return;
             
-            // Comparar rutas
-            if (href && currentPath.includes(href.split('?')[0])) {
-                item.classList.add('active');
+            const hrefFile = href.split('/').pop().split('?')[0]; // Obtener nombre del archivo del href
+            
+            // Comparar exactamente el nombre del archivo
+            if (hrefFile === currentFile) {
+                activeFound = true;
+                const item = link.closest('.menu-item');
+                
+                if (item) {
+                    item.classList.add('active');
+                }
+                
                 link.classList.remove('text-brand-gray');
                 link.classList.add('bg-brand-primary', 'text-white', 'shadow-lg', 'shadow-blue-500/30');
                 
+                // Hacer el ícono blanco cuando está activo
+                const icon = link.querySelector('i');
+                if (icon) {
+                    icon.classList.add('text-white');
+                    icon.classList.remove('text-brand-primary');
+                }
+                
                 // Si está dentro de un submenú, abrirlo
-                const parentSubmenu = item.closest('.submenu');
+                const parentSubmenu = link.closest('.submenu');
                 if (parentSubmenu) {
-                    const parentMenuItem = parentSubmenu.closest('.menu-item');
-                    const icon = parentMenuItem.querySelector('.submenu-icon');
+                    const parentMenuItem = parentSubmenu.closest('.menu-item[data-menu]');
+                    const toggleIcon = parentMenuItem?.querySelector('.submenu-icon');
                     
                     parentSubmenu.classList.remove('hidden');
-                    icon?.classList.add('rotate-90');
-                    parentMenuItem.classList.add('active');
+                    toggleIcon?.classList.add('rotate-90');
+                    if (parentMenuItem) {
+                        parentMenuItem.classList.add('active');
+                    }
                 }
             }
         });

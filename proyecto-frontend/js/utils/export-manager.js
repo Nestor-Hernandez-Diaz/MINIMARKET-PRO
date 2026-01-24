@@ -300,43 +300,71 @@ const ExportManager = {
             });
 
             // ═══════════════════════════════════════════════════════════════════
-            // RESUMEN FINAL (si existe y hay espacio)
+            // RESUMEN FINAL (si existe)
             // ═══════════════════════════════════════════════════════════════════
             
-            if (config.summary) {
-                const finalY = doc.lastAutoTable.finalY + 10;
+            if (config.summary && Object.keys(config.summary).length > 0) {
+                // Calcular altura necesaria para el resumen
+                const summaryEntries = Object.entries(config.summary);
+                const rowsNeeded = Math.ceil(summaryEntries.length / 3);
+                const summaryHeight = 20 + (rowsNeeded * 8); // Título + filas
                 
-                if (finalY < pageHeight - 50) {
-                    // Fondo del resumen
-                    doc.setFillColor(249, 250, 251);
-                    doc.rect(margin, finalY, pageWidth - (margin * 2), 30, 'F');
-                    
-                    // Título del resumen
-                    doc.setTextColor(0);
-                    doc.setFontSize(10);
+                let finalY = (doc.lastAutoTable && doc.lastAutoTable.finalY) 
+                    ? doc.lastAutoTable.finalY + 15 
+                    : 100;
+                
+                // Si no hay espacio, añadir nueva página
+                if (finalY + summaryHeight > pageHeight - 20) {
+                    doc.addPage();
+                    finalY = 20;
+                }
+                
+                // Fondo del resumen
+                doc.setFillColor(249, 250, 251);
+                doc.rect(margin, finalY, pageWidth - (margin * 2), summaryHeight, 'F');
+                
+                // Borde del resumen
+                doc.setDrawColor(229, 231, 235);
+                doc.rect(margin, finalY, pageWidth - (margin * 2), summaryHeight, 'S');
+                
+                // Título del resumen
+                doc.setTextColor(59, 130, 246); // primaryColor
+                doc.setFontSize(11);
+                doc.setFont(undefined, 'bold');
+                doc.text('RESUMEN', margin + 5, finalY + 10);
+                
+                // Línea divisoria
+                doc.setDrawColor(59, 130, 246);
+                doc.line(margin + 5, finalY + 13, margin + 50, finalY + 13);
+                
+                // Datos del resumen
+                doc.setFontSize(9);
+                
+                let summaryX = margin + 8;
+                let summaryY = finalY + 22;
+                let column = 0;
+                const columnWidth = (pageWidth - (margin * 2) - 10) / 3;
+                
+                for (const [key, value] of summaryEntries) {
+                    // Clave en negrita gris
                     doc.setFont(undefined, 'bold');
-                    doc.text('RESUMEN:', margin + 5, finalY + 10);
+                    doc.setTextColor(107, 114, 128); // gray-500
+                    const keyText = `${key}: `;
+                    doc.text(keyText, summaryX, summaryY);
                     
-                    // Datos del resumen
+                    // Valor en negro
+                    const keyWidth = doc.getTextWidth(keyText);
                     doc.setFont(undefined, 'normal');
-                    doc.setFontSize(9);
+                    doc.setTextColor(17, 24, 39); // gray-900
+                    doc.text(String(value), summaryX + keyWidth, summaryY);
                     
-                    let summaryX = margin + 5;
-                    let summaryY = finalY + 17;
-                    let column = 0;
-                    const columnWidth = (pageWidth - (margin * 2)) / 3;
-                    
-                    for (const [key, value] of Object.entries(config.summary)) {
-                        doc.text(`${key}: ${value}`, summaryX, summaryY);
-                        
-                        column++;
-                        if (column >= 3) {
-                            column = 0;
-                            summaryX = margin + 5;
-                            summaryY += 7;
-                        } else {
-                            summaryX += columnWidth;
-                        }
+                    column++;
+                    if (column >= 3) {
+                        column = 0;
+                        summaryX = margin + 8;
+                        summaryY += 8;
+                    } else {
+                        summaryX += columnWidth;
                     }
                 }
             }
