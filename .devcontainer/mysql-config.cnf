@@ -1,0 +1,27 @@
+[mysqld]
+# Configuración para desarrollo de MINIMARKET PRO
+
+# Codificación UTF-8 (soporte completo español)
+character-set-server=utf8mb4
+collation-server=utf8mb4_unicode_ci
+
+# Zona horaria Perú (tu región)
+default-time-zone='-05:00'
+
+# Límites generosos para desarrollo
+max_connections=200
+max_allowed_packet=64M
+
+# Logs de queries lentas (debugging)
+slow_query_log=1
+slow_query_log_file=/var/log/mysql/slow-query.log
+long_query_time=2
+
+# Modo SQL relajado para desarrollo
+sql_mode=''
+
+[mysql]
+default-character-set=utf8mb4
+
+[client]
+default-character-set=utf8mb4

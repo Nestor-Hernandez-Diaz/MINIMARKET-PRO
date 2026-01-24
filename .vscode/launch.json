@@ -1,0 +1,14 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": " Launch Frontend (Chrome)",
+            "type": "chrome",
+            "request": "launch",
+            "url": "http://localhost:8080/pages/sucursal/dashboard.html",
+            "webRoot": "${workspaceFolder}/proyecto-frontend",
+            "userDataDir": false,
+            "preLaunchTask": " Iniciar Frontend (Live Server)"
+        }
+    ]
+}

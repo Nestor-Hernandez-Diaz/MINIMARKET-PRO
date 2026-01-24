@@ -1,0 +1,64 @@
+﻿{
+    "name": "MINIMARKET PRO - Frontend",
+    "dockerComposeFile": "docker-compose.yml",
+    "service": "app",
+    "workspaceFolder": "/workspace",
+    "features": {
+        "ghcr.io/devcontainers/features/node:1": {
+            "version": "20"
+        }
+    },
+    "onCreateCommand": "sudo apt-get update && sudo apt-get install -y default-mysql-client",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ecmel.vscode-html-css",
+                "dbaeumer.vscode-eslint",
+                "ritwickdey.LiveServer",
+                "formulahendry.auto-close-tag",
+                "formulahendry.auto-rename-tag",
+                "mtxr.sqltools",
+                "mtxr.sqltools-driver-mysql",
+                "esbenp.prettier-vscode",
+                "streetsidesoftware.code-spell-checker",
+                "usernamehw.errorlens",
+                "wayou.vscode-todo-highlight",
+                "bradlc.vscode-tailwindcss"
+            ],
+            "settings": {
+                "editor.formatOnSave": true,
+                "editor.defaultFormatter": "esbenp.prettier-vscode",
+                "editor.tabSize": 4,
+                "files.autoSave": "afterDelay",
+                "files.autoSaveDelay": 1000,
+                "liveServer.settings.port": 8080,
+                "liveServer.settings.root": "/workspace/proyecto-frontend",
+                "liveServer.settings.CustomBrowser": "chrome",
+                "sqltools.connections": [
+                    {
+                        "name": "MINIMARKET PRO - MySQL",
+                        "driver": "MySQL",
+                        "server": "mysql",
+                        "port": 3306,
+                        "database": "minimarket_pro",
+                        "username": "root",
+                        "password": "minimarket2026"
+                    }
+                ]
+            }
+        }
+    },
+    "postCreateCommand": "bash .devcontainer/post-create.sh",
+    "forwardPorts": [8080, 3306],
+    "portsAttributes": {
+        "8080": {
+            "label": "Frontend Server",
+            "onAutoForward": "notify"
+        },
+        "3306": {
+            "label": "MySQL Database",
+            "onAutoForward": "silent"
+        }
+    },
+    "remoteUser": "node"
+}

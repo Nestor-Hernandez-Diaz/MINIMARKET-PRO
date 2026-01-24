@@ -1,0 +1,41 @@
+﻿name: minimarket-pro
+
+services:
+  app:
+    image: mcr.microsoft.com/devcontainers/javascript-node:18-bullseye
+    volumes:
+      - ../:/workspace:cached
+    command: sleep infinity
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - minimarket
+
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: minimarket2026
+      MYSQL_DATABASE: minimarket_pro
+      MYSQL_ROOT_HOST: '%'
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks:
+      - minimarket
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-pminimarket2026"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+volumes:
+  mysql-data:
+    driver: local
+
+networks:
+  minimarket:
+    driver: bridge
