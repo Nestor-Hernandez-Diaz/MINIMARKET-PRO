@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="description" content="Página de referencia con todos los componentes - Minimarket Pro">
+    <title>Referencia de Componentes - Minimarket Pro</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+    
+    <!-- Fuente: DM Sans (OBLIGATORIA) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+    
+    <!-- Iconos: Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web@2.0.3"></script>
+    
+    <!-- Tailwind CSS con configuración estándar -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['DM Sans', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            dark: '#1B2559',
+                            primary: '#4318FF',
+                            light: '#F4F7FE',
+                            gray: '#A3AED0',
+                            success: '#05CD99',
+                            warning: '#FFCE20',
+                            danger: '#EE5D50',
+                        }
+                    },
+                    boxShadow: {
+                        'card': '0px 18px 40px rgba(112, 144, 176, 0.12)',
+                        'soft': '0px 4px 12px rgba(0, 0, 0, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
+    
+    <!-- Sistema de Diseño (OBLIGATORIO) -->
+    <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body class="antialiased overflow-hidden">
+
+    <!-- Contenedor Principal -->
+    <div class="flex h-screen w-full">
+
+        <!-- ============================================
+             SIDEBAR (Navegación Lateral)
+             ============================================ -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-white transition-transform duration-300 transform -translate-x-full lg:translate-x-0 lg:static lg:inset-0 shadow-xl lg:shadow-none flex flex-col border-r border-gray-100">
+            
+            <!-- Logo Area (altura: 80px) -->
+            <div class="h-20 flex items-center justify-center border-b border-gray-50 px-6">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 bg-brand-primary rounded-xl flex items-center justify-center text-white shadow-lg shadow-blue-500/30">
+                        <i class="ph-fill ph-basket text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold tracking-tight text-brand-dark leading-none">
+                            MINIMARKET <span class="text-brand-primary">PRO</span>
+                        </h1>
+                        <p class="text-[10px] text-brand-gray font-semibold uppercase tracking-wide">SaaS Multi-tenant</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu Items (dinámico vía sidebar.js) -->
+            <nav class="flex-1 px-4 py-6 space-y-1 overflow-y-auto custom-scrollbar" id="sidebar-nav">
+                <!-- Se carga dinámicamente desde sidebar.js -->
+            </nav>
+
+            <!-- User Profile (footer del sidebar) -->
+            <div class="p-4 border-t border-gray-50">
+                <div class="flex items-center gap-3 p-3 rounded-xl bg-brand-light hover:bg-blue-50 cursor-pointer transition-colors group">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-primary to-purple-600 flex items-center justify-center text-white font-bold text-sm shadow-md">
+                        JS
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-bold text-brand-dark truncate">Juan Soto</p>
+                        <p class="text-xs text-brand-gray truncate">Administrador</p>
+                    </div>
+                    <i class="ph-bold ph-caret-right text-brand-gray group-hover:text-brand-primary transition-colors"></i>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Overlay para móvil (OBLIGATORIO) -->
+        <div id="sidebar-overlay" class="fixed inset-0 bg-brand-dark/50 z-40 hidden lg:hidden backdrop-blur-sm"></div>
+
+        <!-- ============================================
+             ÁREA DE CONTENIDO PRINCIPAL
+             ============================================ -->
+        <div class="flex-1 flex flex-col h-full relative overflow-hidden">
+
+            <!-- ============================================
+                 HEADER SUPERIOR (altura: 80px)
+                 ============================================ -->
+            <header class="h-20 bg-brand-light/50 backdrop-blur-md flex items-center justify-between px-6 lg:px-8 z-30 sticky top-0 border-b border-gray-100">
+                
+                <!-- Left: Toggle Móvil + Breadcrumbs -->
+                <div class="flex items-center gap-4">
+                    <button id="sidebar-toggle" class="lg:hidden p-2 text-brand-dark rounded-lg hover:bg-white transition-colors shadow-sm">
+                        <i class="ph-bold ph-list text-2xl"></i>
+                    </button>
+                    
+                    <div class="flex flex-col">
+                        <span class="text-xs text-brand-gray font-medium">Sistema / Referencia</span>
+                        <h2 class="text-2xl font-bold text-brand-dark">Componentes y Patrones</h2>
+                    </div>
+                </div>
+
+                <!-- Right: Acciones del Header -->
+                <div class="flex items-center gap-3">
+                    <!-- Notifications -->
+                    <button class="w-10 h-10 rounded-full flex items-center justify-center text-brand-gray hover:bg-white hover:text-brand-primary transition-colors relative shadow-sm border border-gray-100 bg-white">
+                        <i class="ph-bold ph-bell text-xl"></i>
+                        <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+                    </button>
+
+                    <!-- Selector de Sucursal -->
+                    <div class="hidden sm:flex items-center gap-2 px-3 py-2 bg-white rounded-full cursor-pointer hover:shadow-md transition-all border border-gray-100">
+                        <i class="ph-fill ph-storefront text-brand-primary"></i>
+                        <span class="text-xs font-bold text-brand-dark">Tienda Principal</span>
+                        <i class="ph-bold ph-caret-down text-xs text-brand-gray"></i>
+                    </div>
+
+                    <!-- Avatar de Usuario -->
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Juan" alt="Avatar" class="w-10 h-10 rounded-full border-2 border-white shadow-md cursor-pointer hover:border-brand-primary transition-colors">
+                </div>
+            </header>
+
+            <!-- ============================================
+                 CONTENIDO PRINCIPAL (Scrollable)
+                 ============================================ -->
+            <main class="flex-1 overflow-y-auto p-6 lg:p-8 scroll-smooth custom-scrollbar">
+                
+                <!-- ============================================
+                     KPI CARDS - ESTADÍSTICAS
+                     ============================================ -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                    
+                    <!-- KPI Card - Primary -->
+                    <div class="kpi-card">
+                        <div class="kpi-icon kpi-icon-primary">
+                            <i class="ph-fill ph-chart-bar"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <p class="kpi-label">Total Registros</p>
+                            <p class="kpi-value" id="kpi-total">1,234</p>
+                        </div>
+                    </div>
+                    
+                    <!-- KPI Card - Success -->
+                    <div class="kpi-card">
+                        <div class="kpi-icon kpi-icon-success">
+                            <i class="ph-fill ph-check-circle"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <p class="kpi-label">Activos</p>
+                            <p class="kpi-value" id="kpi-active">890</p>
+                        </div>
+                    </div>
+                    
+                    <!-- KPI Card - Warning -->
+                    <div class="kpi-card">
+                        <div class="kpi-icon kpi-icon-warning">
+                            <i class="ph-fill ph-warning"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <p class="kpi-label">Pendientes</p>
+                            <p class="kpi-value" id="kpi-pending">234</p>
+                        </div>
+                    </div>
+                    
+                    <!-- KPI Card - Info -->
+                    <div class="kpi-card">
+                        <div class="kpi-icon kpi-icon-info">
+                            <i class="ph-fill ph-chart-pie-slice"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <p class="kpi-label">Promedio</p>
+                            <p class="kpi-value" id="kpi-average">310</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ============================================
+                     FILTROS AVANZADOS
+                     ============================================ -->
+                <div class="card mb-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                        
+                        <!-- Filtro 1: Select -->
+                        <div class="form-group">
+                            <label class="form-label">Categoría</label>
+                            <select id="filterCategory" class="form-select">
+                                <option value="">Todas las categorías</option>
+                                <option value="1">Electrónica</option>
+                                <option value="2">Alimentos</option>
+                                <option value="3">Bebidas</option>
+                                <option value="4">Limpieza</option>
+                            </select>
+                        </div>
+
+                        <!-- Filtro 2: Select Estado -->
+                        <div class="form-group">
+                            <label class="form-label">Estado</label>
+                            <select id="filterStatus" class="form-select">
+                                <option value="">Todos</option>
+                                <option value="active">Activo</option>
+                                <option value="inactive">Inactivo</option>
+                                <option value="pending">Pendiente</option>
+                            </select>
+                        </div>
+
+                        <!-- Filtro 3: Fecha Desde -->
+                        <div class="form-group">
+                            <label class="form-label">Fecha Desde</label>
+                            <input type="date" id="filterDateFrom" class="form-input">
+                        </div>
+
+                        <!-- Filtro 4: Fecha Hasta -->
+                        <div class="form-group">
+                            <label class="form-label">Fecha Hasta</label>
+                            <input type="date" id="filterDateTo" class="form-input">
+                        </div>
+                    </div>
+
+                    <!-- Botones de Filtro -->
+                    <div class="flex gap-2 mt-4">
+                        <button id="btnApplyFilters" class="btn btn-primary">
+                            <i class="ph-bold ph-funnel"></i>
+                            Aplicar Filtros
+                        </button>
+                        <button id="btnClearFilters" class="btn btn-secondary">
+                            <i class="ph-bold ph-x"></i>
+                            Limpiar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Toolbar de Acciones -->
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h2 class="text-xl font-semibold text-brand-dark">Tabla de Productos</h2>
+                        <p class="text-sm text-brand-gray mt-0.5">Ejemplo de DataTable con datos mock</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <!-- Botón Exportar Excel -->
+                        <button id="btnExportExcel" class="btn-export-excel">
+                            <i class="ph ph-file-xls text-lg"></i>
+                            <span class="hidden sm:inline">Excel</span>
+                        </button>
+                        <!-- Botón Exportar PDF -->
+                        <button id="btnExportPDF" class="btn-export-pdf">
+                            <i class="ph ph-file-pdf text-lg"></i>
+                            <span class="hidden sm:inline">PDF</span>
+                        </button>
+                        <!-- Botón Acción Principal -->
+                        <button id="btnCreate" class="btn btn-primary">
+                            <i class="ph-bold ph-plus-circle"></i>
+                            Crear Nuevo
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ============================================
+                     TABLA CON DATABLES
+                     ============================================ -->
+                <div class="card">
+                    <table id="dataTable" class="display" style="width:100%">
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Categoría</th>
+                                <th>Precio Compra</th>
+                                <th>Precio Venta</th>
+                                <th>Margen</th>
+                                <th>Stock</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Los datos se cargan dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- ============================================
+                     EJEMPLOS DE BOTONES Y BADGES
+                     ============================================ -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+                    
+                    <!-- Card: Botones -->
+                    <div class="card">
+                        <h3 class="text-lg font-bold text-brand-dark mb-4">Variantes de Botones</h3>
+                        
+                        <div class="space-y-3">
+                            <div class="flex flex-wrap gap-2">
+                                <button class="btn btn-primary">
+                                    <i class="ph-bold ph-check"></i>
+                                    Primary
+                                </button>
+                                <button class="btn btn-secondary">
+                                    <i class="ph-bold ph-x"></i>
+                                    Secondary
+                                </button>
+                                <button class="btn btn-danger">
+                                    <i class="ph-bold ph-trash"></i>
+                                    Danger
+                                </button>
+                                <button class="btn btn-ghost">
+                                    <i class="ph-bold ph-eye"></i>
+                                    Ghost
+                                </button>
+                            </div>
+                            
+                            <div class="divider"></div>
+                            
+                            <div class="flex flex-wrap gap-2">
+                                <button class="btn btn-primary btn-sm">Pequeño</button>
+                                <button class="btn btn-primary">Normal</button>
+                                <button class="btn btn-primary btn-lg">Grande</button>
+                            </div>
+                            
+                            <div class="divider"></div>
+                            
+                            <div class="flex flex-wrap gap-2">
+                                <button class="btn-export-excel">
+                                    <i class="ph ph-file-xls"></i>
+                                    Excel
+                                </button>
+                                <button class="btn-export-pdf">
+                                    <i class="ph ph-file-pdf"></i>
+                                    PDF
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card: Badges -->
+                    <div class="card">
+                        <h3 class="text-lg font-bold text-brand-dark mb-4">Badges de Estado</h3>
+                        
+                        <div class="space-y-3">
+                            <div class="flex flex-wrap gap-2">
+                                <span class="badge badge-success">Activo</span>
+                                <span class="badge badge-warning">Pendiente</span>
+                                <span class="badge badge-danger">Inactivo</span>
+                                <span class="badge badge-info">En Proceso</span>
+                                <span class="badge badge-gray">Sin Stock</span>
+                            </div>
+                            
+                            <div class="divider"></div>
+                            
+                            <div>
+                                <p class="text-sm text-brand-gray mb-2">Badges con iconos:</p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="badge badge-success">
+                                        <i class="ph-fill ph-check-circle"></i>
+                                        Aprobado
+                                    </span>
+                                    <span class="badge badge-warning">
+                                        <i class="ph-fill ph-warning"></i>
+                                        Alerta
+                                    </span>
+                                    <span class="badge badge-danger">
+                                        <i class="ph-fill ph-x-circle"></i>
+                                        Rechazado
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ============================================
+                     ICONOS DE ACCIONES
+                     ============================================ -->
+                <div class="card mt-6">
+                    <h3 class="text-lg font-bold text-brand-dark mb-4">Iconos de Acciones Comunes</h3>
+                    <p class="text-sm text-brand-gray mb-6">Iconos estándar para acciones en tablas y formularios</p>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-brand-light">
+                                <tr>
+                                    <th class="px-4 py-3 text-left text-sm font-bold text-brand-dark">Acción</th>
+                                    <th class="px-4 py-3 text-left text-sm font-bold text-brand-dark">Icono</th>
+                                    <th class="px-4 py-3 text-left text-sm font-bold text-brand-dark">Clase Phosphor</th>
+                                    <th class="px-4 py-3 text-left text-sm font-bold text-brand-dark">Ejemplo en Botón</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                <tr class="hover:bg-brand-light/50 transition-colors">
+                                    <td class="px-4 py-3 text-sm text-brand-dark font-medium">Crear/Agregar</td>
+                                    <td class="px-4 py-3"><i class="ph-bold ph-plus-circle text-brand-primary text-2xl"></i></td>
+                                    <td class="px-4 py-3"><code class="text-xs bg-gray-100 px-2 py-1 rounded">ph-bold ph-plus-circle</code></td>
+                                    <td class="px-4 py-3">
+                                        <button class="action-btn action-btn-create">
+                                            <i class="ph-bold ph-plus-circle"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-brand-light/50 transition-colors">
+                                    <td class="px-4 py-3 text-sm text-brand-dark font-medium">Editar</td>
+                                    <td class="px-4 py-3"><i class="ph ph-pencil-simple text-blue-600 text-2xl"></i></td>
+                                    <td class="px-4 py-3"><code class="text-xs bg-gray-100 px-2 py-1 rounded">ph ph-pencil-simple</code></td>
+                                    <td class="px-4 py-3">
+                                        <button class="action-btn action-btn-edit">
+                                            <i class="ph ph-pencil-simple"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-brand-light/50 transition-colors">
+                                    <td class="px-4 py-3 text-sm text-brand-dark font-medium">Eliminar</td>
+                                    <td class="px-4 py-3"><i class="ph ph-trash text-red-600 text-2xl"></i></td>
+                                    <td class="px-4 py-3"><code class="text-xs bg-gray-100 px-2 py-1 rounded">ph ph-trash</code></td>
+                                    <td class="px-4 py-3">
+                                        <button class="action-btn action-btn-delete">
+                                            <i class="ph ph-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-brand-light/50 transition-colors">
+                                    <td class="px-4 py-3 text-sm text-brand-dark font-medium">Ver/Detalles</td>
+                                    <td class="px-4 py-3"><i class="ph ph-eye text-gray-600 text-2xl"></i></td>
+                                    <td class="px-4 py-3"><code class="text-xs bg-gray-100 px-2 py-1 rounded">ph ph-eye</code></td>
+                                    <td class="px-4 py-3">
+                                        <button class="action-btn action-btn-view">
+                                            <i class="ph ph-eye"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-brand-light/50 transition-colors">
+                                    <td class="px-4 py-3 text-sm text-brand-dark font-medium">Buscar</td>
+                                    <td class="px-4 py-3"><i class="ph-bold ph-magnifying-glass text-gray-600 text-2xl"></i></td>
+                                    <td class="px-4 py-3"><code class="text-xs bg-gray-100 px-2 py-1 rounded">ph-bold ph-magnifying-glass</code></td>
+                                    <td class="px-4 py-3">
+                                        <button class="btn-icon-sm bg-gray-100 hover:bg-gray-200">
+                                            <i class="ph-bold ph-magnifying-glass"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-brand-light/50 transition-colors">
+                                    <td class="px-4 py-3 text-sm text-brand-dark font-medium">Filtrar</td>
+                                    <td class="px-4 py-3"><i class="ph-bold ph-funnel text-brand-primary text-2xl"></i></td>
+                                    <td class="px-4 py-3"><code class="text-xs bg-gray-100 px-2 py-1 rounded">ph-bold ph-funnel</code></td>
+                                    <td class="px-4 py-3">
+                                        <button class="btn btn-primary btn-sm">
+                                            <i class="ph-bold ph-funnel"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-brand-light/50 transition-colors">
+                                    <td class="px-4 py-3 text-sm text-brand-dark font-medium">Exportar Excel</td>
+                                    <td class="px-4 py-3"><i class="ph ph-file-xls text-green-600 text-2xl"></i></td>
+                                    <td class="px-4 py-3"><code class="text-xs bg-gray-100 px-2 py-1 rounded">ph ph-file-xls</code></td>
+                                    <td class="px-4 py-3">
+                                        <button class="btn-export-excel btn-sm">
+                                            <i class="ph ph-file-xls"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-brand-light/50 transition-colors">
+                                    <td class="px-4 py-3 text-sm text-brand-dark font-medium">Exportar PDF</td>
+                                    <td class="px-4 py-3"><i class="ph ph-file-pdf text-red-600 text-2xl"></i></td>
+                                    <td class="px-4 py-3"><code class="text-xs bg-gray-100 px-2 py-1 rounded">ph ph-file-pdf</code></td>
+                                    <td class="px-4 py-3">
+                                        <button class="btn-export-pdf btn-sm">
+                                            <i class="ph ph-file-pdf"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ============================================
+                     ICONOS DE CATEGORÍAS
+                     ============================================ -->
+                <div class="card mt-6">
+                    <h3 class="text-lg font-bold text-brand-dark mb-4">Iconos para Categorías</h3>
+                    <p class="text-sm text-brand-gray mb-6">Reemplazo de emojis con iconos Phosphor</p>
+                    
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                        <!-- Bebidas -->
+                        <div class="flex flex-col items-center gap-2 p-4 bg-brand-light rounded-xl hover:shadow-md transition-shadow">
+                            <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center shadow-sm">
+                                <i class="ph-fill ph-coffee text-brand-primary text-2xl"></i>
+                            </div>
+                            <span class="text-xs font-medium text-brand-dark">Bebidas</span>
+                        </div>
+                        
+                        <!-- Alimentos -->
+                        <div class="flex flex-col items-center gap-2 p-4 bg-brand-light rounded-xl hover:shadow-md transition-shadow">
+                            <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center shadow-sm">
+                                <i class="ph-fill ph-hamburger text-orange-500 text-2xl"></i>
+                            </div>
+                            <span class="text-xs font-medium text-brand-dark">Alimentos</span>
+                        </div>
+                        
+                        <!-- Snacks -->
+                        <div class="flex flex-col items-center gap-2 p-4 bg-brand-light rounded-xl hover:shadow-md transition-shadow">
+                            <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center shadow-sm">
+                                <i class="ph-fill ph-cookie text-amber-600 text-2xl"></i>
+                            </div>
+                            <span class="text-xs font-medium text-brand-dark">Snacks</span>
+                        </div>
+                        
+                        <!-- Lácteos -->
+                        <div class="flex flex-col items-center gap-2 p-4 bg-brand-light rounded-xl hover:shadow-md transition-shadow">
+                            <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center shadow-sm">
+                                <i class="ph-fill ph-drop text-blue-500 text-2xl"></i>
+                            </div>
+                            <span class="text-xs font-medium text-brand-dark">Lácteos</span>
+                        </div>
+                        
+                        <!-- Limpieza -->
+                        <div class="flex flex-col items-center gap-2 p-4 bg-brand-light rounded-xl hover:shadow-md transition-shadow">
+                            <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center shadow-sm">
+                                <i class="ph-fill ph-broom text-purple-500 text-2xl"></i>
+                            </div>
+                            <span class="text-xs font-medium text-brand-dark">Limpieza</span>
+                        </div>
+                        
+                        <!-- Electrónica -->
+                        <div class="flex flex-col items-center gap-2 p-4 bg-brand-light rounded-xl hover:shadow-md transition-shadow">
+                            <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center shadow-sm">
+                                <i class="ph-fill ph-lightning text-yellow-500 text-2xl"></i>
+                            </div>
+                            <span class="text-xs font-medium text-brand-dark">Electrónica</span>
+                        </div>
+                        
+                        <!-- Frutas/Verduras -->
+                        <div class="flex flex-col items-center gap-2 p-4 bg-brand-light rounded-xl hover:shadow-md transition-shadow">
+                            <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center shadow-sm">
+                                <i class="ph-fill ph-carrot text-green-500 text-2xl"></i>
+                            </div>
+                            <span class="text-xs font-medium text-brand-dark">Frutas/Verduras</span>
+                        </div>
+                        
+                        <!-- Panadería -->
+                        <div class="flex flex-col items-center gap-2 p-4 bg-brand-light rounded-xl hover:shadow-md transition-shadow">
+                            <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center shadow-sm">
+                                <i class="ph-fill ph-cake text-amber-700 text-2xl"></i>
+                            </div>
+                            <span class="text-xs font-medium text-brand-dark">Panadería</span>
+                        </div>
+                        
+                        <!-- Carnes -->
+                        <div class="flex flex-col items-center gap-2 p-4 bg-brand-light rounded-xl hover:shadow-md transition-shadow">
+                            <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center shadow-sm">
+                                <i class="ph-fill ph-fork-knife text-red-500 text-2xl"></i>
+                            </div>
+                            <span class="text-xs font-medium text-brand-dark">Carnes</span>
+                        </div>
+                        
+                        <!-- Medicinas -->
+                        <div class="flex flex-col items-center gap-2 p-4 bg-brand-light rounded-xl hover:shadow-md transition-shadow">
+                            <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center shadow-sm">
+                                <i class="ph-fill ph-first-aid-kit text-red-600 text-2xl"></i>
+                            </div>
+                            <span class="text-xs font-medium text-brand-dark">Medicinas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ============================================
+                     EJEMPLOS DE NOTIFICACIONES
+                     ============================================ -->
+                <div class="card mt-6">
+                    <h3 class="text-lg font-bold text-brand-dark mb-4">Ejemplos de Notificaciones</h3>
+                    <p class="text-sm text-brand-gray mb-6">Diferentes tipos de notificaciones con SweetAlert2</p>
+                    
+                    <div class="space-y-6">
+                        
+                        <!-- Toast Notification -->
+                        <div class="border border-gray-200 rounded-xl p-4">
+                            <div class="flex items-center justify-between mb-3">
+                                <h4 class="text-sm font-bold text-brand-dark">1. Toast (Esquina superior derecha)</h4>
+                                <button id="btnToast" class="btn btn-primary btn-sm">
+                                    <i class="ph-bold ph-bell"></i>
+                                    Probar
+                                </button>
+                            </div>
+                            <pre class="bg-gray-50 p-3 rounded-lg overflow-x-auto text-xs"><code class="language-javascript">Swal.fire({
+    position: 'top-end',
+    icon: 'success',
+    title: 'Guardado correctamente',
+    showConfirmButton: false,
+    timer: 2000,
+    toast: true
+});</code></pre>
+                        </div>
+                        
+                        <!-- Con Acción -->
+                        <div class="border border-gray-200 rounded-xl p-4">
+                            <div class="flex items-center justify-between mb-3">
+                                <h4 class="text-sm font-bold text-brand-dark">2. Notificación con Acción</h4>
+                                <button id="btnAction" class="btn btn-secondary btn-sm">
+                                    <i class="ph-bold ph-warning"></i>
+                                    Probar
+                                </button>
+                            </div>
+                            <pre class="bg-gray-50 p-3 rounded-lg overflow-x-auto text-xs"><code class="language-javascript">Swal.fire({
+    title: 'Stock bajo detectado',
+    text: '3 productos requieren reposición',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#4318FF',
+    cancelButtonColor: '#A3AED0',
+    confirmButtonText: 'Ver productos',
+    cancelButtonText: 'Cerrar'
+}).then((result) => {
+    if (result.isConfirmed) {
+        window.location.href = 'productos.html?filter=low-stock';
+    }
+});</code></pre>
+                        </div>
+                        
+                        <!-- Loading -->
+                        <div class="border border-gray-200 rounded-xl p-4">
+                            <div class="flex items-center justify-between mb-3">
+                                <h4 class="text-sm font-bold text-brand-dark">3. Loading/Procesando</h4>
+                                <button id="btnLoading" class="btn btn-ghost btn-sm">
+                                    <i class="ph-bold ph-circle-notch"></i>
+                                    Probar
+                                </button>
+                            </div>
+                            <pre class="bg-gray-50 p-3 rounded-lg overflow-x-auto text-xs"><code class="language-javascript">Swal.fire({
+    title: 'Procesando...',
+    text: 'Por favor espera',
+    allowOutsideClick: false,
+    didOpen: () => {
+        Swal.showLoading();
+    }
+});
+
+// Cerrar cuando termine
+setTimeout(() => Swal.close(), 3000);</code></pre>
+                        </div>
+                        
+                        <!-- HTML Custom -->
+                        <div class="border border-gray-200 rounded-xl p-4">
+                            <div class="flex items-center justify-between mb-3">
+                                <h4 class="text-sm font-bold text-brand-dark">4. HTML Personalizado</h4>
+                                <button id="btnCustomHTML" class="btn btn-ghost btn-sm">
+                                    <i class="ph-bold ph-info"></i>
+                                    Probar
+                                </button>
+                            </div>
+                            <pre class="bg-gray-50 p-3 rounded-lg overflow-x-auto text-xs"><code class="language-javascript">Swal.fire({
+    title: 'Detalles del Producto',
+    html: `
+        &lt;div class="text-left space-y-2"&gt;
+            &lt;p&gt;&lt;strong&gt;SKU:&lt;/strong&gt; PRD001&lt;/p&gt;
+            &lt;p&gt;&lt;strong&gt;Stock:&lt;/strong&gt; 45 unidades&lt;/p&gt;
+            &lt;p&gt;&lt;strong&gt;Precio:&lt;/strong&gt; S/ 12.50&lt;/p&gt;
+        &lt;/div&gt;
+    `,
+    icon: 'info',
+    confirmButtonColor: '#4318FF'
+});</code></pre>
+                        </div>
+                        
+                    </div>
+                </div>
+
+                <!-- ============================================
+                     EJEMPLOS DE VALIDACIONES
+                     ============================================ -->
+                <div class="card mt-6">
+                    <h3 class="text-lg font-bold text-brand-dark mb-4">Ejemplos de Validaciones</h3>
+                    <p class="text-sm text-brand-gray mb-6">Diferentes tipos de validación en formularios</p>
+                    
+                    <!-- Formulario de ejemplo -->
+                    <form id="validationForm" class="space-y-4">
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Validación de texto -->
+                            <div class="form-group">
+                                <label class="form-label">Nombre (mín. 3 caracteres) *</label>
+                                <input type="text" id="valName" class="form-input" placeholder="Ingresa tu nombre" minlength="3" required>
+                                <span class="form-error hidden">El nombre debe tener al menos 3 caracteres</span>
+                            </div>
+                            
+                            <!-- Validación de email -->
+                            <div class="form-group">
+                                <label class="form-label">Email *</label>
+                                <input type="email" id="valEmail" class="form-input" placeholder="correo@ejemplo.com" required>
+                                <span class="form-error hidden">Ingresa un email válido</span>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Validación numérica -->
+                            <div class="form-group">
+                                <label class="form-label">Precio (mayor a 0) *</label>
+                                <input type="number" id="valPrice" class="form-input" placeholder="0.00" step="0.01" min="0.01" required>
+                                <span class="form-error hidden">El precio debe ser mayor a 0</span>
+                            </div>
+                            
+                            <!-- Validación de código de barras -->
+                            <div class="form-group">
+                                <label class="form-label">Código de Barras (13 dígitos) *</label>
+                                <input type="text" id="valBarcode" class="form-input" placeholder="7501234567890" maxlength="13" pattern="\d{13}" required>
+                                <span class="form-error hidden">Debe tener 13 dígitos numéricos</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Validación de archivo -->
+                        <div class="form-group">
+                            <label class="form-label">Imagen (JPG, PNG, WEBP - máx. 2MB)</label>
+                            <input type="file" id="valFile" class="form-input" accept="image/jpeg,image/png,image/webp">
+                            <span class="form-error hidden">Archivo inválido o muy grande</span>
+                            <div id="imagePreviewVal" class="mt-2 hidden">
+                                <div class="w-32 h-32 border-2 border-dashed border-gray-300 rounded-lg overflow-hidden">
+                                    <!-- Preview aquí -->
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-2">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="ph-bold ph-check"></i>
+                                Validar Formulario
+                            </button>
+                            <button type="button" id="btnResetValidation" class="btn btn-secondary">
+                                <i class="ph-bold ph-arrow-counter-clockwise"></i>
+                                Resetear
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- ============================================
+         MODAL: CREAR/EDITAR
+         ============================================ -->
+    <div id="itemModal" class="modal-overlay hidden">
+        <div class="modal" style="max-width: 600px;">
+            
+            <!-- Header -->
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Crear Nuevo Registro</h3>
+                <button type="button" id="btnCloseModal" class="p-2 hover:bg-gray-100 rounded-lg transition-colors">
+                    <i class="ph-bold ph-x text-xl text-brand-gray"></i>
+                </button>
+            </div>
+
+            <!-- Body -->
+            <form id="itemForm" class="modal-body">
+                
+                <!-- Campo de texto -->
+                <div class="form-group">
+                    <label class="form-label">Nombre del Producto *</label>
+                    <input type="text" id="itemName" class="form-input" placeholder="Ej: Laptop HP" required autocomplete="off">
+                </div>
+
+                <!-- Grid 2 columnas -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    
+                    <!-- Select -->
+                    <div class="form-group">
+                        <label class="form-label">Categoría *</label>
+                        <select id="itemCategory" class="form-select" required>
+                            <option value="">Selecciona...</option>
+                            <option value="1">Electrónica</option>
+                            <option value="2">Alimentos</option>
+                            <option value="3">Bebidas</option>
+                        </select>
+                    </div>
+
+                    <!-- Number -->
+                    <div class="form-group">
+                        <label class="form-label">Precio *</label>
+                        <input type="number" id="itemPrice" class="form-input" placeholder="0.00" step="0.01" min="0" required>
+                    </div>
+                </div>
+
+                <!-- Textarea -->
+                <div class="form-group">
+                    <label class="form-label">Descripción</label>
+                    <textarea id="itemDescription" class="form-textarea" rows="3" placeholder="Descripción detallada del producto"></textarea>
+                </div>
+
+                <!-- Checkbox -->
+                <div class="form-group">
+                    <label class="flex items-center gap-3 cursor-pointer">
+                        <input type="checkbox" id="itemActive" class="form-checkbox" checked>
+                        <span class="text-brand-dark font-medium">Producto activo</span>
+                    </label>
+                    <p class="text-xs text-brand-gray ml-8">Los productos activos se muestran en el POS</p>
+                </div>
+
+            </form>
+
+            <!-- Footer -->
+            <div class="modal-footer">
+                <button type="button" id="btnCancelModal" class="btn btn-secondary">
+                    Cancelar
+                </button>
+                <button type="submit" form="itemForm" class="btn btn-primary">
+                    <i class="ph-bold ph-check-circle"></i>
+                    Guardar Cambios
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         SCRIPTS
+         ============================================ -->
+    
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    
+    <!-- DataTables -->
+    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+    
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <!-- SheetJS para Excel -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+    
+    <!-- jsPDF para PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+    
+    <!-- Scripts propios -->
+    <script src="../../js/app.js"></script>
+    <script src="../../js/app/sidebar.js"></script>
+    
+    <script>
+        // ============================================
+        // INICIALIZACIÓN
+        // ============================================
+        
+        // Toggle Sidebar Móvil
+        document.getElementById('sidebar-toggle').addEventListener('click', function() {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+            document.getElementById('sidebar-overlay').classList.toggle('hidden');
+        });
+
+        document.getElementById('sidebar-overlay').addEventListener('click', function() {
+            document.getElementById('sidebar').classList.add('-translate-x-full');
+            this.classList.add('hidden');
+        });
+
+        // ============================================
+        // DATATABLES - Inicialización con datos mock
+        // ============================================
+        
+        // Función para esperar a que jQuery y DataTables estén disponibles
+        function initDataTable() {
+            // Verificar jQuery
+            if (typeof window.jQuery === 'undefined') {
+                console.log('⏳ Esperando jQuery...');
+                setTimeout(initDataTable, 100);
+                return;
+            }
+            
+            // Verificar DataTables
+            if (!window.jQuery.fn || typeof window.jQuery.fn.dataTable === 'undefined') {
+                console.log('⏳ Esperando DataTables...');
+                setTimeout(initDataTable, 100);
+                return;
+            }
+            
+            console.log('✅ jQuery y DataTables cargados, inicializando tabla...');
+            
+            try {
+                const table = jQuery('#dataTable').DataTable({
+                    language: {
+                        url: '//cdn.datatables.net/plug-ins/1.13.7/i18n/es-ES.json'
+                    },
+                    dom: 't<"flex items-center justify-between pt-4"i<"flex items-center gap-2"lp>>',
+                    pageLength: 5,
+                    lengthMenu: [[5, 10, 25, 50], [5, 10, 25, 50]],
+                    responsive: true,
+                    order: [[2, 'desc']], // Ordenar por Precio Compra descendente por defecto
+                    columnDefs: [
+                        { orderable: false, targets: -1, searchable: false }
+                    ],
+                data: [
+                    ['<div class="flex items-center gap-3"><div class="w-12 h-12 rounded-lg bg-orange-100 flex items-center justify-center flex-shrink-0"><i class="ph-fill ph-coffee text-orange-600 text-xl"></i></div><div class="min-w-0"><p class="font-semibold text-sm text-brand-dark truncate">Coca Cola 500ml</p><div class="flex items-center gap-2 text-xs text-brand-gray"><span><i class="ph-bold ph-barcode"></i> 7750224000109</span><span><i class="ph-bold ph-tag"></i> CC500ML</span></div></div></div>', '<span class="badge badge-info">Bebidas</span>', '<span class="font-semibold text-sm">S/ 2.50</span>', '<span class="font-bold text-brand-primary">S/ 3.50</span>', '<div><p class="font-semibold text-sm text-brand-success">S/ 1.00</p><p class="text-xs text-brand-gray">40.0%</p></div>', '<span class="badge badge-success"><i class="ph-fill ph-check-circle"></i> 48 UNID.</span>', '<span class="badge badge-success">ACTIVO</span>', '<div class="action-icons"><button class="action-icon action-icon-edit"><i class="ph ph-pencil-simple text-lg"></i></button><button class="action-icon action-icon-delete"><i class="ph ph-trash text-lg"></i></button><button class="action-icon action-icon-view"><i class="ph ph-list-bullets text-lg"></i></button></div>'],
+                    ['<div class="flex items-center gap-3"><div class="w-12 h-12 rounded-lg bg-amber-100 flex items-center justify-center flex-shrink-0"><i class="ph-fill ph-cookie text-amber-600 text-xl"></i></div><div class="min-w-0"><p class="font-semibold text-sm text-brand-dark truncate">Galletas Oreo 36g</p><div class="flex items-center gap-2 text-xs text-brand-gray"><span><i class="ph-bold ph-barcode"></i> 7622300862053</span><span><i class="ph-bold ph-tag"></i> GOR36</span></div></div></div>', '<span class="badge badge-warning">Snacks</span>', '<span class="font-semibold text-sm">S/ 1.20</span>', '<span class="font-bold text-brand-primary">S/ 2.00</span>', '<div><p class="font-semibold text-sm text-brand-success">S/ 0.80</p><p class="text-xs text-brand-gray">66.7%</p></div>', '<span class="badge badge-warning"><i class="ph-fill ph-warning"></i> 5 UNID.</span>', '<span class="badge badge-success">ACTIVO</span>', '<div class="action-icons"><button class="action-icon action-icon-edit"><i class="ph ph-pencil-simple text-lg"></i></button><button class="action-icon action-icon-delete"><i class="ph ph-trash text-lg"></i></button><button class="action-icon action-icon-view"><i class="ph ph-list-bullets text-lg"></i></button></div>'],
+                    ['<div class="flex items-center gap-3"><div class="w-12 h-12 rounded-lg bg-blue-100 flex items-center justify-center flex-shrink-0"><i class="ph-fill ph-drop text-blue-600 text-xl"></i></div><div class="min-w-0"><p class="font-semibold text-sm text-brand-dark truncate">Leche Gloria UHT 1L</p><div class="flex items-center gap-2 text-xs text-brand-gray"><span><i class="ph-bold ph-barcode"></i> 7751271012461</span><span><i class="ph-bold ph-tag"></i> LG1L</span></div></div></div>', '<span class="badge badge-info">Lácteos</span>', '<span class="font-semibold text-sm">S/ 3.80</span>', '<span class="font-bold text-brand-primary">S/ 5.50</span>', '<div><p class="font-semibold text-sm text-brand-success">S/ 1.70</p><p class="text-xs text-brand-gray">44.7%</p></div>', '<span class="badge badge-success"><i class="ph-fill ph-check-circle"></i> 24 UNID.</span>', '<span class="badge badge-success">ACTIVO</span>', '<div class="action-icons"><button class="action-icon action-icon-edit"><i class="ph ph-pencil-simple text-lg"></i></button><button class="action-icon action-icon-delete"><i class="ph ph-trash text-lg"></i></button><button class="action-icon action-icon-view"><i class="ph ph-list-bullets text-lg"></i></button></div>'],
+                    ['<div class="flex items-center gap-3"><div class="w-12 h-12 rounded-lg bg-purple-100 flex items-center justify-center flex-shrink-0"><i class="ph-fill ph-broom text-purple-600 text-xl"></i></div><div class="min-w-0"><p class="font-semibold text-sm text-brand-dark truncate">Detergente Ariel 900g</p><div class="flex items-center gap-2 text-xs text-brand-gray"><span><i class="ph-bold ph-barcode"></i> 7501032421694</span><span><i class="ph-bold ph-tag"></i> DA900</span></div></div></div>', '<span class="badge badge-warning">Limpieza</span>', '<span class="font-semibold text-sm">S/ 8.50</span>', '<span class="font-bold text-brand-primary">S/ 12.00</span>', '<div><p class="font-semibold text-sm text-brand-success">S/ 3.50</p><p class="text-xs text-brand-gray">41.2%</p></div>', '<span class="badge badge-success"><i class="ph-fill ph-check-circle"></i> 18 UNID.</span>', '<span class="badge badge-success">ACTIVO</span>', '<div class="action-icons"><button class="action-icon action-icon-edit"><i class="ph ph-pencil-simple text-lg"></i></button><button class="action-icon action-icon-delete"><i class="ph ph-trash text-lg"></i></button><button class="action-icon action-icon-view"><i class="ph ph-list-bullets text-lg"></i></button></div>'],
+                    ['<div class="flex items-center gap-3"><div class="w-12 h-12 rounded-lg bg-green-100 flex items-center justify-center flex-shrink-0"><i class="ph-fill ph-hamburger text-green-600 text-xl"></i></div><div class="min-w-0"><p class="font-semibold text-sm text-brand-dark truncate">Yogurt Gloria Fresa 1L</p><div class="flex items-center gap-2 text-xs text-brand-gray"><span><i class="ph-bold ph-barcode"></i> 7751271013178</span><span><i class="ph-bold ph-tag"></i> YGF1L</span></div></div></div>', '<span class="badge badge-info">Lácteos</span>', '<span class="font-semibold text-sm">S/ 4.20</span>', '<span class="font-bold text-brand-primary">S/ 6.50</span>', '<div><p class="font-semibold text-sm text-brand-success">S/ 2.30</p><p class="text-xs text-brand-gray">54.8%</p></div>', '<span class="badge badge-warning"><i class="ph-fill ph-warning"></i> 3 UNID.</span>', '<span class="badge badge-success">ACTIVO</span>', '<div class="action-icons"><button class="action-icon action-icon-edit"><i class="ph ph-pencil-simple text-lg"></i></button><button class="action-icon action-icon-delete"><i class="ph ph-trash text-lg"></i></button><button class="action-icon action-icon-view"><i class="ph ph-list-bullets text-lg"></i></button></div>'],
+                    ['<div class="flex items-center gap-3"><div class="w-12 h-12 rounded-lg bg-red-100 flex items-center justify-center flex-shrink-0"><i class="ph-fill ph-fork-knife text-red-600 text-xl"></i></div><div class="min-w-0"><p class="font-semibold text-sm text-brand-dark truncate">Salchicha San Fernando 1kg</p><div class="flex items-center gap-2 text-xs text-brand-gray"><span><i class="ph-bold ph-barcode"></i> 7750885010214</span><span><i class="ph-bold ph-tag"></i> SF1KG</span></div></div></div>', '<span class="badge badge-danger">Carnes</span>', '<span class="font-semibold text-sm">S/ 12.50</span>', '<span class="font-bold text-brand-primary">S/ 16.80</span>', '<div><p class="font-semibold text-sm text-brand-success">S/ 4.30</p><p class="text-xs text-brand-gray">34.4%</p></div>', '<span class="badge badge-success"><i class="ph-fill ph-check-circle"></i> 32 UNID.</span>', '<span class="badge badge-success">ACTIVO</span>', '<div class="action-icons"><button class="action-icon action-icon-edit"><i class="ph ph-pencil-simple text-lg"></i></button><button class="action-icon action-icon-delete"><i class="ph ph-trash text-lg"></i></button><button class="action-icon action-icon-view"><i class="ph ph-list-bullets text-lg"></i></button></div>'],
+                    ['<div class="flex items-center gap-3"><div class="w-12 h-12 rounded-lg bg-yellow-100 flex items-center justify-center flex-shrink-0"><i class="ph-fill ph-lightning text-yellow-600 text-xl"></i></div><div class="min-w-0"><p class="font-semibold text-sm text-brand-dark truncate">Pilas Duracell AA x4</p><div class="flex items-center gap-2 text-xs text-brand-gray"><span><i class="ph-bold ph-barcode"></i> 7506339395013</span><span><i class="ph-bold ph-tag"></i> DAA4</span></div></div></div>', '<span class="badge badge-warning">Electrónica</span>', '<span class="font-semibold text-sm">S/ 8.00</span>', '<span class="font-bold text-brand-primary">S/ 11.50</span>', '<div><p class="font-semibold text-sm text-brand-success">S/ 3.50</p><p class="text-xs text-brand-gray">43.8%</p></div>', '<span class="badge badge-success"><i class="ph-fill ph-check-circle"></i> 15 UNID.</span>', '<span class="badge badge-success">ACTIVO</span>', '<div class="action-icons"><button class="action-icon action-icon-edit"><i class="ph ph-pencil-simple text-lg"></i></button><button class="action-icon action-icon-delete"><i class="ph ph-trash text-lg"></i></button><button class="action-icon action-icon-view"><i class="ph ph-list-bullets text-lg"></i></button></div>'],
+                    ['<div class="flex items-center gap-3"><div class="w-12 h-12 rounded-lg bg-green-100 flex items-center justify-center flex-shrink-0"><i class="ph-fill ph-carrot text-green-600 text-xl"></i></div><div class="min-w-0"><p class="font-semibold text-sm text-brand-dark truncate">Manzana Delicia kg</p><div class="flex items-center gap-2 text-xs text-brand-gray"><span><i class="ph-bold ph-barcode"></i> 2000000001234</span><span><i class="ph-bold ph-tag"></i> MANZKG</span></div></div></div>', '<span class="badge badge-success">Frutas</span>', '<span class="font-semibold text-sm">S/ 3.50</span>', '<span class="font-bold text-brand-primary">S/ 5.00</span>', '<div><p class="font-semibold text-sm text-brand-success">S/ 1.50</p><p class="text-xs text-brand-gray">42.9%</p></div>', '<span class="badge badge-success"><i class="ph-fill ph-check-circle"></i> 120 UNID.</span>', '<span class="badge badge-success">ACTIVO</span>', '<div class="action-icons"><button class="action-icon action-icon-edit"><i class="ph ph-pencil-simple text-lg"></i></button><button class="action-icon action-icon-delete"><i class="ph ph-trash text-lg"></i></button><button class="action-icon action-icon-view"><i class="ph ph-list-bullets text-lg"></i></button></div>'],
+                    ['<div class="flex items-center gap-3"><div class="w-12 h-12 rounded-lg bg-amber-100 flex items-center justify-center flex-shrink-0"><i class="ph-fill ph-cake text-amber-700 text-xl"></i></div><div class="min-w-0"><p class="font-semibold text-sm text-brand-dark truncate">Pan Bimbo Integral 530g</p><div class="flex items-center gap-2 text-xs text-brand-gray"><span><i class="ph-bold ph-barcode"></i> 7501000111022</span><span><i class="ph-bold ph-tag"></i> PBI530</span></div></div></div>', '<span class="badge badge-warning">Panadería</span>', '<span class="font-semibold text-sm">S/ 4.80</span>', '<span class="font-bold text-brand-primary">S/ 6.90</span>', '<div><p class="font-semibold text-sm text-brand-success">S/ 2.10</p><p class="text-xs text-brand-gray">43.8%</p></div>', '<span class="badge badge-success"><i class="ph-fill ph-check-circle"></i> 28 UNID.</span>', '<span class="badge badge-success">ACTIVO</span>', '<div class="action-icons"><button class="action-icon action-icon-edit"><i class="ph ph-pencil-simple text-lg"></i></button><button class="action-icon action-icon-delete"><i class="ph ph-trash text-lg"></i></button><button class="action-icon action-icon-view"><i class="ph ph-list-bullets text-lg"></i></button></div>'],
+                    ['<div class="flex items-center gap-3"><div class="w-12 h-12 rounded-lg bg-red-100 flex items-center justify-center flex-shrink-0"><i class="ph-fill ph-first-aid-kit text-red-600 text-xl"></i></div><div class="min-w-0"><p class="font-semibold text-sm text-brand-dark truncate">Paracetamol 500mg x20</p><div class="flex items-center gap-2 text-xs text-brand-gray"><span><i class="ph-bold ph-barcode"></i> 7501298502014</span><span><i class="ph-bold ph-tag"></i> PARA20</span></div></div></div>', '<span class="badge badge-danger">Medicinas</span>', '<span class="font-semibold text-sm">S/ 3.20</span>', '<span class="font-bold text-brand-primary">S/ 4.50</span>', '<div><p class="font-semibold text-sm text-brand-success">S/ 1.30</p><p class="text-xs text-brand-gray">40.6%</p></div>', '<span class="badge badge-warning"><i class="ph-fill ph-warning"></i> 8 UNID.</span>', '<span class="badge badge-success">ACTIVO</span>', '<div class="action-icons"><button class="action-icon action-icon-edit"><i class="ph ph-pencil-simple text-lg"></i></button><button class="action-icon action-icon-delete"><i class="ph ph-trash text-lg"></i></button><button class="action-icon action-icon-view"><i class="ph ph-list-bullets text-lg"></i></button></div>']
+                ]
+                });
+                
+                console.log('✅ DataTables inicializado correctamente con', table.rows().count(), 'filas');
+            } catch (error) {
+                console.error('❌ Error al inicializar DataTables:', error);
+                console.log('🔄 Reintentando en 500ms...');
+                setTimeout(initDataTable, 500);
+            }
+        }
+        
+        // Iniciar cuando el DOM esté listo
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initDataTable);
+        } else {
+            initDataTable();
+        }
+
+        // ============================================
+        // MODAL
+        // ============================================
+        
+        // Abrir modal
+        document.getElementById('btnCreate').addEventListener('click', function() {
+            document.getElementById('modalTitle').textContent = 'Crear Nuevo Registro';
+            document.getElementById('itemForm').reset();
+            document.getElementById('itemModal').classList.remove('hidden');
+        });
+
+        // Cerrar modal
+        document.getElementById('btnCloseModal').addEventListener('click', function() {
+            document.getElementById('itemModal').classList.add('hidden');
+        });
+
+        document.getElementById('btnCancelModal').addEventListener('click', function() {
+            document.getElementById('itemModal').classList.add('hidden');
+        });
+
+        // Cerrar modal al hacer clic fuera
+        document.getElementById('itemModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.classList.add('hidden');
+            }
+        });
+
+        // ============================================
+        // FORMULARIO
+        // ============================================
+        
+        document.getElementById('itemForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validación básica
+            const name = document.getElementById('itemName').value.trim();
+            if (!name) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Campo requerido',
+                    text: 'Por favor ingresa un nombre',
+                    confirmButtonColor: '#4318FF'
+                });
+                return;
+            }
+            
+            // Simulación de guardado
+            Swal.fire({
+                icon: 'success',
+                title: 'Guardado correctamente',
+                text: 'El registro se ha guardado con éxito',
+                confirmButtonColor: '#4318FF',
+                timer: 2000
+            });
+            
+            document.getElementById('itemModal').classList.add('hidden');
+        });
+
+        // ============================================
+        // FILTROS
+        // ============================================
+        
+        document.getElementById('btnApplyFilters').addEventListener('click', function() {
+            Swal.fire({
+                icon: 'info',
+                title: 'Filtros aplicados',
+                text: 'Los filtros se han aplicado correctamente',
+                confirmButtonColor: '#4318FF',
+                timer: 1500
+            });
+        });
+
+        document.getElementById('btnClearFilters').addEventListener('click', function() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('filterCategory').value = '';
+            document.getElementById('filterStatus').value = '';
+            document.getElementById('filterDateFrom').value = '';
+            document.getElementById('filterDateTo').value = '';
+        });
+
+        // ============================================
+        // NOTIFICACIONES - Ejemplos
+        // ============================================
+        
+        // Esperar a que SweetAlert2 esté disponible
+        function initNotifications() {
+            if (typeof Swal === 'undefined') {
+                console.log('⏳ Esperando SweetAlert2...');
+                setTimeout(initNotifications, 100);
+                return;
+            }
+            
+            console.log('✅ SweetAlert2 cargado, inicializando notificaciones...');
+            
+            // Toast Notification
+            const btnToast = document.getElementById('btnToast');
+            if (btnToast) {
+                btnToast.addEventListener('click', function() {
+                    Swal.fire({
+                        position: 'top-end',
+                        icon: 'success',
+                        title: 'Guardado correctamente',
+                        showConfirmButton: false,
+                        timer: 2000,
+                        toast: true
+                    });
+                });
+            }
+
+            // Notificación con Acción
+            const btnAction = document.getElementById('btnAction');
+            if (btnAction) {
+                btnAction.addEventListener('click', function() {
+                    Swal.fire({
+                        title: 'Stock bajo detectado',
+                        text: '3 productos requieren reposición',
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#4318FF',
+                        cancelButtonColor: '#A3AED0',
+                        confirmButtonText: 'Ver productos',
+                        cancelButtonText: 'Cerrar'
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            Swal.fire({
+                                icon: 'info',
+                                title: 'Redirigiendo...',
+                                text: 'En una app real, esto llevaría a productos.html?filter=low-stock',
+                                confirmButtonColor: '#4318FF'
+                            });
+                        }
+                    });
+                });
+            }
+
+            // Loading
+            const btnLoading = document.getElementById('btnLoading');
+            if (btnLoading) {
+                btnLoading.addEventListener('click', function() {
+                    Swal.fire({
+                        title: 'Procesando...',
+                        text: 'Por favor espera',
+                        allowOutsideClick: false,
+                        didOpen: () => {
+                            Swal.showLoading();
+                        }
+                    });
+                    
+                    // Simular proceso
+                    setTimeout(function() {
+                        Swal.close();
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Completado',
+                            text: 'El proceso finalizó correctamente',
+                            confirmButtonColor: '#4318FF'
+                        });
+                    }, 3000);
+                });
+            }
+
+            // HTML Personalizado
+            const btnCustomHTML = document.getElementById('btnCustomHTML');
+            if (btnCustomHTML) {
+                btnCustomHTML.addEventListener('click', function() {
+                    Swal.fire({
+                        title: 'Detalles del Producto',
+                        html: `
+                            <div class="text-left space-y-2 p-4">
+                                <p><strong>SKU:</strong> PRD001</p>
+                                <p><strong>Stock:</strong> 45 unidades</p>
+                                <p><strong>Precio:</strong> S/ 12.50</p>
+                                <p><strong>Categoría:</strong> Electrónica</p>
+                                <p class="text-green-600 font-bold mt-4">✓ En stock</p>
+                            </div>
+                        `,
+                        icon: 'info',
+                        confirmButtonColor: '#4318FF'
+                    });
+                });
+            }
+        }
+        
+        // Iniciar cuando el documento esté listo
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initNotifications);
+        } else {
+            initNotifications();
+        }
+
+        // ============================================
+        // VALIDACIONES - Ejemplos
+        // ============================================
+        
+        // Funciones de validación
+        function showValidationError(inputId, message) {
+            const input = document.getElementById(inputId);
+            input.classList.add('border-red-500', 'focus:border-red-500', 'focus:ring-red-500/20');
+            input.classList.remove('border-green-500');
+            
+            const errorEl = input.parentElement.querySelector('.form-error');
+            if (errorEl) {
+                errorEl.textContent = message;
+                errorEl.classList.remove('hidden');
+            }
+        }
+
+        function clearValidationError(inputId) {
+            const input = document.getElementById(inputId);
+            input.classList.remove('border-red-500', 'focus:border-red-500', 'focus:ring-red-500/20');
+            
+            const errorEl = input.parentElement.querySelector('.form-error');
+            if (errorEl) {
+                errorEl.classList.add('hidden');
+            }
+        }
+
+        function showValidationSuccess(inputId) {
+            const input = document.getElementById(inputId);
+            input.classList.add('border-green-500');
+            input.classList.remove('border-red-500', 'focus:border-red-500', 'focus:ring-red-500/20');
+            clearValidationError(inputId);
+        }
+
+        // Validación en tiempo real - Nombre
+        document.getElementById('valName').addEventListener('input', function() {
+            if (this.value.trim().length >= 3) {
+                showValidationSuccess('valName');
+            } else {
+                clearValidationError('valName');
+            }
+        });
+
+        document.getElementById('valName').addEventListener('blur', function() {
+            if (this.value.trim().length < 3) {
+                showValidationError('valName', 'El nombre debe tener al menos 3 caracteres');
+            }
+        });
+
+        // Validación en tiempo real - Email
+        document.getElementById('valEmail').addEventListener('blur', function() {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(this.value.trim())) {
+                showValidationError('valEmail', 'Ingresa un email válido');
+            } else {
+                showValidationSuccess('valEmail');
+            }
+        });
+
+        // Validación en tiempo real - Precio
+        document.getElementById('valPrice').addEventListener('input', function() {
+            if (parseFloat(this.value) > 0) {
+                showValidationSuccess('valPrice');
+            } else {
+                clearValidationError('valPrice');
+            }
+        });
+
+        document.getElementById('valPrice').addEventListener('blur', function() {
+            if (!this.value || parseFloat(this.value) <= 0) {
+                showValidationError('valPrice', 'El precio debe ser mayor a 0');
+            }
+        });
+
+        // Validación - Código de Barras
+        document.getElementById('valBarcode').addEventListener('blur', function() {
+            const barcode = this.value.trim();
+            const ean13Regex = /^\d{13}$/;
+            
+            if (!ean13Regex.test(barcode)) {
+                showValidationError('valBarcode', 'Debe tener exactamente 13 dígitos');
+                return;
+            }
+            
+            // Validar dígito verificador
+            let sum = 0;
+            for (let i = 0; i < 12; i++) {
+                sum += parseInt(barcode[i]) * (i % 2 === 0 ? 1 : 3);
+            }
+            const checkDigit = (10 - (sum % 10)) % 10;
+            
+            if (parseInt(barcode[12]) !== checkDigit) {
+                showValidationError('valBarcode', 'Código de barras inválido (dígito verificador incorrecto)');
+            } else {
+                showValidationSuccess('valBarcode');
+            }
+        });
+
+        // Validación de archivo
+        document.getElementById('valFile').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            const previewContainer = document.getElementById('imagePreviewVal');
+            
+            if (!file) {
+                previewContainer.classList.add('hidden');
+                return;
+            }
+            
+            // Validar tipo
+            const validTypes = ['image/jpeg', 'image/png', 'image/webp'];
+            if (!validTypes.includes(file.type)) {
+                showValidationError('valFile', 'Solo se permiten imágenes JPG, PNG o WEBP');
+                this.value = '';
+                previewContainer.classList.add('hidden');
+                return;
+            }
+            
+            // Validar tamaño (2MB)
+            if (file.size > 2 * 1024 * 1024) {
+                showValidationError('valFile', 'El archivo no debe superar 2MB');
+                this.value = '';
+                previewContainer.classList.add('hidden');
+                return;
+            }
+            
+            // Si es válido, mostrar preview
+            clearValidationError('valFile');
+            showValidationSuccess('valFile');
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                previewContainer.innerHTML = `
+                    <div class="w-32 h-32 border-2 border-green-500 rounded-lg overflow-hidden">
+                        <img src="${e.target.result}" alt="Preview" class="w-full h-full object-cover">
+                    </div>
+                `;
+                previewContainer.classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // Submit del formulario de validación
+        document.getElementById('validationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validar todos los campos
+            let isValid = true;
+            
+            const name = document.getElementById('valName').value.trim();
+            if (name.length < 3) {
+                showValidationError('valName', 'El nombre debe tener al menos 3 caracteres');
+                isValid = false;
+            }
+            
+            const email = document.getElementById('valEmail').value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showValidationError('valEmail', 'Ingresa un email válido');
+                isValid = false;
+            }
+            
+            const price = document.getElementById('valPrice').value;
+            if (!price || parseFloat(price) <= 0) {
+                showValidationError('valPrice', 'El precio debe ser mayor a 0');
+                isValid = false;
+            }
+            
+            const barcode = document.getElementById('valBarcode').value.trim();
+            const ean13Regex = /^\d{13}$/;
+            if (!ean13Regex.test(barcode)) {
+                showValidationError('valBarcode', 'Debe tener exactamente 13 dígitos');
+                isValid = false;
+            }
+            
+            if (isValid) {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Formulario válido',
+                    text: 'Todos los campos son correctos',
+                    confirmButtonColor: '#4318FF'
+                });
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Errores de validación',
+                    text: 'Por favor corrige los campos marcados en rojo',
+                    confirmButtonColor: '#EE5D50'
+                });
+            }
+        });
+
+        // Reset del formulario de validación
+        document.getElementById('btnResetValidation').addEventListener('click', function() {
+            document.getElementById('validationForm').reset();
+            ['valName', 'valEmail', 'valPrice', 'valBarcode', 'valFile'].forEach(function(id) {
+                clearValidationError(id);
+                document.getElementById(id).classList.remove('border-green-500');
+            });
+            document.getElementById('imagePreviewVal').classList.add('hidden');
+        });
+
+        // ============================================
+        // EXPORTACIÓN
+        // ============================================
+        
+        document.getElementById('btnExportExcel').addEventListener('click', function() {
+            Swal.fire({
+                icon: 'info',
+                title: 'Exportando a Excel',
+                text: 'Generando archivo...',
+                confirmButtonColor: '#4318FF',
+                timer: 1500
+            });
+        });
+
+        document.getElementById('btnExportPDF').addEventListener('click', function() {
+            Swal.fire({
+                icon: 'info',
+                title: 'Exportando a PDF',
+                text: 'Generando archivo...',
+                confirmButtonColor: '#4318FF',
+                timer: 1500
+            });
+        });
+
+        // ============================================
+        // NOTIFICACIONES DE EJEMPLO
+        // ============================================
+        
+        // Mostrar notificación de bienvenida
+        setTimeout(function() {
+            Swal.fire({
+                position: 'top-end',
+                icon: 'info',
+                title: 'Página de Referencia',
+                text: 'Esta es una página de ejemplo con todos los componentes',
+                showConfirmButton: false,
+                timer: 3000,
+                toast: true
+            });
+        }, 1000);
+    </script>
+
+</body>
+</html>

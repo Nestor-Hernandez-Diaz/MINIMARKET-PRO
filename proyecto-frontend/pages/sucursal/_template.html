@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="description" content="[DESCRIPCIÓN] - Minimarket Pro">
+    <title>[TÍTULO DE PÁGINA] - Minimarket Pro</title>
+    
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         INSTRUCCIONES DE USO:
+         1. Reemplazar [DESCRIPCIÓN] con la descripción de la página
+         2. Reemplazar [TÍTULO DE PÁGINA] con el título
+         3. Ajustar las rutas relativas según el nivel:
+            - Nivel 2 (pages/sucursal/): ../../
+            - Nivel 3 (pages/sucursal/catalogo/): ../../../
+         4. Reemplazar [BREADCRUMB] y [TÍTULO] en el header
+         5. Eliminar este bloque de comentarios antes de usar
+         ═══════════════════════════════════════════════════════════════════════ -->
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+    
+    <!-- Fuente: DM Sans (OBLIGATORIA) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+    
+    <!-- Iconos: Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web@2.0.3"></script>
+    
+    <!-- Tailwind CSS con configuración estándar -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['DM Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#1B2559',
+                            primary: '#4318FF',
+                            light: '#F4F7FE',
+                            gray: '#A3AED0',
+                            success: '#05CD99',
+                            warning: '#FFCE20',
+                            danger: '#EE5D50',
+                        }
+                    },
+                    boxShadow: {
+                        'card': '0px 18px 40px rgba(112, 144, 176, 0.12)',
+                        'soft': '0px 4px 12px rgba(0, 0, 0, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
+    
+    <!-- SweetAlert2 CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    
+    <!-- Sistema de Diseño (OBLIGATORIO) -->
+    <link rel="stylesheet" href="../../css/styles.css">
+    
+    <!-- Estilos específicos de página (OPCIONAL) -->
+    <style>
+        /* Solo estilos específicos de esta página que no estén en styles.css */
+    </style>
+    
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         PATRONES DE DISEÑO ESTANDARIZADOS:
+         
+         1. KPI CARDS (.kpi-card):
+            - Icono a la IZQUIERDA con .kpi-icon + .kpi-icon-{primary|success|warning|info|danger}
+            - Contenido a la derecha con .kpi-content > .kpi-label + .kpi-value + .kpi-subtitle
+         
+         2. FILTROS (Patrón Estándar):
+            - Card sin título (solo .card mb-6)
+            - Grid responsive: grid-cols-1 md:grid-cols-2 lg:grid-cols-4
+            - Mínimo 4 filtros
+            - Botones al final: "Aplicar Filtros" (btn-primary) y "Limpiar" (btn-secondary)
+            - IDs: btnApplyFilters, btnClearFilters
+         
+         3. TOOLBAR DE ACCIONES:
+            - Título a la izquierda (h2)
+            - Botones a la derecha (exportar + acción principal)
+            - Separado de la tabla
+         
+         4. TABLA (Patrón Estándar):
+            - Card simple con overflow-x-auto
+            - Sin card-header dentro del card
+            - Clase: display w-full
+            - tbody con comentario: Se llena dinámicamente
+         
+         5. DATATABLES DOM (OBLIGATORIO):
+            - dom: 't<"flex items-center justify-between pt-4"i<"flex items-center gap-2"lp>>'
+            - SIN búsqueda (f)
+            - Paginación: información (i) a la izquierda, selector (l) + botones (p) a la derecha
+         
+         6. BOTONES DE EXPORTACIÓN:
+            - Excel: .btn-export-excel con icono ph-file-xls
+            - PDF: .btn-export-pdf con icono ph-file-pdf
+         
+         7. ICONOS DE ACCIONES EN TABLAS (.action-icons):
+            - Contenedor centrado con .action-icons
+            - Cada botón: .action-icon + .action-icon-{view|edit|delete|warning|success}
+            - Iconos: ph ph-eye, ph ph-pencil-simple, ph ph-trash (NO ph-bold)
+            - Columna DataTable: className: 'text-center'
+         
+         8. ICONOS PHOSPHOR:
+            - En action-icons usar: ph ph-* (regular)
+            - En KPI/botones usar: ph-fill ph-* o ph-bold ph-*
+         ═══════════════════════════════════════════════════════════════════════ -->
+</head>
+<body class="antialiased overflow-hidden">
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         CONTENEDOR PRINCIPAL
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <div class="flex h-screen w-full">
+
+        <!-- ═══════════════════════════════════════════════════════════════════
+             SIDEBAR (Navegación Lateral)
+             - Ancho fijo: 288px (w-72)
+             - Oculto en móvil, visible en lg+
+             ═══════════════════════════════════════════════════════════════════ -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-white transition-transform duration-300 transform -translate-x-full lg:translate-x-0 lg:static lg:inset-0 shadow-xl lg:shadow-none flex flex-col border-r border-gray-100">
+            
+            <!-- Logo Area (altura: 80px) -->
+            <div class="h-20 flex items-center justify-center border-b border-gray-50 px-6">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 bg-brand-primary rounded-xl flex items-center justify-center text-white shadow-lg shadow-blue-500/30">
+                        <i class="ph-fill ph-basket text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold tracking-tight text-brand-dark leading-none">
+                            MINIMARKET <span class="text-brand-primary">PRO</span>
+                        </h1>
+                        <p class="text-[10px] text-brand-gray font-semibold uppercase tracking-wide">SaaS Multi-tenant</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu Items (dinámico vía sidebar.js) -->
+            <nav class="flex-1 px-4 py-6 space-y-1 overflow-y-auto custom-scrollbar" id="sidebar-nav">
+                <!-- Se carga dinámicamente desde sidebar.js -->
+            </nav>
+
+            <!-- User Profile (footer del sidebar) -->
+            <div class="p-4 border-t border-gray-50">
+                <div class="flex items-center gap-3 p-3 rounded-xl bg-brand-light hover:bg-blue-50 cursor-pointer transition-colors group">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-primary to-purple-600 flex items-center justify-center text-white font-bold text-sm shadow-md">
+                        JS
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-bold text-brand-dark truncate">Juan Soto</p>
+                        <p class="text-xs text-brand-gray truncate">Administrador</p>
+                    </div>
+                    <i class="ph-bold ph-caret-right text-brand-gray group-hover:text-brand-primary transition-colors"></i>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Overlay para móvil (OBLIGATORIO) -->
+        <div id="sidebar-overlay" class="fixed inset-0 bg-brand-dark/50 z-40 hidden lg:hidden backdrop-blur-sm"></div>
+
+        <!-- ═══════════════════════════════════════════════════════════════════
+             ÁREA DE CONTENIDO PRINCIPAL
+             ═══════════════════════════════════════════════════════════════════ -->
+        <div class="flex-1 flex flex-col h-full relative overflow-hidden">
+
+            <!-- ═══════════════════════════════════════════════════════════════
+                 HEADER SUPERIOR (altura: 80px)
+                 ═══════════════════════════════════════════════════════════════ -->
+            <header class="h-20 bg-brand-light/50 backdrop-blur-md flex items-center justify-between px-6 lg:px-8 z-30 sticky top-0 border-b border-gray-100">
+                
+                <!-- Left: Toggle Móvil + Breadcrumbs -->
+                <div class="flex items-center gap-4">
+                    <button id="sidebar-toggle" class="lg:hidden p-2 text-brand-dark rounded-lg hover:bg-white transition-colors shadow-sm">
+                        <i class="ph-bold ph-list text-2xl"></i>
+                    </button>
+                    
+                    <div class="flex flex-col">
+                        <span class="text-xs text-brand-gray font-medium">[BREADCRUMB]</span>
+                        <h2 class="text-2xl font-bold text-brand-dark">[TÍTULO]</h2>
+                    </div>
+                </div>
+
+                <!-- Right: Acciones del Header -->
+                <div class="flex items-center gap-3">
+                    
+                    <!-- Buscador (oculto en móvil) -->
+                    <div class="hidden md:flex items-center bg-white rounded-full px-4 py-2.5 w-64 shadow-sm border border-gray-100">
+                        <i class="ph-bold ph-magnifying-glass text-brand-gray"></i>
+                        <input type="text" placeholder="Buscar..." class="bg-transparent border-none outline-none text-sm ml-2 w-full text-brand-dark placeholder-gray-400">
+                    </div>
+
+                    <!-- Notificaciones -->
+                    <button class="w-10 h-10 rounded-full flex items-center justify-center text-brand-gray hover:bg-white hover:text-brand-primary transition-colors relative shadow-sm border border-gray-100 bg-white">
+                        <i class="ph-bold ph-bell text-xl"></i>
+                        <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+                    </button>
+
+                    <!-- Selector de Sucursal -->
+                    <div class="hidden sm:flex items-center gap-2 px-3 py-2 bg-white rounded-full cursor-pointer hover:shadow-md transition-all border border-gray-100">
+                        <i class="ph-fill ph-storefront text-brand-primary"></i>
+                        <span class="text-xs font-bold text-brand-dark">Tienda Principal</span>
+                        <i class="ph-bold ph-caret-down text-xs text-brand-gray"></i>
+                    </div>
+
+                    <!-- Avatar de Usuario -->
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Juan" alt="Avatar" class="w-10 h-10 rounded-full border-2 border-white shadow-md cursor-pointer hover:border-brand-primary transition-colors">
+                </div>
+            </header>
+
+            <!-- ═══════════════════════════════════════════════════════════════
+                 CONTENIDO PRINCIPAL (Scrollable)
+                 ═══════════════════════════════════════════════════════════════ -->
+            <main class="flex-1 overflow-y-auto p-6 lg:p-8 scroll-smooth custom-scrollbar">
+                
+                <!-- KPIs Grid (Patrón Estándar) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                    
+                    <!-- KPI Card - Primary -->
+                    <div class="kpi-card">
+                        <div class="kpi-icon kpi-icon-primary">
+                            <i class="ph-fill ph-chart-bar"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <p class="kpi-label">Métrica Principal</p>
+                            <p class="kpi-value" id="kpi-metric1">1,234</p>
+                            <p class="kpi-subtitle">Descripción breve</p>
+                        </div>
+                    </div>
+                    
+                    <!-- KPI Card - Success -->
+                    <div class="kpi-card">
+                        <div class="kpi-icon kpi-icon-success">
+                            <i class="ph-fill ph-check-circle"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <p class="kpi-label">Métrica Exitosa</p>
+                            <p class="kpi-value" id="kpi-metric2">567</p>
+                            <p class="kpi-subtitle">Descripción breve</p>
+                        </div>
+                    </div>
+                    
+                    <!-- KPI Card - Warning -->
+                    <div class="kpi-card">
+                        <div class="kpi-icon kpi-icon-warning">
+                            <i class="ph-fill ph-warning"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <p class="kpi-label">Métrica Alerta</p>
+                            <p class="kpi-value" id="kpi-metric3">89</p>
+                            <p class="kpi-subtitle">Descripción breve</p>
+                        </div>
+                    </div>
+                    
+                    <!-- KPI Card - Info -->
+                    <div class="kpi-card">
+                        <div class="kpi-icon kpi-icon-info">
+                            <i class="ph-fill ph-info"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <p class="kpi-label">Métrica Info</p>
+                            <p class="kpi-value" id="kpi-metric4">42</p>
+                            <p class="kpi-subtitle">Descripción breve</p>
+                        </div>
+                    </div>
+                    
+                </div>
+
+                <!-- ═══════════════════════════════════════════════════════════
+                     FILTROS (Patrón Estándar)
+                     - Card sin título
+                     - Grid responsive (4 columnas en desktop)
+                     - Botones "Aplicar Filtros" y "Limpiar"
+                     ═══════════════════════════════════════════════════════════ -->
+                <div class="card mb-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        
+                        <!-- Filtro 1: Búsqueda -->
+                        <div class="form-group">
+                            <label class="form-label">Buscar</label>
+                            <input type="text" id="filterSearch" class="form-input" placeholder="Buscar...">
+                        </div>
+
+                        <!-- Filtro 2: Categoría -->
+                        <div class="form-group">
+                            <label class="form-label">Categoría</label>
+                            <select id="filterCategory" class="form-select">
+                                <option value="">Todas</option>
+                                <option value="cat1">Categoría 1</option>
+                                <option value="cat2">Categoría 2</option>
+                                <option value="cat3">Categoría 3</option>
+                            </select>
+                        </div>
+
+                        <!-- Filtro 3: Estado -->
+                        <div class="form-group">
+                            <label class="form-label">Estado</label>
+                            <select id="filterStatus" class="form-select">
+                                <option value="">Todos</option>
+                                <option value="active">Activo</option>
+                                <option value="inactive">Inactivo</option>
+                            </select>
+                        </div>
+
+                        <!-- Filtro 4: Fecha -->
+                        <div class="form-group">
+                            <label class="form-label">Fecha Desde</label>
+                            <input type="date" id="filterDate" class="form-input">
+                        </div>
+                    </div>
+
+                    <!-- Botones de Filtro -->
+                    <div class="flex gap-2 mt-4">
+                        <button id="btnApplyFilters" class="btn btn-primary">
+                            <i class="ph-bold ph-funnel"></i>
+                            Aplicar Filtros
+                        </button>
+                        <button id="btnClearFilters" class="btn btn-secondary">
+                            <i class="ph-bold ph-x"></i>
+                            Limpiar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Toolbar de Acciones -->
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h2 class="text-xl font-semibold text-brand-dark">Listado de Datos</h2>
+                    </div>
+                    <div class="flex gap-2">
+                        <!-- Botón Exportar Excel (Patrón Estándar) -->
+                        <button id="btnExportExcel" class="btn-export-excel">
+                            <i class="ph ph-file-xls text-lg"></i>
+                            <span class="hidden sm:inline">Excel</span>
+                        </button>
+                        <!-- Botón Exportar PDF (Patrón Estándar) -->
+                        <button id="btnExportPDF" class="btn-export-pdf">
+                            <i class="ph ph-file-pdf text-lg"></i>
+                            <span class="hidden sm:inline">PDF</span>
+                        </button>
+                        <!-- Botón Acción Principal -->
+                        <button id="btnCreate" class="btn btn-primary">
+                            <i class="ph-bold ph-plus-circle"></i>
+                            Crear Nuevo
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card con Tabla (Patrón Estándar) -->
+                <div class="card">
+                    <div class="overflow-x-auto">
+                        <table id="dataTable" class="display w-full">
+                            <thead>
+                                <tr>
+                                    <th>Columna 1</th>
+                                    <th>Columna 2</th>
+                                    <th>Estado</th>
+                                    <th class="text-center">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Se llena dinámicamente -->
+                    </div>
+                </div>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         MODALES (Agregar según sea necesario)
+         ═══════════════════════════════════════════════════════════════════════ -->
+    
+    <!-- Modal Ejemplo -->
+    <div id="exampleModal" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Título del Modal</h3>
+                <button type="button" class="btn btn-ghost p-2" onclick="closeModal()">
+                    <i class="ph-bold ph-x text-xl"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <!-- Contenido del modal -->
+                <div class="form-group">
+                    <label class="form-label">Campo de ejemplo *</label>
+                    <input type="text" class="form-input" placeholder="Ingrese valor...">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+                <button type="button" class="btn btn-primary">
+                    <i class="ph-bold ph-check"></i>
+                    Guardar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         SCRIPTS (Orden obligatorio)
+         ═══════════════════════════════════════════════════════════════════════ -->
+    
+    <!-- jQuery (si se necesita) -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    
+    <!-- DataTables -->
+    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+    
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <!-- SheetJS para Excel -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+    
+    <!-- jsPDF para PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+    
+    <!-- Scripts del Sistema -->
+    <script src="../../js/app/sidebar.js"></script>
+    <script src="../../js/app.js"></script>
+    
+    <!-- Script específico de esta página -->
+    <script>
+        // Funciones auxiliares para modales
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.remove('hidden');
+        }
+        
+        function closeModal() {
+            document.querySelectorAll('.modal-overlay').forEach(modal => {
+                modal.classList.add('hidden');
+            });
+        }
+        
+        // Cerrar modal con click fuera
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) closeModal();
+            });
+        });
+        
+        // Cerrar modal con ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+        
+        // ═══════════════════════════════════════════════════════════════
+        // LÓGICA ESPECÍFICA DE LA PÁGINA
+        // ═══════════════════════════════════════════════════════════════
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('✅ Página cargada correctamente');
+            
+            // Esperar a que DataTables esté disponible antes de inicializar
+            waitForDataTables();
+            
+            // Event Listeners para filtros
+            document.getElementById('btnApplyFilters').addEventListener('click', applyFilters);
+            document.getElementById('btnClearFilters').addEventListener('click', clearFilters);
+        });
+        
+        // ═══════════════════════════════════════════════════════════════
+        // DATATABLE - Inicialización con patrón estándar
+        // ═══════════════════════════════════════════════════════════════
+        let dataTable;
+        
+        function waitForDataTables() {
+            // Verificar si jQuery y DataTables están disponibles
+            if (typeof window.jQuery === 'undefined') {
+                console.log('⏳ Esperando jQuery...');
+                setTimeout(waitForDataTables, 100);
+                return;
+            }
+            
+            if (typeof jQuery.fn.dataTable === 'undefined') {
+                console.log('⏳ Esperando DataTables...');
+                setTimeout(waitForDataTables, 100);
+                return;
+            }
+            
+            console.log('✅ jQuery y DataTables cargados');
+            initDataTable();
+        }
+        
+        function initDataTable() {
+            if (jQuery.fn.DataTable.isDataTable('#dataTable')) {
+                jQuery('#dataTable').DataTable().destroy();
+            }
+            
+            dataTable = jQuery('#dataTable').DataTable({
+                dom: 't<"flex items-center justify-between pt-4"i<"flex items-center gap-2"lp>>',
+                language: {
+                    url: '//cdn.datatables.net/plug-ins/1.13.7/i18n/es-ES.json'
+                },
+                pageLength: 10,
+                order: [[0, 'asc']],
+                columnDefs: [
+                    { orderable: false, className: 'text-center', targets: -1 }
+                ],
+                data: [
+                    // Datos mock de ejemplo
+                    {
+                        col1: 'Dato 1',
+                        col2: 'Dato A',
+                        status: 'active'
+                    },
+                    {
+                        col1: 'Dato 2',
+                        col2: 'Dato B',
+                        status: 'active'
+                    }
+                ],
+                columns: [
+                    { 
+                        data: 'col1',
+                        render: function(data) {
+                            return `
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-lg bg-gray-100 flex items-center justify-center">
+                                        <i class="ph-duotone ph-cube text-xl text-brand-gray"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-sm">${data}</p>
+                                        <p class="text-xs text-brand-gray">Subtítulo</p>
+                                    </div>
+                                </div>
+                            `;
+                        }
+                    },
+                    { data: 'col2' },
+                    { 
+                        data: 'status',
+                        render: function(data) {
+                            return data === 'active' 
+                                ? '<span class="badge badge-success">Activo</span>'
+                                : '<span class="badge badge-gray">Inactivo</span>';
+                        }
+                    },
+                    {
+                        data: null,
+                        render: function(data, type, row) {
+                            return renderActions(row.id || 1);
+                        }
+                    }
+                ]
+            });
+        }
+        
+        // ═══════════════════════════════════════════════════════════════
+        // FILTROS
+        // ═══════════════════════════════════════════════════════════════
+        
+        function applyFilters() {
+            const search = document.getElementById('filterSearch').value;
+            const category = document.getElementById('filterCategory').value;
+            const status = document.getElementById('filterStatus').value;
+            const date = document.getElementById('filterDate').value;
+            
+            console.log('Aplicando filtros:', { search, category, status, date });
+            
+            // Aplicar filtros a DataTable
+            dataTable.search(search).draw();
+            
+            // Notificación
+            Swal.fire({
+                position: 'top-end',
+                icon: 'success',
+                title: 'Filtros aplicados',
+                showConfirmButton: false,
+                timer: 1500,
+                toast: true
+            });
+        }
+        
+        function clearFilters() {
+            document.getElementById('filterSearch').value = '';
+            document.getElementById('filterCategory').value = '';
+            document.getElementById('filterStatus').value = '';
+            document.getElementById('filterDate').value = '';
+            
+            dataTable.search('').draw();
+            
+            console.log('Filtros limpiados');
+        }
+        
+        // ═══════════════════════════════════════════════════════════════
+        // PATRÓN ESTÁNDAR: Renderizar acciones en DataTables
+        // ═══════════════════════════════════════════════════════════════
+        
+        function renderActions(id) {
+            return `
+                <div class="action-icons">
+                    <button onclick="viewItem(${id})" class="action-icon action-icon-view" title="Ver detalles">
+                        <i class="ph ph-eye text-lg"></i>
+                    </button>
+                    <button onclick="editItem(${id})" class="action-icon action-icon-edit" title="Editar">
+                        <i class="ph ph-pencil-simple text-lg"></i>
+                    </button>
+                    <button onclick="deleteItem(${id})" class="action-icon action-icon-delete" title="Eliminar">
+                        <i class="ph ph-trash text-lg"></i>
+                    </button>
+                </div>
+            `;
+        }
+        
+        function viewItem(id) {
+            console.log('Ver item:', id);
+            Swal.fire({
+                title: 'Ver Detalles',
+                text: `Detalles del item ${id}`,
+                icon: 'info',
+                confirmButtonColor: '#4318FF'
+            });
+        }
+        
+        function editItem(id) {
+            console.log('Editar item:', id);
+            openModal('exampleModal');
+        }
+        
+        function deleteItem(id) {
+            console.log('Eliminar item:', id);
+            Swal.fire({
+                title: '¿Estás seguro?',
+                text: 'Esta acción no se puede deshacer',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#EE5D50',
+                cancelButtonColor: '#A3AED0',
+                confirmButtonText: 'Sí, eliminar',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    Swal.fire({
+                        title: 'Eliminado',
+                        text: 'El registro ha sido eliminado',
+                        icon: 'success',
+                        confirmButtonColor: '#4318FF'
+                    });
+                }
+            });
+        }
+        
+        // En columnDefs de DataTable:
+        // columnDefs: [
+        //     { orderable: false, className: 'text-center', targets: -1 }
+        // ]
+    </script>
+
+</body>
+</html>
