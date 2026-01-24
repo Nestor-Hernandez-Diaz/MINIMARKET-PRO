@@ -201,6 +201,286 @@ body {
     color: var(--gray-700);
 }
 
+.badge-secondary {
+    background: #E5E7EB;
+    color: #4B5563;
+}
+
+/* --- BOTONES DE EXPORTACIÓN (Estándar del proyecto) --- */
+.btn-export-excel {
+    background: #16A34A;
+    color: white;
+    padding: 0.625rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all var(--transition-base);
+}
+
+.btn-export-excel:hover {
+    background: #15803D;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.35);
+}
+
+.btn-export-pdf {
+    background: #DC2626;
+    color: white;
+    padding: 0.625rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all var(--transition-base);
+}
+
+.btn-export-pdf:hover {
+    background: #B91C1C;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35);
+}
+
+/* --- TARJETAS KPI (Estadísticas) --- */
+.kpi-card {
+    background: white;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-card);
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all var(--transition-base);
+    border: 1px solid transparent;
+}
+
+.kpi-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(67, 24, 255, 0.1);
+}
+
+.kpi-icon {
+    width: 3rem;
+    height: 3rem;
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.kpi-icon i {
+    font-size: 1.5rem;
+}
+
+.kpi-icon-primary {
+    background: rgba(67, 24, 255, 0.1);
+    color: var(--brand-primary);
+}
+
+.kpi-icon-success {
+    background: rgba(5, 205, 153, 0.1);
+    color: var(--brand-success);
+}
+
+.kpi-icon-warning {
+    background: rgba(255, 206, 32, 0.15);
+    color: #D97706;
+}
+
+.kpi-icon-info {
+    background: rgba(59, 130, 246, 0.1);
+    color: #3B82F6;
+}
+
+.kpi-icon-danger {
+    background: rgba(238, 93, 80, 0.1);
+    color: var(--brand-danger);
+}
+
+.kpi-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.kpi-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--brand-gray);
+    margin-bottom: 0.25rem;
+}
+
+.kpi-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--brand-dark);
+    line-height: 1.2;
+}
+
+.kpi-subtitle {
+    font-size: 0.75rem;
+    color: var(--brand-gray);
+    margin-top: 0.125rem;
+}
+
+/* --- ICONOS DE ACCIONES EN TABLA --- */
+.action-icons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+}
+
+.action-icon {
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--radius-sm);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: var(--brand-gray);
+    transition: all var(--transition-fast);
+}
+
+.action-icon:hover {
+    background: var(--gray-100);
+}
+
+.action-icon-view:hover {
+    color: var(--brand-primary);
+    background: rgba(67, 24, 255, 0.1);
+}
+
+.action-icon-edit:hover {
+    color: #3B82F6;
+    background: rgba(59, 130, 246, 0.1);
+}
+
+.action-icon-delete:hover {
+    color: var(--brand-danger);
+    background: rgba(238, 93, 80, 0.1);
+}
+
+/* Variantes adicionales de acciones */
+.action-icon-warning:hover {
+    color: #D97706;
+    background: rgba(217, 119, 6, 0.1);
+}
+
+.action-icon-success:hover {
+    color: var(--brand-success);
+    background: rgba(5, 205, 153, 0.1);
+}
+
+.action-icon-download:hover {
+    color: #059669;
+    background: rgba(5, 150, 105, 0.1);
+}
+
+.action-icon-upload:hover {
+    color: #7C3AED;
+    background: rgba(124, 58, 237, 0.1);
+}
+
+/* --- TARJETAS DE ALERTA (para lotes/vencimientos) --- */
+.alert-card {
+    background: white;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-card);
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    transition: all var(--transition-base);
+    border-left: 4px solid transparent;
+    cursor: pointer;
+}
+
+.alert-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-elevated);
+}
+
+.alert-card-critical {
+    border-left-color: var(--brand-danger);
+    background: linear-gradient(to right, rgba(238, 93, 80, 0.05), white);
+}
+
+.alert-card-warning {
+    border-left-color: var(--brand-warning);
+    background: linear-gradient(to right, rgba(255, 206, 32, 0.08), white);
+}
+
+.alert-card-caution {
+    border-left-color: #3B82F6;
+    background: linear-gradient(to right, rgba(59, 130, 246, 0.05), white);
+}
+
+.alert-card-content {
+    flex: 1;
+}
+
+.alert-card-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.25rem;
+}
+
+.alert-card-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.alert-card-subtitle {
+    font-size: 0.75rem;
+    margin-top: 0.25rem;
+}
+
+.alert-card-icon {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: var(--radius-xl);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.alert-card-icon i {
+    font-size: 1.75rem;
+    color: white;
+}
+
+.alert-card-critical .alert-card-label { color: #DC2626; }
+.alert-card-critical .alert-card-value { color: #B91C1C; }
+.alert-card-critical .alert-card-subtitle { color: #EF4444; }
+.alert-card-critical .alert-card-icon { background: #EF4444; box-shadow: 0 8px 16px rgba(239, 68, 68, 0.3); }
+
+.alert-card-warning .alert-card-label { color: #D97706; }
+.alert-card-warning .alert-card-value { color: #B45309; }
+.alert-card-warning .alert-card-subtitle { color: #F59E0B; }
+.alert-card-warning .alert-card-icon { background: #F59E0B; box-shadow: 0 8px 16px rgba(245, 158, 11, 0.3); }
+
+.alert-card-caution .alert-card-label { color: #2563EB; }
+.alert-card-caution .alert-card-value { color: #1D4ED8; }
+.alert-card-caution .alert-card-subtitle { color: #3B82F6; }
+.alert-card-caution .alert-card-icon { background: #3B82F6; box-shadow: 0 8px 16px rgba(59, 130, 246, 0.3); }
+
 /* --- CARDS --- */
 .card {
     background: white;
@@ -530,16 +810,240 @@ body {
     width: 32px;
     height: 32px;
     padding: 0;
-    background: #F4F7FE;
-    border: 1px solid #E9EDF7;
-    border-radius: 6px;
-    color: #2563EB;
+    background: var(--brand-light);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    color: var(--brand-info);
     cursor: pointer;
-    transition: all 0.2s;
+    transition: all var(--transition-base);
 }
 
 .btn-icon-sm:hover {
-    background: #2563EB;
+    background: var(--brand-info);
     color: white;
-    border-color: #2563EB;
+    border-color: var(--brand-info);
+}
+
+/* ============================================
+   5. DATATABLES - ESTANDARIZACIÓN
+   ============================================ */
+
+/* Wrapper principal */
+.dataTables_wrapper {
+    padding: 0;
+}
+
+/* Inputs de búsqueda y select */
+.dataTables_wrapper .dataTables_filter input,
+.dataTables_wrapper .dataTables_length select {
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-md);
+    padding: 0.5rem 1rem;
+    outline: none;
+    transition: all var(--transition-base);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    color: var(--brand-dark);
+}
+
+.dataTables_wrapper .dataTables_filter input:focus {
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 0 3px rgba(67, 24, 255, 0.1);
+}
+
+/* Headers de tabla */
+table.dataTable thead th {
+    background: var(--gray-50) !important;
+    color: var(--brand-gray) !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    padding: 1rem !important;
+    border-bottom: 2px solid var(--gray-200);
+}
+
+/* Celdas de body */
+table.dataTable tbody td {
+    padding: 1rem !important;
+    vertical-align: middle;
+    font-size: 0.875rem;
+    color: var(--brand-dark);
+    border-bottom: 1px solid var(--gray-100);
+}
+
+/* Hover en filas */
+table.dataTable tbody tr:hover {
+    background-color: var(--brand-light) !important;
+}
+
+/* Paginación */
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+    padding: 0.25rem 0.75rem !important;
+    margin: 0 0.125rem !important;
+    border-radius: var(--radius-sm) !important;
+    border: 1px solid var(--gray-200) !important;
+    background: white !important;
+    color: var(--brand-gray) !important;
+    font-size: 0.875rem !important;
+    font-weight: 400 !important;
+    font-family: var(--font-sans) !important;
+    transition: all var(--transition-fast);
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+    background: var(--brand-light) !important;
+    border-color: var(--brand-primary) !important;
+    color: var(--brand-primary) !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button.current {
+    background: var(--brand-primary) !important;
+    color: white !important;
+    border-color: var(--brand-primary) !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Info y length */
+.dataTables_wrapper .dataTables_info,
+.dataTables_wrapper .dataTables_length label {
+    font-size: 0.875rem;
+    color: var(--brand-gray);
+    font-weight: 400;
+    font-family: var(--font-sans);
+}
+
+/* Select de length - Ajustar para números de 2+ dígitos */
+.dataTables_wrapper .dataTables_length select {
+    min-width: 70px;
+    padding-right: 1.2rem !important;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23A3AED0'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.5rem center;
+    background-size: 1.25rem;
+}
+
+/* Ordenamiento */
+table.dataTable thead .sorting,
+table.dataTable thead .sorting_asc,
+table.dataTable thead .sorting_desc {
+    cursor: pointer;
+    position: relative;
+}
+
+/* Responsive */
+table.dataTable.dtr-inline.collapsed > tbody > tr > td.dtr-control:before,
+table.dataTable.dtr-inline.collapsed > tbody > tr > th.dtr-control:before {
+    background-color: transparent;
+    border: none;
+}
+
+/* ============================================
+   6. COMPONENTES ESPECIALIZADOS
+   ============================================ */
+
+/* Image Upload Area */
+.image-upload-area {
+    width: 100%;
+    min-height: 120px;
+    border: 2px dashed var(--gray-200);
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-lg);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    background: var(--gray-50);
+}
+
+.image-upload-area:hover {
+    border-color: var(--brand-primary);
+    background: var(--brand-light);
+}
+
+.image-upload-area.has-image {
+    border-style: solid;
+    padding: 0;
+    overflow: hidden;
+}
+
+.image-upload-area img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Chart Container */
+.chart-container {
+    background: white;
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+    box-shadow: var(--shadow-card);
+    height: 100%;
+}
+
+.chart-container h3 {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--brand-dark);
+    margin-bottom: var(--spacing-md);
+}
+
+/* Sale Details Row (DataTables expansion) */
+.sale-details-row {
+    background: var(--gray-50);
+    padding: var(--spacing-md);
+    border-left: 3px solid var(--brand-primary);
+}
+
+/* Action Button (para tablas expandibles) */
+.action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all var(--transition-base);
+    cursor: pointer;
+    border: 1px solid var(--gray-200);
+    background: white;
+    color: var(--brand-dark);
+}
+
+.action-btn:hover {
+    background: var(--brand-light);
+    border-color: var(--brand-primary);
+    color: var(--brand-primary);
+}
+
+.action-btn-primary {
+    background: var(--brand-primary);
+    color: white;
+    border-color: var(--brand-primary);
+}
+
+.action-btn-primary:hover {
+    background: #3912E0;
+}
+/* ============================================
+   SIDEBAR - Desactivar hover en items activos
+   ============================================ */
+
+/* Desactivar hover cuando el link está activo (con fondo azul) */
+#sidebar-nav a.bg-brand-primary:hover {
+    background: var(--brand-primary) !important;
+    color: white !important;
+}
+
+#sidebar-nav a.bg-brand-primary:hover i {
+    color: white !important;
 }
