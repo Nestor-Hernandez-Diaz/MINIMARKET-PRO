@@ -96,13 +96,14 @@
     // ============================================
     function initDataTable() {
         categoriesTable = $('#categoriesTable').DataTable({
+            dom: 't<"flex items-center justify-between pt-4"i<"flex items-center gap-2"lp>>',
             language: {
                 url: '//cdn.datatables.net/plug-ins/1.13.7/i18n/es-ES.json'
             },
             pageLength: 10,
             order: [[4, 'asc']], // Ordenar por columna "Orden"
             columnDefs: [
-                { orderable: false, targets: -1 } // Columna de acciones no ordenable
+                { orderable: false, className: 'text-center', targets: -1 } // Columna de acciones no ordenable
             ]
         });
     }
@@ -139,12 +140,12 @@
             statusBadge,
             `<span class="text-brand-dark">${MinimarketApp.utils.formatDate(category.created_at)}</span>`,
             `<span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-brand-light text-brand-dark font-bold">${category.order}</span>`,
-            `<div class="flex gap-2 justify-end">
-                <button class="btn btn-sm btn-secondary edit-category" data-id="${category.id}" title="Editar">
-                    <i class="ph-bold ph-pencil"></i>
+            `<div class="action-icons">
+                <button class="action-icon action-icon-edit edit-category" data-id="${category.id}" title="Editar">
+                    <i class="ph ph-pencil-simple text-lg"></i>
                 </button>
-                <button class="btn btn-sm btn-danger delete-category" data-id="${category.id}" title="Eliminar">
-                    <i class="ph-bold ph-trash"></i>
+                <button class="action-icon action-icon-delete delete-category" data-id="${category.id}" title="Eliminar">
+                    <i class="ph ph-trash text-lg"></i>
                 </button>
             </div>`
         ];
@@ -252,6 +253,10 @@
         // Botones de exportación
         $('#btnExportExcel').on('click', exportToExcel);
         $('#btnExportPDF').on('click', exportToPDF);
+        
+        // Botones de filtros
+        $('#btnApplyFilters').on('click', applyFilters);
+        $('#btnClearFilters').on('click', clearFilters);
     }
     
     async function handleFormSubmit(e) {
@@ -530,5 +535,75 @@
     window.getAllCategories = function() {
         return mockCategories.filter(c => c.is_active);
     };
+
+    // ============================================
+    // FILTROS
+    // ============================================
+    
+    function applyFilters() {
+        const statusFilter = $('#filterStatus').val();
+        const productCountFilter = $('#filterProductCount').val();
+        const dateFromFilter = $('#filterDateFrom').val();
+        const dateToFilter = $('#filterDateTo').val();
+
+        // Limpiar filtros personalizados anteriores
+        $.fn.dataTable.ext.search = [];
+
+        // Aplicar filtro personalizado
+        $.fn.dataTable.ext.search.push(function(settings, data, dataIndex) {
+            const row = categoriesTable.row(dataIndex).data();
+            if (!row) return true;
+
+            // Obtener datos de la categoría desde mockCategories
+            const categoryId = $(categoriesTable.row(dataIndex).node()).attr('data-id');
+            const category = mockCategories.find(c => c.id == categoryId);
+            if (!category) return true;
+
+            // Filtro por estado
+            if (statusFilter) {
+                if (statusFilter === 'active' && !category.is_active) return false;
+                if (statusFilter === 'inactive' && category.is_active) return false;
+            }
+
+            // Filtro por cantidad de productos
+            if (productCountFilter) {
+                const count = category.products_count || 0;
+                if (productCountFilter === '0' && count > 0) return false;
+                if (productCountFilter === '1-10' && (count < 1 || count > 10)) return false;
+                if (productCountFilter === '11-50' && (count < 11 || count > 50)) return false;
+                if (productCountFilter === '50+' && count <= 50) return false;
+            }
+
+            // Filtro por fecha desde
+            if (dateFromFilter && category.created_at) {
+                if (new Date(category.created_at) < new Date(dateFromFilter)) return false;
+            }
+
+            // Filtro por fecha hasta
+            if (dateToFilter && category.created_at) {
+                if (new Date(category.created_at) > new Date(dateToFilter)) return false;
+            }
+
+            return true;
+        });
+
+        categoriesTable.draw();
+
+        MinimarketApp.ui.showToast('Filtros aplicados', 'info');
+    }
+
+    function clearFilters() {
+        $('#filterStatus').val('');
+        $('#filterProductCount').val('');
+        $('#filterDateFrom').val('');
+        $('#filterDateTo').val('');
+        
+        // Limpiar filtros personalizados
+        $.fn.dataTable.ext.search = [];
+        
+        categoriesTable.search('').columns().search('').draw();
+        
+        MinimarketApp.ui.showToast('Filtros limpiados', 'info');
+    }
     
 })();

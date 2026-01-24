@@ -438,6 +438,7 @@
     
     function initDataTable() {
         salesTable = $('#salesTable').DataTable({
+            dom: 't<"flex items-center justify-between pt-4"i<"flex items-center gap-2"lp>>',
             data: [],
             responsive: {
                 details: {
@@ -445,11 +446,23 @@
                     target: 0
                 }
             },
-            columnDefs: [{
-                className: 'dtr-control',
-                orderable: false,
-                targets: 0
-            }],
+            columnDefs: [
+                {
+                    className: 'dtr-control',
+                    orderable: false,
+                    targets: 0
+                },
+                {
+                    targets: 6, // Columna Estado SUNAT
+                    width: '120px',
+                    className: 'text-center'
+                },
+                {
+                    targets: 7, // Columna Acciones
+                    width: '100px',
+                    className: 'text-center'
+                }
+            ],
             order: [[1, 'desc']],
             language: {
                 url: '//cdn.datatables.net/plug-ins/1.13.7/i18n/es-ES.json'
@@ -518,16 +531,16 @@
                         let estadoBadge = '';
                         
                         if (random > 0.10) {
-                            estadoBadge = `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-green-50 text-green-700">
-                                <i class="ph-fill ph-check-circle"></i> Aceptado
+                            estadoBadge = `<span class="inline-flex items-center justify-center px-2 py-1 rounded-full text-xs font-semibold bg-green-50 text-green-700">
+                                Aceptado
                             </span>`;
                         } else if (random > 0.05) {
-                            estadoBadge = `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-yellow-50 text-yellow-700">
-                                <i class="ph-fill ph-clock"></i> Pendiente
+                            estadoBadge = `<span class="inline-flex items-center justify-center px-2 py-1 rounded-full text-xs font-semibold bg-yellow-50 text-yellow-700">
+                                Pendiente
                             </span>`;
                         } else {
-                            estadoBadge = `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-red-50 text-red-700">
-                                <i class="ph-fill ph-x-circle"></i> Rechazado
+                            estadoBadge = `<span class="inline-flex items-center justify-center px-2 py-1 rounded-full text-xs font-semibold bg-red-50 text-red-700">
+                                Rechazado
                             </span>`;
                         }
                         
@@ -537,14 +550,15 @@
                 {
                     data: null,
                     orderable: false,
+                    className: 'text-center',
                     render: function(data, type, row) {
                         return `
-                            <div class="flex gap-2">
-                                <button onclick="viewSaleDetails(${row.id})" class="btn-icon-sm" title="Ver detalles">
-                                    <i class="ph ph-eye"></i>
+                            <div class="action-icons">
+                                <button onclick="viewSaleDetails(${row.id})" class="action-icon action-icon-view" title="Ver detalles">
+                                    <i class="ph ph-eye text-lg"></i>
                                 </button>
-                                <button onclick="reprintReceipt(${row.id})" class="btn-icon-sm" title="Reimprimir">
-                                    <i class="ph ph-printer"></i>
+                                <button onclick="reprintReceipt(${row.id})" class="action-icon action-icon-success" title="Reimprimir">
+                                    <i class="ph ph-printer text-lg"></i>
                                 </button>
                             </div>
                         `;
@@ -569,8 +583,8 @@
     // ═══════════════════════════════════════════════════════════════════════════
     
     function initEventListeners() {
-        // Botón aplicar filtros
-        $('#applyFiltersBtn').on('click', function() {
+        // Botón aplicar filtros (nuevos IDs)
+        $('#btnApplyFilters, #applyFiltersBtn').on('click', function() {
             state.filters.dateFrom = $('#filterDateFrom').val() || null;
             state.filters.dateTo = $('#filterDateTo').val() || null;
             state.filters.docType = $('#filterDocType').val();
@@ -582,8 +596,8 @@
             updateDashboard();
         });
         
-        // Botón limpiar filtros
-        $('#clearFiltersBtn').on('click', clearFilters);
+        // Botón limpiar filtros (nuevos IDs)
+        $('#btnClearFilters, #clearFiltersBtn').on('click', clearFilters);
         
         // Presets de fechas
         $('.date-preset-btn').on('click', function() {
@@ -591,11 +605,11 @@
             setDatePreset(preset);
         });
         
-        // Exportar Excel
-        $('#exportExcelBtn').on('click', exportToExcel);
+        // Exportar Excel (nuevos IDs)
+        $('#btnExportExcel, #exportExcelBtn').on('click', exportToExcel);
         
-        // Exportar PDF
-        $('#exportPdfBtn').on('click', exportToPDF);
+        // Exportar PDF (nuevos IDs)
+        $('#btnExportPDF, #exportPdfBtn').on('click', exportToPDF);
     }
     
     // ═══════════════════════════════════════════════════════════════════════════

@@ -317,9 +317,9 @@ function loadDataTable() {
             order: [[0, 'desc']], // Ordenar por fecha descendente
             pageLength: 25,
             columnDefs: [
-                { targets: [8], orderable: false } // Columna de acciones no ordenable
+                { targets: [8], orderable: false, className: 'text-center' } // Columna de acciones no ordenable
             ],
-            dom: '<"flex items-center justify-between mb-4"lf>rtip'
+            dom: 't<"flex items-center justify-between pt-4"i<"flex items-center gap-2"lp>>'
         });
         
         console.log('✅ DataTable inicializada con', dataFiltrada.length, 'registros');
@@ -420,15 +420,15 @@ function getTipoBadge(tipo) {
  * Genera botones de acciones según estado
  */
 function getAccionesBotones(comprobante) {
-    let botones = [];
+    let botones = ['<div class="action-icons">'];
     
     // Botón de reenvío (solo si está rechazado, observado o pendiente)
     if ([ESTADOS_SUNAT.RECHAZADO, ESTADOS_SUNAT.OBSERVADO, ESTADOS_SUNAT.PENDIENTE].includes(comprobante.estado_sunat)) {
         botones.push(`
             <button onclick="reenviarSUNAT('${comprobante.id}')" 
-                    class="action-btn btn-reenviar" 
+                    class="action-icon action-icon-upload" 
                     title="Reenviar a SUNAT">
-                <i class="ph-fill ph-cloud-arrow-up text-lg"></i>
+                <i class="ph ph-cloud-arrow-up text-lg"></i>
             </button>
         `);
     }
@@ -437,9 +437,9 @@ function getAccionesBotones(comprobante) {
     if (comprobante.xml_generado || comprobante.pdf_generado) {
         botones.push(`
             <button onclick="descargarComprobante('${comprobante.id}')" 
-                    class="action-btn btn-descargar" 
+                    class="action-icon action-icon-download" 
                     title="Descargar XML/PDF/CDR">
-                <i class="ph-fill ph-download-simple text-lg"></i>
+                <i class="ph ph-download-simple text-lg"></i>
             </button>
         `);
     }
@@ -449,9 +449,9 @@ function getAccionesBotones(comprobante) {
         !['07', '08'].includes(comprobante.tipo_comprobante)) {
         botones.push(`
             <button onclick="anularComprobante('${comprobante.id}')" 
-                    class="action-btn btn-anular" 
+                    class="action-icon action-icon-warning" 
                     title="Anular con Nota de Crédito">
-                <i class="ph-fill ph-file-minus text-lg"></i>
+                <i class="ph ph-file-minus text-lg"></i>
             </button>
         `);
     }
@@ -463,13 +463,14 @@ function getAccionesBotones(comprobante) {
     if (comprobante.estado_sunat === ESTADOS_SUNAT.ACEPTADO && esBoletaAnterior) {
         botones.push(`
             <button onclick="comunicarBaja('${comprobante.id}')" 
-                    class="action-btn btn-comunicar-baja" 
+                    class="action-icon action-icon-delete" 
                     title="Comunicar Baja a SUNAT">
-                <i class="ph-fill ph-trash text-lg"></i>
+                <i class="ph ph-trash text-lg"></i>
             </button>
         `);
     }
     
+    botones.push('</div>');
     return botones.join('');
 }
 
@@ -483,12 +484,19 @@ function getAccionesBotones(comprobante) {
 function applyFilters() {
     console.log('🔍 Aplicando filtros...');
     
+    // Obtener valores de filtros (compatibilidad con ambos IDs)
+    const filterTipo = document.getElementById('filterTipo') || document.getElementById('filter-tipo');
+    const filterEstado = document.getElementById('filterEstado') || document.getElementById('filter-estado');
+    const filterFechaDesde = document.getElementById('filterFechaDesde') || document.getElementById('filter-fecha-desde');
+    const filterFechaHasta = document.getElementById('filterFechaHasta') || document.getElementById('filter-fecha-hasta');
+    const filterSearch = document.getElementById('filter-search');
+    
     filtrosActivos = {
-        tipo: document.getElementById('filter-tipo').value,
-        estado: document.getElementById('filter-estado').value,
-        fechaDesde: document.getElementById('filter-fecha-desde').value,
-        fechaHasta: document.getElementById('filter-fecha-hasta').value,
-        search: document.getElementById('filter-search').value.toLowerCase()
+        tipo: filterTipo ? filterTipo.value : '',
+        estado: filterEstado ? filterEstado.value : '',
+        fechaDesde: filterFechaDesde ? filterFechaDesde.value : '',
+        fechaHasta: filterFechaHasta ? filterFechaHasta.value : '',
+        search: filterSearch ? filterSearch.value.toLowerCase() : ''
     };
     
     // Recargar tabla con filtros
@@ -548,11 +556,18 @@ function applyDataFilters(data) {
  * Limpia todos los filtros
  */
 function clearFilters() {
-    document.getElementById('filter-tipo').value = '';
-    document.getElementById('filter-estado').value = '';
-    document.getElementById('filter-fecha-desde').value = '';
-    document.getElementById('filter-fecha-hasta').value = '';
-    document.getElementById('filter-search').value = '';
+    // Limpiar filtros (compatibilidad con ambos IDs)
+    const filterTipo = document.getElementById('filterTipo') || document.getElementById('filter-tipo');
+    const filterEstado = document.getElementById('filterEstado') || document.getElementById('filter-estado');
+    const filterFechaDesde = document.getElementById('filterFechaDesde') || document.getElementById('filter-fecha-desde');
+    const filterFechaHasta = document.getElementById('filterFechaHasta') || document.getElementById('filter-fecha-hasta');
+    const filterSearch = document.getElementById('filter-search');
+    
+    if (filterTipo) filterTipo.value = '';
+    if (filterEstado) filterEstado.value = '';
+    if (filterFechaDesde) filterFechaDesde.value = '';
+    if (filterFechaHasta) filterFechaHasta.value = '';
+    if (filterSearch) filterSearch.value = '';
     
     filtrosActivos = {};
     loadDataTable();
@@ -1295,3 +1310,25 @@ function exportToPDFBasic(data) {
 // ============================================================================
 
 console.log('✅ billing.js cargado correctamente');
+
+// Esperar a que el DOM esté listo para agregar event listeners
+$(document).ready(function() {
+    // Agregar event listeners para los nuevos botones con patrón estándar
+    $('#btnApplyFilters').on('click', function() {
+        applyFilters();
+    });
+    
+    $('#btnClearFilters').on('click', function() {
+        clearFilters();
+    });
+    
+    $('#btnExportExcel').on('click', function() {
+        exportToExcel();
+    });
+    
+    $('#btnExportPDF').on('click', function() {
+        exportToPDF();
+    });
+    
+    console.log('✅ Event listeners de filtros agregados correctamente');
+});

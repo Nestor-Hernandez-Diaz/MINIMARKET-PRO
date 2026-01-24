@@ -159,13 +159,14 @@
     // ============================================
     function initDataTable() {
         productsTable = $('#productsTable').DataTable({
+            dom: 't<"flex items-center justify-between pt-4"i<"flex items-center gap-2"lp>>',
             language: {
                 url: '//cdn.datatables.net/plug-ins/1.13.7/i18n/es-ES.json'
             },
             pageLength: 20,
             order: [[0, 'asc']],
             columnDefs: [
-                { orderable: false, targets: -1 } // Columna de acciones no ordenable
+                { orderable: false, className: 'text-center', targets: -1 } // Columna de acciones no ordenable
             ],
             drawCallback: function() {
                 // Tooltips después de cada redibujado
@@ -253,21 +254,21 @@
                 : '<span class="badge badge-gray">Inactivo</span>',
             
             // Acciones
-            `<div class="flex items-center gap-2">
+            `<div class="action-icons">
                 <button onclick="window.ProductsManager.editProduct(${product.id})" 
-                        class="p-2 hover:bg-blue-50 rounded-lg transition-colors text-brand-primary" 
+                        class="action-icon action-icon-edit" 
                         title="Editar">
-                    <i class="ph-bold ph-pencil text-lg"></i>
+                    <i class="ph ph-pencil-simple text-lg"></i>
                 </button>
                 <button onclick="window.ProductsManager.deleteProduct(${product.id})" 
-                        class="p-2 hover:bg-red-50 rounded-lg transition-colors text-brand-danger" 
+                        class="action-icon action-icon-delete" 
                         title="Eliminar">
-                    <i class="ph-bold ph-trash text-lg"></i>
+                    <i class="ph ph-trash text-lg"></i>
                 </button>
                 <button onclick="window.ProductsManager.viewKardex(${product.id})" 
-                        class="p-2 hover:bg-gray-100 rounded-lg transition-colors text-brand-gray" 
+                        class="action-icon action-icon-view" 
                         title="Ver Kardex">
-                    <i class="ph-bold ph-list-bullets text-lg"></i>
+                    <i class="ph ph-list-bullets text-lg"></i>
                 </button>
             </div>`
         ]).node();
@@ -521,6 +522,10 @@
         // Botones de exportación
         $('#btnExportExcel').on('click', exportToExcel);
         $('#btnExportPDF').on('click', exportToPDF);
+        
+        // Botones de filtros
+        $('#btnApplyFilters').on('click', applyFilters);
+        $('#btnClearFilters').on('click', clearFilters);
         
         // Botones del modal
         $('#btnCloseModal, #btnCancelModal').on('click', closeProductModal);
@@ -879,6 +884,79 @@
     
     function attachTooltips() {
         // Placeholder para tooltips
+    }
+
+    // ============================================
+    // FILTROS
+    // ============================================
+    
+    function applyFilters() {
+        const categoryFilter = $('#filterCategory').val();
+        const statusFilter = $('#filterStatus').val();
+        const stockFilter = $('#filterStock').val();
+        const priceRangeFilter = $('#filterPriceRange').val();
+
+        // Limpiar filtros personalizados anteriores
+        $.fn.dataTable.ext.search = [];
+
+        // Aplicar filtro personalizado
+        $.fn.dataTable.ext.search.push(function(settings, data, dataIndex) {
+            const row = productsTable.row(dataIndex).data();
+            if (!row) return true;
+
+            // Obtener datos del producto desde mockProducts
+            const productId = $(productsTable.row(dataIndex).node()).attr('data-id');
+            const product = mockProducts.find(p => p.id == productId);
+            if (!product) return true;
+
+            // Filtro por categoría
+            if (categoryFilter && product.category_name.toLowerCase() !== categoryFilter.toLowerCase()) {
+                return false;
+            }
+
+            // Filtro por estado
+            if (statusFilter) {
+                if (statusFilter === 'active' && !product.is_active) return false;
+                if (statusFilter === 'inactive' && product.is_active) return false;
+            }
+
+            // Filtro por stock
+            if (stockFilter && product.stock_control) {
+                if (stockFilter === 'zero' && product.current_stock > 0) return false;
+                if (stockFilter === 'low' && (product.current_stock === 0 || product.current_stock > product.stock_min)) return false;
+                if (stockFilter === 'normal' && (product.current_stock <= product.stock_min || product.current_stock > product.stock_min * 3)) return false;
+                if (stockFilter === 'high' && product.current_stock <= product.stock_min * 3) return false;
+            }
+
+            // Filtro por rango de precio
+            if (priceRangeFilter) {
+                const price = product.sale_price;
+                if (priceRangeFilter === '0-10' && (price < 0 || price > 10)) return false;
+                if (priceRangeFilter === '10-50' && (price < 10 || price > 50)) return false;
+                if (priceRangeFilter === '50-100' && (price < 50 || price > 100)) return false;
+                if (priceRangeFilter === '100+' && price < 100) return false;
+            }
+
+            return true;
+        });
+
+        productsTable.draw();
+
+        MinimarketApp.ui.showToast('Filtros aplicados', 'info');
+    }
+
+    function clearFilters() {
+        $('#filterCategory').val('');
+        $('#filterStatus').val('');
+        $('#filterStock').val('');
+        $('#filterPriceRange').val('');
+        
+        // Limpiar filtros personalizados
+        $.fn.dataTable.ext.search = [];
+        
+        productsTable.search('').columns().search('').draw();
+        
+        MinimarketApp.ui.showToast('Filtros limpiados', 'info');
     }
     
 })();

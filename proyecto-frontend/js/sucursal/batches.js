@@ -291,6 +291,7 @@
 
     function initDataTable() {
         batchesTable = $('#batchesTable').DataTable({
+            dom: 't<"flex items-center justify-between pt-4"i<"flex items-center gap-2"lp>>',
             data: batches,
             columns: [
                 { 
@@ -382,24 +383,24 @@
                 },
                 { 
                     data: null,
-                    className: 'text-right',
+                    className: 'text-center',
                     orderable: false,
                     render: function(data, type, row) {
                         const isExpired = row.status === 'expired';
                         const isDisposed = row.status === 'disposed';
                         
                         return `
-                            <div class="flex items-center justify-end gap-2">
+                            <div class="action-icons">
                                 ${!isDisposed ? `
-                                    <button class="btn-icon btn-icon-primary" onclick="window.editBatch(${row.id})" title="Editar">
-                                        <i class="ph-bold ph-pencil-simple"></i>
+                                    <button class="action-icon action-icon-edit" onclick="window.editBatch(${row.id})" title="Editar">
+                                        <i class="ph ph-pencil-simple text-lg"></i>
                                     </button>
-                                    <button class="btn-icon btn-icon-warning" onclick="window.adjustBatch(${row.id})" title="Ajustar stock">
-                                        <i class="ph-bold ph-arrow-counter-clockwise"></i>
+                                    <button class="action-icon action-icon-warning" onclick="window.adjustBatch(${row.id})" title="Ajustar stock">
+                                        <i class="ph ph-arrow-counter-clockwise text-lg"></i>
                                     </button>
                                 ` : ''}
-                                <button class="btn-icon btn-icon-error" onclick="window.deleteBatch(${row.id})" title="Eliminar">
-                                    <i class="ph-bold ph-trash"></i>
+                                <button class="action-icon action-icon-delete" onclick="window.deleteBatch(${row.id})" title="Eliminar">
+                                    <i class="ph ph-trash text-lg"></i>
                                 </button>
                             </div>
                         `;

@@ -116,6 +116,7 @@
     // ============================================
     function initDataTable() {
         priceListsTable = $('#priceListsTable').DataTable({
+            dom: 't<"flex items-center justify-between pt-4"i<"flex items-center gap-2"lp>>',
             language: {
                 url: '//cdn.datatables.net/plug-ins/1.13.7/i18n/es-ES.json'
             },
@@ -329,6 +330,10 @@
         // Botones de exportación
         $('#btnExportExcel').on('click', exportToExcel);
         $('#btnExportPDF').on('click', exportToPDF);
+        
+        // Botones de filtros
+        $('#btnApplyFilters').on('click', applyFilters);
+        $('#btnClearFilters').on('click', clearFilters);
     }
     
     async function handlePriceListSubmit(e) {
@@ -623,5 +628,71 @@
                     }))
             }));
     };
+
+    // ============================================
+    // FILTROS
+    // ============================================
+    
+    function applyFilters() {
+        const statusFilter = $('#filterStatus').val();
+        const adjustTypeFilter = $('#filterAdjustType').val();
+        const dateFromFilter = $('#filterDateFrom').val();
+        const dateToFilter = $('#filterDateTo').val();
+
+        // Limpiar filtros personalizados anteriores
+        $.fn.dataTable.ext.search = [];
+
+        // Aplicar filtro personalizado
+        $.fn.dataTable.ext.search.push(function(settings, data, dataIndex) {
+            const row = priceListsTable.row(dataIndex).data();
+            if (!row) return true;
+
+            // Obtener datos de la lista desde mockPriceLists
+            const listId = $(priceListsTable.row(dataIndex).node()).attr('data-id');
+            const priceList = mockPriceLists.find(l => l.id == listId);
+            if (!priceList) return true;
+
+            // Filtro por estado
+            if (statusFilter) {
+                if (statusFilter === 'active' && !priceList.is_active) return false;
+                if (statusFilter === 'inactive' && priceList.is_active) return false;
+            }
+
+            // Filtro por tipo de ajuste
+            if (adjustTypeFilter && priceList.adjust_type !== adjustTypeFilter) {
+                return false;
+            }
+
+            // Filtro por fecha desde
+            if (dateFromFilter && priceList.created_at) {
+                if (new Date(priceList.created_at) < new Date(dateFromFilter)) return false;
+            }
+
+            // Filtro por fecha hasta
+            if (dateToFilter && priceList.created_at) {
+                if (new Date(priceList.created_at) > new Date(dateToFilter)) return false;
+            }
+
+            return true;
+        });
+
+        priceListsTable.draw();
+
+        MinimarketApp.ui.showToast('Filtros aplicados', 'info');
+    }
+
+    function clearFilters() {
+        $('#filterStatus').val('');
+        $('#filterAdjustType').val('');
+        $('#filterDateFrom').val('');
+        $('#filterDateTo').val('');
+        
+        // Limpiar filtros personalizados
+        $.fn.dataTable.ext.search = [];
+        
+        priceListsTable.search('').columns().search('').draw();
+        
+        MinimarketApp.ui.showToast('Filtros limpiados', 'info');
+    }
     
 })();

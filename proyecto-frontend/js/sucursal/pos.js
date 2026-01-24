@@ -2154,12 +2154,12 @@
                     orderable: false,
                     render: function(data, type, row) {
                         return `
-                            <div class="flex gap-2">
-                                <button onclick="viewSaleDetails(${row.id})" class="btn-icon-sm" title="Ver detalles">
-                                    <i class="ph ph-eye"></i>
+                            <div class="action-icons">
+                                <button onclick="viewSaleDetails(${row.id})" class="action-icon action-icon-view" title="Ver detalles">
+                                    <i class="ph ph-eye text-lg"></i>
                                 </button>
-                                <button onclick="reprintReceipt(${row.id})" class="btn-icon-sm" title="Reimprimir">
-                                    <i class="ph ph-printer"></i>
+                                <button onclick="reprintReceipt(${row.id})" class="action-icon action-icon-success" title="Reimprimir">
+                                    <i class="ph ph-printer text-lg"></i>
                                 </button>
                             </div>
                         `;
