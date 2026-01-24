@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="description" content="Panel de administración SaaS - Minimarket Pro">
+    <title>Superadmin Dashboard - Minimarket Pro</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+    
+    <!-- Fuente: DM Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+    
+    <!-- Iconos: Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web@2.0.3"></script>
+    
+    <!-- Tailwind CSS (CDN Development) -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['DM Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#1B2559',
+                            light: '#F4F7FE',
+                            gray: '#A3AED0',
+                        },
+                        admin: {
+                            primary: '#7530ff',
+                            'primary-dark': '#4F46E5',
+                            secondary: '#8B5CF6',
+                            accent: '#EC4899',
+                            success: '#10B981',
+                            warning: '#F59E0B',
+                            danger: '#EF4444',
+                        }
+                    },
+                    boxShadow: {
+                        'card': '0px 18px 40px rgba(112, 144, 176, 0.12)',
+                        'soft': '0px 4px 12px rgba(0, 0, 0, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Estilos Personalizados -->
+    <link rel="stylesheet" href="../../css/styles.css">
+    
+    <style>
+        /* Gradientes específicos de Superadmin */
+        .gradient-admin-primary {
+            background: linear-gradient(135deg, #7530ff 0%, #8B5CF6 100%);
+        }
+        
+        .gradient-admin-secondary {
+            background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+        }
+        
+        /* Sidebar con efecto sutil */
+        .sidebar-superadmin {
+            background: linear-gradient(180deg, #ffffff 0%, #faf8ff 100%);
+        }
+        
+        /* Badges específicos */
+        .badge-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.375rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .badge-active { background: #D1FAE5; color: #065F46; }
+        .badge-trial { background: #FEF3C7; color: #92400E; }
+        .badge-suspended { background: #FEE2E2; color: #991B1B; }
+        .badge-expired { background: #E5E7EB; color: #374151; }
+        
+        /* Plan badges */
+        .badge-plan {
+            padding: 0.25rem 0.625rem;
+            border-radius: 0.375rem;
+            font-size: 0.6875rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+        }
+        
+        .badge-plan-basic { background: #DBEAFE; color: #1E40AF; }
+        .badge-plan-pro { background: #E0E7FF; color: #4338CA; }
+        .badge-plan-enterprise { background: #F3E8FF; color: #6B21A8; }
+        
+        /* KPI Card con hover effect */
+        .kpi-card-admin {
+            transition: all 0.3s ease;
+        }
+        
+        .kpi-card-admin:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(99, 102, 241, 0.15);
+        }
+        
+        /* Sparkline container */
+        .sparkline {
+            height: 32px;
+            display: flex;
+            align-items: flex-end;
+            gap: 2px;
+        }
+        
+        .sparkline-bar {
+            flex: 1;
+            background: currentColor;
+            border-radius: 2px 2px 0 0;
+            opacity: 0.6;
+            transition: opacity 0.2s;
+        }
+        
+        .sparkline-bar:hover {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="antialiased overflow-hidden">
+
+    <!-- ============================================
+         CONTENEDOR PRINCIPAL
+         ============================================ -->
+    <div class="flex h-screen w-full">
+
+        <!-- ============================================
+             SIDEBAR SUPERADMIN
+             ============================================ -->
+        <aside class="sidebar-superadmin fixed inset-y-0 left-0 z-50 w-72 transition-transform duration-300 transform -translate-x-full lg:translate-x-0 lg:static lg:inset-0 shadow-xl lg:shadow-none flex flex-col border-r border-purple-100">
+            
+            <!-- Logo Area -->
+            <div class="h-20 flex items-center justify-center border-b border-purple-50 px-6">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 gradient-admin-primary rounded-xl flex items-center justify-center text-white shadow-lg shadow-purple-500/30">
+                        <i class="ph-fill ph-basket text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold tracking-tight text-brand-dark leading-none">
+                            MINIMARKET <span class="text-admin-primary">PRO</span>
+                        </h1>
+                        <p class="text-[10px] text-admin-primary font-bold uppercase tracking-wide bg-admin-primary/10 px-2 py-0.5 rounded inline-block">
+                            Superadmin
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu Items -->
+            <nav class="flex-1 px-4 py-6 space-y-1 overflow-y-auto custom-scrollbar">
+                
+                <!-- Dashboard -->
+                <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-admin-primary/10 text-admin-primary font-semibold transition-all">
+                    <i class="ph-fill ph-chart-line text-xl"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <!-- Tenants -->
+                <a href="gestion/tenants.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-700 hover:bg-gray-50 font-medium transition-all">
+                    <i class="ph-bold ph-buildings text-xl"></i>
+                    <span>Tenants</span>
+                    <span class="ml-auto text-xs bg-admin-primary/10 text-admin-primary font-bold px-2 py-0.5 rounded-full">245</span>
+                </a>
+
+                <!-- Facturación -->
+                <a href="finanzas/facturacion.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-700 hover:bg-gray-50 font-medium transition-all">
+                    <i class="ph-bold ph-currency-circle-dollar text-xl"></i>
+                    <span>Facturación</span>
+                </a>
+
+                <!-- Planes -->
+                <a href="gestion/planes.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-700 hover:bg-gray-50 font-medium transition-all">
+                    <i class="ph-bold ph-package text-xl"></i>
+                    <span>Planes & Precios</span>
+                </a>
+
+                <div class="h-px bg-gray-200 my-3"></div>
+
+                <!-- Analíticas -->
+                <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-700 hover:bg-gray-50 font-medium transition-all">
+                    <i class="ph-bold ph-chart-bar text-xl"></i>
+                    <span>Analíticas</span>
+                </a>
+
+                <!-- Usuarios del Sistema -->
+                <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-700 hover:bg-gray-50 font-medium transition-all">
+                    <i class="ph-bold ph-users-three text-xl"></i>
+                    <span>Usuarios Sistema</span>
+                </a>
+
+                <!-- Notificaciones -->
+                <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-700 hover:bg-gray-50 font-medium transition-all">
+                    <i class="ph-bold ph-bell text-xl"></i>
+                    <span>Notificaciones</span>
+                    <span class="ml-auto w-2 h-2 bg-admin-danger rounded-full"></span>
+                </a>
+
+                <div class="h-px bg-gray-200 my-3"></div>
+
+                <!-- Configuración Global -->
+                <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-700 hover:bg-gray-50 font-medium transition-all">
+                    <i class="ph-bold ph-gear-six text-xl"></i>
+                    <span>Configuración</span>
+                </a>
+
+                <!-- Logs del Sistema -->
+                <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-700 hover:bg-gray-50 font-medium transition-all">
+                    <i class="ph-bold ph-terminal text-xl"></i>
+                    <span>Logs</span>
+                </a>
+
+            </nav>
+
+            <!-- User Profile (Superadmin) -->
+            <div class="p-4 border-t border-purple-50">
+                <div class="flex items-center gap-3 p-3 rounded-xl bg-gradient-to-br from-admin-primary/5 to-admin-secondary/5 hover:from-admin-primary/10 hover:to-admin-secondary/10 cursor-pointer transition-all group">
+                    <div class="w-10 h-10 rounded-full gradient-admin-primary flex items-center justify-center text-white font-bold text-sm shadow-md">
+                        SA
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-bold text-brand-dark truncate">Superadmin</p>
+                        <p class="text-xs text-admin-primary truncate">Operador SaaS</p>
+                    </div>
+                    <i class="ph-bold ph-caret-right text-brand-gray group-hover:text-admin-primary transition-colors"></i>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Overlay para móvil -->
+        <div id="sidebar-overlay" class="fixed inset-0 bg-brand-dark/50 z-40 hidden lg:hidden backdrop-blur-sm"></div>
+
+        <!-- ============================================
+             ÁREA DE CONTENIDO PRINCIPAL
+             ============================================ -->
+        <div class="flex-1 flex flex-col h-full relative overflow-hidden">
+
+            <!-- ============================================
+                 HEADER SUPERIOR
+                 ============================================ -->
+            <header class="h-20 bg-white backdrop-blur-md flex items-center justify-between px-6 lg:px-8 z-30 sticky top-0 border-b border-gray-100">
+                
+                <!-- Left: Breadcrumbs & Mobile Toggle -->
+                <div class="flex items-center gap-4">
+                    <button id="sidebar-toggle" class="lg:hidden p-2 text-brand-dark rounded-lg hover:bg-gray-50 transition-colors">
+                        <i class="ph-bold ph-list text-2xl"></i>
+                    </button>
+                    
+                    <div class="flex flex-col">
+                        <span class="text-xs text-brand-gray font-medium">Superadmin / Dashboard</span>
+                        <h2 class="text-2xl font-bold text-brand-dark">Panel de Control SaaS</h2>
+                    </div>
+                </div>
+
+                <!-- Right: Quick Actions -->
+                <div class="flex items-center gap-3">
+                    
+                    <!-- Quick Action: Nuevo Tenant -->
+                    <button class="hidden md:flex items-center gap-2 px-4 py-2 bg-admin-primary text-white rounded-lg font-semibold hover:bg-admin-primary-dark transition-all shadow-sm hover:shadow-md">
+                        <i class="ph-bold ph-plus-circle"></i>
+                        <span class="text-sm">Nuevo Tenant</span>
+                    </button>
+
+                    <!-- Notifications -->
+                    <button class="w-10 h-10 rounded-full flex items-center justify-center text-brand-gray hover:bg-gray-50 hover:text-admin-primary transition-colors relative">
+                        <i class="ph-bold ph-bell text-xl"></i>
+                        <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-admin-danger rounded-full border-2 border-white"></span>
+                    </button>
+
+                    <!-- System Status -->
+                    <div class="hidden sm:flex items-center gap-2 px-3 py-2 bg-green-50 rounded-lg border border-green-200">
+                        <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                        <span class="text-xs font-bold text-green-700">System Online</span>
+                    </div>
+
+                    <!-- Avatar -->
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Superadmin" alt="Avatar" class="w-10 h-10 rounded-full border-2 border-admin-primary shadow-md cursor-pointer hover:border-admin-secondary transition-colors">
+                </div>
+            </header>
+
+            <!-- ============================================
+                 CONTENIDO PRINCIPAL (Scrollable)
+                 ============================================ -->
+            <main class="flex-1 overflow-y-auto p-6 lg:p-8 scroll-smooth custom-scrollbar bg-gray-50">
+                
+                <!-- ============================================
+                     KPIs PRINCIPALES (8 Cards)
+                     ============================================ -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                    
+                    <!-- KPI: Tenants Activos -->
+                    <div class="kpi-card-admin bg-white rounded-2xl p-6 shadow-soft border border-gray-100">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl gradient-admin-primary flex items-center justify-center text-white shadow-lg shadow-purple-500/30">
+                                <i class="ph-fill ph-buildings text-2xl"></i>
+                            </div>
+                            <span class="text-xs font-bold text-admin-success bg-green-50 px-2 py-1 rounded-full flex items-center gap-1">
+                                <i class="ph-fill ph-arrow-up"></i>
+                                +12%
+                            </span>
+                        </div>
+                        <p class="text-sm text-gray-600 font-medium mb-1">Tenants Activos</p>
+                        <p class="text-3xl font-bold text-brand-dark mb-3">245</p>
+                        <div class="sparkline text-admin-primary">
+                            <div class="sparkline-bar" style="height: 40%"></div>
+                            <div class="sparkline-bar" style="height: 55%"></div>
+                            <div class="sparkline-bar" style="height: 45%"></div>
+                            <div class="sparkline-bar" style="height: 70%"></div>
+                            <div class="sparkline-bar" style="height: 60%"></div>
+                            <div class="sparkline-bar" style="height: 80%"></div>
+                            <div class="sparkline-bar" style="height: 75%"></div>
+                            <div class="sparkline-bar" style="height: 100%"></div>
+                        </div>
+                    </div>
+
+                    <!-- KPI: MRR (Monthly Recurring Revenue) -->
+                    <div class="kpi-card-admin bg-white rounded-2xl p-6 shadow-soft border border-gray-100">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center text-white shadow-lg shadow-green-500/30">
+                                <i class="ph-fill ph-currency-circle-dollar text-2xl"></i>
+                            </div>
+                            <span class="text-xs font-bold text-admin-success bg-green-50 px-2 py-1 rounded-full flex items-center gap-1">
+                                <i class="ph-fill ph-arrow-up"></i>
+                                +8.5%
+                            </span>
+                        </div>
+                        <p class="text-sm text-gray-600 font-medium mb-1">MRR Total</p>
+                        <p class="text-3xl font-bold text-brand-dark mb-3">S/ 24,350</p>
+                        <div class="sparkline text-green-500">
+                            <div class="sparkline-bar" style="height: 50%"></div>
+                            <div class="sparkline-bar" style="height: 60%"></div>
+                            <div class="sparkline-bar" style="height: 55%"></div>
+                            <div class="sparkline-bar" style="height: 75%"></div>
+                            <div class="sparkline-bar" style="height: 70%"></div>
+                            <div class="sparkline-bar" style="height: 85%"></div>
+                            <div class="sparkline-bar" style="height: 90%"></div>
+                            <div class="sparkline-bar" style="height: 100%"></div>
+                        </div>
+                    </div>
+
+                    <!-- KPI: Nuevos Registros (Mes) -->
+                    <div class="kpi-card-admin bg-white rounded-2xl p-6 shadow-soft border border-gray-100">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-600 flex items-center justify-center text-white shadow-lg shadow-blue-500/30">
+                                <i class="ph-fill ph-user-plus text-2xl"></i>
+                            </div>
+                            <span class="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-1 rounded-full flex items-center gap-1">
+                                +18
+                            </span>
+                        </div>
+                        <p class="text-sm text-gray-600 font-medium mb-1">Nuevos (Este mes)</p>
+                        <p class="text-3xl font-bold text-brand-dark mb-3">18</p>
+                        <div class="sparkline text-blue-500">
+                            <div class="sparkline-bar" style="height: 30%"></div>
+                            <div class="sparkline-bar" style="height: 40%"></div>
+                            <div class="sparkline-bar" style="height: 50%"></div>
+                            <div class="sparkline-bar" style="height: 45%"></div>
+                            <div class="sparkline-bar" style="height: 60%"></div>
+                            <div class="sparkline-bar" style="height: 70%"></div>
+                            <div class="sparkline-bar" style="height: 85%"></div>
+                            <div class="sparkline-bar" style="height: 100%"></div>
+                        </div>
+                    </div>
+
+                    <!-- KPI: Tasa de Churn -->
+                    <div class="kpi-card-admin bg-white rounded-2xl p-6 shadow-soft border border-gray-100">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-white shadow-lg shadow-amber-500/30">
+                                <i class="ph-fill ph-arrow-u-down-left text-2xl"></i>
+                            </div>
+                            <span class="text-xs font-bold text-green-600 bg-green-50 px-2 py-1 rounded-full flex items-center gap-1">
+                                <i class="ph-fill ph-arrow-down"></i>
+                                -0.8%
+                            </span>
+                        </div>
+                        <p class="text-sm text-gray-600 font-medium mb-1">Tasa de Churn</p>
+                        <p class="text-3xl font-bold text-brand-dark mb-3">2.4%</p>
+                        <div class="sparkline text-amber-500">
+                            <div class="sparkline-bar" style="height: 100%"></div>
+                            <div class="sparkline-bar" style="height: 85%"></div>
+                            <div class="sparkline-bar" style="height: 70%"></div>
+                            <div class="sparkline-bar" style="height: 65%"></div>
+                            <div class="sparkline-bar" style="height: 55%"></div>
+                            <div class="sparkline-bar" style="height: 50%"></div>
+                            <div class="sparkline-bar" style="height: 40%"></div>
+                            <div class="sparkline-bar" style="height: 35%"></div>
+                        </div>
+                    </div>
+
+                    <!-- KPI: Ingresos Totales -->
+                    <div class="kpi-card-admin bg-white rounded-2xl p-6 shadow-soft border border-gray-100">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center text-white shadow-lg shadow-purple-500/30">
+                                <i class="ph-fill ph-wallet text-2xl"></i>
+                            </div>
+                            <span class="text-xs font-bold text-admin-success bg-green-50 px-2 py-1 rounded-full flex items-center gap-1">
+                                +15%
+                            </span>
+                        </div>
+                        <p class="text-sm text-gray-600 font-medium mb-1">Ingresos (Año)</p>
+                        <p class="text-3xl font-bold text-brand-dark mb-3">S/ 285K</p>
+                        <div class="sparkline text-purple-500">
+                            <div class="sparkline-bar" style="height: 45%"></div>
+                            <div class="sparkline-bar" style="height: 55%"></div>
+                            <div class="sparkline-bar" style="height: 65%"></div>
+                            <div class="sparkline-bar" style="height: 70%"></div>
+                            <div class="sparkline-bar" style="height: 75%"></div>
+                            <div class="sparkline-bar" style="height: 85%"></div>
+                            <div class="sparkline-bar" style="height: 90%"></div>
+                            <div class="sparkline-bar" style="height: 100%"></div>
+                        </div>
+                    </div>
+
+                    <!-- KPI: Tenants en Trial -->
+                    <div class="kpi-card-admin bg-white rounded-2xl p-6 shadow-soft border border-gray-100">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-yellow-500 to-amber-600 flex items-center justify-center text-white shadow-lg shadow-yellow-500/30">
+                                <i class="ph-fill ph-clock text-2xl"></i>
+                            </div>
+                            <span class="text-xs font-bold text-gray-600 bg-gray-50 px-2 py-1 rounded-full">
+                                12 días prom.
+                            </span>
+                        </div>
+                        <p class="text-sm text-gray-600 font-medium mb-1">En Período Trial</p>
+                        <p class="text-3xl font-bold text-brand-dark mb-3">34</p>
+                        <p class="text-xs text-gray-500">8 expiran esta semana</p>
+                    </div>
+
+                    <!-- KPI: Tickets Soporte -->
+                    <div class="kpi-card-admin bg-white rounded-2xl p-6 shadow-soft border border-gray-100">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-red-500 to-rose-600 flex items-center justify-center text-white shadow-lg shadow-red-500/30">
+                                <i class="ph-fill ph-lifebuoy text-2xl"></i>
+                            </div>
+                            <span class="text-xs font-bold text-red-600 bg-red-50 px-2 py-1 rounded-full flex items-center gap-1">
+                                5 abiertos
+                            </span>
+                        </div>
+                        <p class="text-sm text-gray-600 font-medium mb-1">Tickets Soporte</p>
+                        <p class="text-3xl font-bold text-brand-dark mb-3">47</p>
+                        <p class="text-xs text-gray-500">Tiempo resp. prom: 2.5h</p>
+                    </div>
+
+                    <!-- KPI: Uptime del Sistema -->
+                    <div class="kpi-card-admin bg-white rounded-2xl p-6 shadow-soft border border-gray-100">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-lg shadow-emerald-500/30">
+                                <i class="ph-fill ph-activity text-2xl"></i>
+                            </div>
+                            <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-1 rounded-full">
+                                Excelente
+                            </span>
+                        </div>
+                        <p class="text-sm text-gray-600 font-medium mb-1">Uptime Sistema</p>
+                        <p class="text-3xl font-bold text-brand-dark mb-3">99.98%</p>
+                        <p class="text-xs text-gray-500">Últimos 30 días</p>
+                    </div>
+
+                </div>
+
+                <!-- ============================================
+                     GRID: GRÁFICOS Y TABLAS
+                     ============================================ -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+                    
+                    <!-- ============================================
+                         GRÁFICO: Ingresos Mensuales
+                         ============================================ -->
+                    <div class="lg:col-span-2 bg-white rounded-2xl p-6 shadow-soft border border-gray-100">
+                        <div class="flex items-center justify-between mb-6">
+                            <div>
+                                <h3 class="text-lg font-bold text-brand-dark">Ingresos Mensuales (MRR)</h3>
+                                <p class="text-sm text-gray-500">Últimos 6 meses</p>
+                            </div>
+                            <select class="px-3 py-1.5 text-sm border border-gray-200 rounded-lg focus:border-admin-primary focus:ring-2 focus:ring-admin-primary/20 outline-none">
+                                <option>Últimos 6 meses</option>
+                                <option>Último año</option>
+                                <option>Todo el tiempo</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Gráfico de Barras Simple (Placeholder) -->
+                        <div class="h-64 flex items-end gap-4 px-4">
+                            <div class="flex-1 flex flex-col items-center gap-2">
+                                <div class="w-full bg-gradient-to-t from-admin-primary to-admin-primary/70 rounded-t-lg" style="height: 45%"></div>
+                                <span class="text-xs text-gray-500 font-medium">Ene</span>
+                                <span class="text-xs font-bold text-brand-dark">S/ 18K</span>
+                            </div>
+                            <div class="flex-1 flex flex-col items-center gap-2">
+                                <div class="w-full bg-gradient-to-t from-admin-primary to-admin-primary/70 rounded-t-lg" style="height: 55%"></div>
+                                <span class="text-xs text-gray-500 font-medium">Feb</span>
+                                <span class="text-xs font-bold text-brand-dark">S/ 19.5K</span>
+                            </div>
+                            <div class="flex-1 flex flex-col items-center gap-2">
+                                <div class="w-full bg-gradient-to-t from-admin-primary to-admin-primary/70 rounded-t-lg" style="height: 62%"></div>
+                                <span class="text-xs text-gray-500 font-medium">Mar</span>
+                                <span class="text-xs font-bold text-brand-dark">S/ 20.8K</span>
+                            </div>
+                            <div class="flex-1 flex flex-col items-center gap-2">
+                                <div class="w-full bg-gradient-to-t from-admin-primary to-admin-primary/70 rounded-t-lg" style="height: 70%"></div>
+                                <span class="text-xs text-gray-500 font-medium">Abr</span>
+                                <span class="text-xs font-bold text-brand-dark">S/ 21.9K</span>
+                            </div>
+                            <div class="flex-1 flex flex-col items-center gap-2">
+                                <div class="w-full bg-gradient-to-t from-admin-primary to-admin-primary/70 rounded-t-lg" style="height: 85%"></div>
+                                <span class="text-xs text-gray-500 font-medium">May</span>
+                                <span class="text-xs font-bold text-brand-dark">S/ 23.2K</span>
+                            </div>
+                            <div class="flex-1 flex flex-col items-center gap-2">
+                                <div class="w-full bg-gradient-to-t from-admin-primary to-admin-primary/70 rounded-t-lg shadow-lg shadow-admin-primary/30" style="height: 100%"></div>
+                                <span class="text-xs text-gray-500 font-medium">Jun</span>
+                                <span class="text-xs font-bold text-admin-primary">S/ 24.35K</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ============================================
+                         DISTRIBUCIÓN DE PLANES
+                         ============================================ -->
+                    <div class="bg-white rounded-2xl p-6 shadow-soft border border-gray-100">
+                        <h3 class="text-lg font-bold text-brand-dark mb-6">Distribución de Planes</h3>
+                        
+                        <!-- Donut Chart Placeholder -->
+                        <div class="flex items-center justify-center mb-6">
+                            <div class="relative w-40 h-40">
+                                <svg class="w-full h-full transform -rotate-90">
+                                    <!-- Plan Enterprise (35%) -->
+                                    <circle cx="80" cy="80" r="60" fill="none" stroke="#8B5CF6" stroke-width="24" stroke-dasharray="132 264" stroke-linecap="round"/>
+                                    <!-- Plan Pro (45%) -->
+                                    <circle cx="80" cy="80" r="60" fill="none" stroke="#7530ff" stroke-width="24" stroke-dasharray="169.56 264" stroke-dashoffset="-132" stroke-linecap="round"/>
+                                    <!-- Plan Basic (20%) -->
+                                    <circle cx="80" cy="80" r="60" fill="none" stroke="#93C5FD" stroke-width="24" stroke-dasharray="75.36 264" stroke-dashoffset="-301.56" stroke-linecap="round"/>
+                                </svg>
+                                <div class="absolute inset-0 flex items-center justify-center flex-col">
+                                    <span class="text-2xl font-bold text-brand-dark">245</span>
+                                    <span class="text-xs text-gray-500">Tenants</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Legend -->
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-3 h-3 rounded-full bg-purple-500"></div>
+                                    <span class="text-sm font-medium text-gray-700">Enterprise</span>
+                                </div>
+                                <span class="text-sm font-bold text-brand-dark">86 (35%)</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-3 h-3 rounded-full" style="background-color: #7530ff;"></div>
+                                    <span class="text-sm font-medium text-gray-700">Pro</span>
+                                </div>
+                                <span class="text-sm font-bold text-brand-dark">110 (45%)</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-3 h-3 rounded-full bg-blue-300"></div>
+                                    <span class="text-sm font-medium text-gray-700">Basic</span>
+                                </div>
+                                <span class="text-sm font-bold text-brand-dark">49 (20%)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- ============================================
+                     TABLA: ÚLTIMOS TENANTS REGISTRADOS
+                     ============================================ -->
+                <div class="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-hidden">
+                    <div class="p-6 border-b border-gray-100">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="text-lg font-bold text-brand-dark">Últimos Tenants Registrados</h3>
+                                <p class="text-sm text-gray-500">Los 10 clientes más recientes</p>
+                            </div>
+                            <a href="gestion/tenants.html" class="text-sm font-semibold text-admin-primary hover:underline flex items-center gap-1">
+                                Ver todos
+                                <i class="ph-bold ph-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50 border-b border-gray-100">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Tenant</th>
+                                    <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Estado</th>
+                                    <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Plan</th>
+                                    <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">MRR</th>
+                                    <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Registro</th>
+                                    <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                
+                                <!-- Tenant 1 -->
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-cyan-600 flex items-center justify-center text-white font-bold text-sm">
+                                                ML
+                                            </div>
+                                            <div>
+                                                <p class="font-semibold text-brand-dark">Minimarket Lima Sur</p>
+                                                <p class="text-xs text-gray-500">minimarket-lima-sur-001</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="badge-status badge-trial">
+                                            <span class="w-1.5 h-1.5 bg-current rounded-full"></span>
+                                            Trial
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="badge-plan badge-plan-pro">Pro</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="font-bold text-brand-dark">S/ 0</span>
+                                        <span class="text-xs text-gray-500 block">14 días trial</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="text-sm text-gray-700">Hoy, 10:30 AM</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-2">
+                                            <button class="w-8 h-8 rounded-lg hover:bg-gray-100 flex items-center justify-center text-gray-600 hover:text-admin-primary transition-colors" title="Ver detalles">
+                                                <i class="ph-bold ph-eye"></i>
+                                            </button>
+                                            <button class="w-8 h-8 rounded-lg hover:bg-gray-100 flex items-center justify-center text-gray-600 hover:text-admin-primary transition-colors" title="Editar">
+                                                <i class="ph-bold ph-pencil-simple"></i>
+                                            </button>
+                                            <button class="w-8 h-8 rounded-lg hover:bg-gray-100 flex items-center justify-center text-gray-600 hover:text-admin-primary transition-colors" title="Impersonar">
+                                                <i class="ph-bold ph-user-switch"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <!-- Tenant 2 -->
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center text-white font-bold text-sm">
+                                                BC
+                                            </div>
+                                            <div>
+                                                <p class="font-semibold text-brand-dark">Bodega Central Express</p>
+                                                <p class="text-xs text-gray-500">bodega-central-002</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="badge-status badge-active">
+                                            <span class="w-1.5 h-1.5 bg-current rounded-full"></span>
+                                            Activo
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="badge-plan badge-plan-basic">Basic</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="font-bold text-brand-dark">S/ 49</span>
+                                        <span class="text-xs text-gray-500 block">/mes</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="text-sm text-gray-700">Ayer, 3:45 PM</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-2">
+                                            <button class="w-8 h-8 rounded-lg hover:bg-gray-100 flex items-center justify-center text-gray-600 hover:text-admin-primary transition-colors" title="Ver detalles">
+                                                <i class="ph-bold ph-eye"></i>
+                                            </button>
+                                            <button class="w-8 h-8 rounded-lg hover:bg-gray-100 flex items-center justify-center text-gray-600 hover:text-admin-primary transition-colors" title="Editar">
+                                                <i class="ph-bold ph-pencil-simple"></i>
+                                            </button>
+                                            <button class="w-8 h-8 rounded-lg hover:bg-gray-100 flex items-center justify-center text-gray-600 hover:text-admin-primary transition-colors" title="Impersonar">
+                                                <i class="ph-bold ph-user-switch"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <!-- Tenant 3 -->
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center text-white font-bold text-sm">
+                                                MN
+                                            </div>
+                                            <div>
+                                                <p class="font-semibold text-brand-dark">Minimarket Norte</p>
+                                                <p class="text-xs text-gray-500">minimarket-norte-003</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="badge-status badge-active">
+                                            <span class="w-1.5 h-1.5 bg-current rounded-full"></span>
+                                            Activo
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="badge-plan badge-plan-enterprise">Enterprise</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="font-bold text-brand-dark">S/ 199</span>
+                                        <span class="text-xs text-gray-500 block">/mes</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="text-sm text-gray-700">Hace 2 días</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-2">
+                                            <button class="w-8 h-8 rounded-lg hover:bg-gray-100 flex items-center justify-center text-gray-600 hover:text-admin-primary transition-colors" title="Ver detalles">
+                                                <i class="ph-bold ph-eye"></i>
+                                            </button>
+                                            <button class="w-8 h-8 rounded-lg hover:bg-gray-100 flex items-center justify-center text-gray-600 hover:text-admin-primary transition-colors" title="Editar">
+                                                <i class="ph-bold ph-pencil-simple"></i>
+                                            </button>
+                                            <button class="w-8 h-8 rounded-lg hover:bg-gray-100 flex items-center justify-center text-gray-600 hover:text-admin-primary transition-colors" title="Impersonar">
+                                                <i class="ph-bold ph-user-switch"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <!-- Tenant 4 -->
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-red-500 to-rose-600 flex items-center justify-center text-white font-bold text-sm">
+                                                TE
+                                            </div>
+                                            <div>
+                                                <p class="font-semibold text-brand-dark">Tienda Express 24h</p>
+                                                <p class="text-xs text-gray-500">tienda-express-004</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="badge-status badge-suspended">
+                                            <span class="w-1.5 h-1.5 bg-current rounded-full"></span>
+                                            Suspendido
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="badge-plan badge-plan-basic">Basic</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="font-bold text-red-600">S/ 0</span>
+                                        <span class="text-xs text-red-500 block">Pago pendiente</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="text-sm text-gray-700">Hace 3 días</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-2">
+                                            <button class="w-8 h-8 rounded-lg hover:bg-gray-100 flex items-center justify-center text-gray-600 hover:text-admin-primary transition-colors" title="Ver detalles">
+                                                <i class="ph-bold ph-eye"></i>
+                                            </button>
+                                            <button class="w-8 h-8 rounded-lg hover:bg-gray-100 flex items-center justify-center text-gray-600 hover:text-admin-primary transition-colors" title="Editar">
+                                                <i class="ph-bold ph-pencil-simple"></i>
+                                            </button>
+                                            <button class="w-8 h-8 rounded-lg hover:bg-red-50 flex items-center justify-center text-red-600 transition-colors" title="Reactivar">
+                                                <i class="ph-bold ph-arrow-clockwise"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <!-- Tenant 5 -->
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-white font-bold text-sm">
+                                                SC
+                                            </div>
+                                            <div>
+                                                <p class="font-semibold text-brand-dark">Super Centro</p>
+                                                <p class="text-xs text-gray-500">super-centro-005</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="badge-status badge-active">
+                                            <span class="w-1.5 h-1.5 bg-current rounded-full"></span>
+                                            Activo
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="badge-plan badge-plan-pro">Pro</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="font-bold text-brand-dark">S/ 99</span>
+                                        <span class="text-xs text-gray-500 block">/mes</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="text-sm text-gray-700">Hace 5 días</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-2">
+                                            <button class="w-8 h-8 rounded-lg hover:bg-gray-100 flex items-center justify-center text-gray-600 hover:text-admin-primary transition-colors" title="Ver detalles">
+                                                <i class="ph-bold ph-eye"></i>
+                                            </button>
+                                            <button class="w-8 h-8 rounded-lg hover:bg-gray-100 flex items-center justify-center text-gray-600 hover:text-admin-primary transition-colors" title="Editar">
+                                                <i class="ph-bold ph-pencil-simple"></i>
+                                            </button>
+                                            <button class="w-8 h-8 rounded-lg hover:bg-gray-100 flex items-center justify-center text-gray-600 hover:text-admin-primary transition-colors" title="Impersonar">
+                                                <i class="ph-bold ph-user-switch"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Sidebar Toggle (Mobile)
+        const sidebarToggle = document.getElementById('sidebar-toggle');
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebar-overlay');
+
+        if (sidebarToggle) {
+            sidebarToggle.addEventListener('click', () => {
+                sidebar.classList.toggle('-translate-x-full');
+                sidebarOverlay.classList.toggle('hidden');
+            });
+
+            sidebarOverlay.addEventListener('click', () => {
+                sidebar.classList.add('-translate-x-full');
+                sidebarOverlay.classList.add('hidden');
+            });
+        }
+    </script>
+
+</body>
+</html>
