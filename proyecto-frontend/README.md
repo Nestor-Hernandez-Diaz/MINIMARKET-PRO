@@ -106,17 +106,35 @@ Abrir `index.html` en el navegador (algunas funcionalidades AJAX pueden no funci
 
 ## 📐 Sistema de Diseño
 
+> 📄 **Documentación completa**: Ver [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md) para la guía detallada de estándares de diseño.
+
 ### Paleta de Colores
 
 ```css
 --brand-dark: #1B2559;      /* Azul oscuro - Textos principales */
---brand-primary: #4318FF;   /* Azul vibrante - Acciones */
+--brand-primary: #4318FF;   /* Azul vibrante - Acciones (⚠️ NO usar #2563EB) */
 --brand-light: #F4F7FE;     /* Fondo general */
 --brand-gray: #A3AED0;      /* Textos secundarios */
 --brand-success: #05CD99;   /* Verde - Estados exitosos */
 --brand-warning: #FFCE20;   /* Amarillo - Alertas */
 --brand-danger: #EE5D50;    /* Rojo - Errores */
 ```
+
+### Plantilla Base
+
+Para crear nuevas páginas, usar la plantilla estándar:
+```
+pages/sucursal/_template.html
+```
+
+Esta plantilla incluye:
+- ✅ Head con todos los meta tags obligatorios
+- ✅ Fuente DM Sans configurada
+- ✅ Tailwind con colores brand correctos
+- ✅ Estructura de sidebar estándar
+- ✅ Header responsive con breadcrumbs
+- ✅ Área de contenido con scroll
+- ✅ Scripts en orden correcto
 
 ### Componentes Reutilizables
 
