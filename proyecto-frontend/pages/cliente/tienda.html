@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="description" content="Tienda online - Compra productos frescos y de calidad - Minimarket Pro">
+    <title>Tienda Online - Minimarket Pro</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+    
+    <!-- Fuente: DM Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+    
+    <!-- Iconos: Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web@2.0.3"></script>
+    
+    <!-- Tailwind CSS (CDN Development) -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['DM Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#1B2559',
+                            light: '#F4F7FE',
+                            gray: '#A3AED0',
+                        },
+                        shop: {
+                            primary: '#10B981',
+                            'primary-dark': '#059669',
+                            secondary: '#6366F1',
+                            accent: '#F59E0B',
+                            cart: '#EF4444',
+                            favorite: '#EC4899',
+                        }
+                    },
+                    boxShadow: {
+                        'card': '0px 18px 40px rgba(112, 144, 176, 0.12)',
+                        'soft': '0px 4px 12px rgba(0, 0, 0, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Estilos Personalizados -->
+    <link rel="stylesheet" href="../../css/styles.css">
+    
+    <style>
+        /* Animaciones específicas de tienda */
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+            }
+            to {
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes pulse-cart {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+        
+        .cart-drawer-enter {
+            animation: slideInRight 0.3s ease-out;
+        }
+        
+        .pulse-cart {
+            animation: pulse-cart 0.3s ease-in-out;
+        }
+        
+        .product-card {
+            transition: all 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+        }
+        
+        .product-card img {
+            transition: transform 0.3s ease;
+        }
+        
+        .product-card:hover img {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="antialiased bg-gray-50">
+
+    <!-- ============================================
+         HEADER STICKY (Navbar Superior)
+         ============================================ -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+        
+        <!-- Top Bar (Información adicional) -->
+        <div class="bg-brand-dark text-white py-2 hidden md:block">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between text-xs">
+                    <div class="flex items-center gap-6">
+                        <span class="flex items-center gap-1">
+                            <i class="ph-bold ph-phone"></i>
+                            +51 987 654 321
+                        </span>
+                        <span class="flex items-center gap-1">
+                            <i class="ph-bold ph-envelope"></i>
+                            info@minimarketpro.com
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <span>📦 Envío gratis en compras mayores a S/ 50</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Navbar -->
+        <nav class="bg-white border-b border-gray-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16">
+                    
+                    <!-- Logo -->
+                    <div class="flex items-center gap-2">
+                        <div class="w-10 h-10 bg-shop-primary rounded-xl flex items-center justify-center text-white shadow-lg">
+                            <i class="ph-fill ph-basket text-2xl"></i>
+                        </div>
+                        <div class="hidden sm:block">
+                            <h1 class="text-lg font-bold tracking-tight text-brand-dark leading-none">
+                                MINIMARKET <span class="text-shop-primary">PRO</span>
+                            </h1>
+                            <p class="text-[9px] text-brand-gray font-semibold uppercase tracking-wide">Tu tienda en línea</p>
+                        </div>
+                    </div>
+
+                    <!-- Search Bar (Desktop) -->
+                    <div class="hidden lg:flex flex-1 max-w-2xl mx-8">
+                        <div class="relative w-full">
+                            <input 
+                                type="text" 
+                                placeholder="Buscar productos, marcas o categorías..." 
+                                class="w-full px-4 py-2.5 pr-12 rounded-full border-2 border-gray-200 focus:border-shop-primary focus:ring-2 focus:ring-shop-primary/20 outline-none transition-all text-sm"
+                            >
+                            <button class="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 bg-shop-primary rounded-full flex items-center justify-center text-white hover:bg-shop-primary-dark transition-colors">
+                                <i class="ph-bold ph-magnifying-glass"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="flex items-center gap-3">
+                        
+                        <!-- Search Mobile -->
+                        <button class="lg:hidden w-10 h-10 flex items-center justify-center text-gray-600 hover:text-shop-primary transition-colors">
+                            <i class="ph-bold ph-magnifying-glass text-xl"></i>
+                        </button>
+
+                        <!-- Favorites -->
+                        <button class="hidden sm:flex w-10 h-10 items-center justify-center text-gray-600 hover:text-shop-favorite transition-colors relative">
+                            <i class="ph-bold ph-heart text-xl"></i>
+                            <span class="absolute -top-1 -right-1 w-5 h-5 bg-shop-favorite text-white text-xs rounded-full flex items-center justify-center font-bold">
+                                2
+                            </span>
+                        </button>
+
+                        <!-- Cart -->
+                        <button id="cart-toggle" class="relative w-10 h-10 flex items-center justify-center text-gray-600 hover:text-shop-primary transition-colors">
+                            <i class="ph-bold ph-shopping-cart text-xl"></i>
+                            <span id="cart-count" class="absolute -top-1 -right-1 w-5 h-5 bg-shop-cart text-white text-xs rounded-full flex items-center justify-center font-bold">
+                                3
+                            </span>
+                        </button>
+
+                        <!-- User Menu -->
+                        <div class="hidden sm:flex items-center gap-2 pl-3 border-l border-gray-200">
+                            <button class="flex items-center gap-2 hover:text-shop-primary transition-colors">
+                                <i class="ph-bold ph-user-circle text-2xl text-gray-600"></i>
+                                <span class="text-sm font-semibold text-brand-dark">Mi Cuenta</span>
+                            </button>
+                        </div>
+
+                        <!-- Mobile Menu -->
+                        <button class="lg:hidden w-10 h-10 flex items-center justify-center text-gray-600 hover:text-shop-primary transition-colors">
+                            <i class="ph-bold ph-list text-2xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Categories Bar (Desktop) -->
+        <div class="bg-gray-50 border-b border-gray-200 hidden lg:block">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center gap-6 py-3">
+                    <button class="flex items-center gap-2 px-4 py-2 bg-shop-primary text-white rounded-lg font-semibold hover:bg-shop-primary-dark transition-colors">
+                        <i class="ph-bold ph-list"></i>
+                        Todas las categorías
+                        <i class="ph-bold ph-caret-down"></i>
+                    </button>
+                    <nav class="flex items-center gap-6 text-sm font-medium">
+                        <a href="#" class="text-gray-700 hover:text-shop-primary transition-colors">Ofertas</a>
+                        <a href="#" class="text-gray-700 hover:text-shop-primary transition-colors">Abarrotes</a>
+                        <a href="#" class="text-gray-700 hover:text-shop-primary transition-colors">Bebidas</a>
+                        <a href="#" class="text-gray-700 hover:text-shop-primary transition-colors">Lácteos</a>
+                        <a href="#" class="text-gray-700 hover:text-shop-primary transition-colors">Snacks</a>
+                        <a href="#" class="text-gray-700 hover:text-shop-primary transition-colors">Limpieza</a>
+                        <a href="#" class="text-gray-700 hover:text-shop-primary transition-colors">Personal</a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+         HERO BANNER (Ofertas destacadas)
+         ============================================ -->
+    <section class="bg-gradient-to-br from-shop-primary to-emerald-600 text-white py-12 lg:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-8 items-center">
+                <div>
+                    <span class="inline-block px-4 py-1 bg-white/20 backdrop-blur-sm rounded-full text-sm font-semibold mb-4">
+                        🔥 ¡Oferta de la semana!
+                    </span>
+                    <h2 class="text-4xl lg:text-5xl font-bold mb-4 leading-tight">
+                        Descuentos de hasta <span class="text-shop-accent">50%</span>
+                    </h2>
+                    <p class="text-lg text-white/90 mb-6">
+                        En productos seleccionados. Aprovecha ahora y ahorra en tu compra del mes.
+                    </p>
+                    <button class="px-8 py-3 bg-white text-shop-primary font-bold rounded-full hover:shadow-xl transition-all transform hover:scale-105">
+                        Ver Ofertas
+                        <i class="ph-bold ph-arrow-right ml-2"></i>
+                    </button>
+                </div>
+                <div class="hidden lg:flex justify-center">
+                    <div class="relative">
+                        <div class="w-80 h-80 bg-white/10 backdrop-blur-md rounded-3xl transform rotate-6"></div>
+                        <div class="absolute inset-0 flex items-center justify-center text-8xl">
+                            🛒
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         CATEGORÍAS DESTACADAS
+         ============================================ -->
+    <section class="py-12 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-2xl lg:text-3xl font-bold text-brand-dark mb-8 text-center">
+                Compra por Categoría
+            </h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+                
+                <!-- Category Item -->
+                <div class="group cursor-pointer">
+                    <div class="bg-gradient-to-br from-orange-50 to-orange-100 rounded-2xl p-6 text-center hover:shadow-lg transition-all transform hover:-translate-y-1">
+                        <div class="text-5xl mb-3">🥖</div>
+                        <p class="font-semibold text-brand-dark">Panadería</p>
+                        <p class="text-xs text-gray-500 mt-1">120 productos</p>
+                    </div>
+                </div>
+
+                <div class="group cursor-pointer">
+                    <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-6 text-center hover:shadow-lg transition-all transform hover:-translate-y-1">
+                        <div class="text-5xl mb-3">🥤</div>
+                        <p class="font-semibold text-brand-dark">Bebidas</p>
+                        <p class="text-xs text-gray-500 mt-1">85 productos</p>
+                    </div>
+                </div>
+
+                <div class="group cursor-pointer">
+                    <div class="bg-gradient-to-br from-yellow-50 to-yellow-100 rounded-2xl p-6 text-center hover:shadow-lg transition-all transform hover:-translate-y-1">
+                        <div class="text-5xl mb-3">🥛</div>
+                        <p class="font-semibold text-brand-dark">Lácteos</p>
+                        <p class="text-xs text-gray-500 mt-1">65 productos</p>
+                    </div>
+                </div>
+
+                <div class="group cursor-pointer">
+                    <div class="bg-gradient-to-br from-red-50 to-red-100 rounded-2xl p-6 text-center hover:shadow-lg transition-all transform hover:-translate-y-1">
+                        <div class="text-5xl mb-3">🍫</div>
+                        <p class="font-semibold text-brand-dark">Snacks</p>
+                        <p class="text-xs text-gray-500 mt-1">95 productos</p>
+                    </div>
+                </div>
+
+                <div class="group cursor-pointer">
+                    <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-6 text-center hover:shadow-lg transition-all transform hover:-translate-y-1">
+                        <div class="text-5xl mb-3">🧹</div>
+                        <p class="font-semibold text-brand-dark">Limpieza</p>
+                        <p class="text-xs text-gray-500 mt-1">78 productos</p>
+                    </div>
+                </div>
+
+                <div class="group cursor-pointer">
+                    <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-6 text-center hover:shadow-lg transition-all transform hover:-translate-y-1">
+                        <div class="text-5xl mb-3">🧴</div>
+                        <p class="font-semibold text-brand-dark">Personal</p>
+                        <p class="text-xs text-gray-500 mt-1">110 productos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         PRODUCTOS DESTACADOS
+         ============================================ -->
+    <section class="py-12 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="flex items-center justify-between mb-8">
+                <div>
+                    <h2 class="text-2xl lg:text-3xl font-bold text-brand-dark">Productos Destacados</h2>
+                    <p class="text-gray-600 mt-1">Los más vendidos de la semana</p>
+                </div>
+                <button class="text-shop-primary font-semibold hover:underline flex items-center gap-1">
+                    Ver todo
+                    <i class="ph-bold ph-arrow-right"></i>
+                </button>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Product Card 1 -->
+                <div class="product-card bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-card">
+                    <div class="relative">
+                        <div class="aspect-square bg-gray-100 overflow-hidden">
+                            <img src="https://placehold.co/300x300/e0e7ff/4f46e5?text=Leche+Gloria" alt="Producto" class="w-full h-full object-cover">
+                        </div>
+                        <span class="absolute top-3 left-3 px-3 py-1 bg-shop-accent text-white text-xs font-bold rounded-full shadow-lg">
+                            -20%
+                        </span>
+                        <button class="absolute top-3 right-3 w-9 h-9 bg-white rounded-full flex items-center justify-center text-gray-400 hover:text-shop-favorite hover:scale-110 transition-all shadow-md">
+                            <i class="ph-bold ph-heart"></i>
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-xs text-gray-500 font-medium mb-1">LÁCTEOS</p>
+                        <h3 class="font-semibold text-brand-dark mb-2 line-clamp-2">Leche Gloria Entera 1L</h3>
+                        <div class="flex items-center gap-1 mb-3">
+                            <div class="flex text-yellow-400">
+                                <i class="ph-fill ph-star text-sm"></i>
+                                <i class="ph-fill ph-star text-sm"></i>
+                                <i class="ph-fill ph-star text-sm"></i>
+                                <i class="ph-fill ph-star text-sm"></i>
+                                <i class="ph ph-star text-sm"></i>
+                            </div>
+                            <span class="text-xs text-gray-500">(45)</span>
+                        </div>
+                        <div class="flex items-end gap-2 mb-3">
+                            <span class="text-2xl font-bold text-brand-dark">S/ 4.50</span>
+                            <span class="text-sm text-gray-400 line-through">S/ 5.60</span>
+                        </div>
+                        <button class="w-full py-2.5 bg-shop-primary text-white font-semibold rounded-xl hover:bg-shop-primary-dark transition-colors flex items-center justify-center gap-2">
+                            <i class="ph-bold ph-shopping-cart"></i>
+                            Agregar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product Card 2 -->
+                <div class="product-card bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-card">
+                    <div class="relative">
+                        <div class="aspect-square bg-gray-100 overflow-hidden">
+                            <img src="https://placehold.co/300x300/fef3c7/f59e0b?text=Arroz+Paisana" alt="Producto" class="w-full h-full object-cover">
+                        </div>
+                        <span class="absolute top-3 left-3 px-3 py-1 bg-red-500 text-white text-xs font-bold rounded-full shadow-lg flex items-center gap-1">
+                            🔥 Nuevo
+                        </span>
+                        <button class="absolute top-3 right-3 w-9 h-9 bg-white rounded-full flex items-center justify-center text-gray-400 hover:text-shop-favorite hover:scale-110 transition-all shadow-md">
+                            <i class="ph-bold ph-heart"></i>
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-xs text-gray-500 font-medium mb-1">ABARROTES</p>
+                        <h3 class="font-semibold text-brand-dark mb-2 line-clamp-2">Arroz Paisana Superior 750g</h3>
+                        <div class="flex items-center gap-1 mb-3">
+                            <div class="flex text-yellow-400">
+                                <i class="ph-fill ph-star text-sm"></i>
+                                <i class="ph-fill ph-star text-sm"></i>
+                                <i class="ph-fill ph-star text-sm"></i>
+                                <i class="ph-fill ph-star text-sm"></i>
+                                <i class="ph-fill ph-star text-sm"></i>
+                            </div>
+                            <span class="text-xs text-gray-500">(128)</span>
+                        </div>
+                        <div class="flex items-end gap-2 mb-3">
+                            <span class="text-2xl font-bold text-brand-dark">S/ 3.80</span>
+                        </div>
+                        <button class="w-full py-2.5 bg-shop-primary text-white font-semibold rounded-xl hover:bg-shop-primary-dark transition-colors flex items-center justify-center gap-2">
+                            <i class="ph-bold ph-shopping-cart"></i>
+                            Agregar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product Card 3 -->
+                <div class="product-card bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-card">
+                    <div class="relative">
+                        <div class="aspect-square bg-gray-100 overflow-hidden">
+                            <img src="https://placehold.co/300x300/dbeafe/3b82f6?text=Coca+Cola" alt="Producto" class="w-full h-full object-cover">
+                        </div>
+                        <button class="absolute top-3 right-3 w-9 h-9 bg-white rounded-full flex items-center justify-center text-gray-400 hover:text-shop-favorite hover:scale-110 transition-all shadow-md">
+                            <i class="ph-bold ph-heart"></i>
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-xs text-gray-500 font-medium mb-1">BEBIDAS</p>
+                        <h3 class="font-semibold text-brand-dark mb-2 line-clamp-2">Coca Cola 3L</h3>
+                        <div class="flex items-center gap-1 mb-3">
+                            <div class="flex text-yellow-400">
+                                <i class="ph-fill ph-star text-sm"></i>
+                                <i class="ph-fill ph-star text-sm"></i>
+                                <i class="ph-fill ph-star text-sm"></i>
+                                <i class="ph-fill ph-star text-sm"></i>
+                                <i class="ph ph-star text-sm"></i>
+                            </div>
+                            <span class="text-xs text-gray-500">(89)</span>
+                        </div>
+                        <div class="flex items-end gap-2 mb-3">
+                            <span class="text-2xl font-bold text-brand-dark">S/ 8.90</span>
+                        </div>
+                        <button class="w-full py-2.5 bg-shop-primary text-white font-semibold rounded-xl hover:bg-shop-primary-dark transition-colors flex items-center justify-center gap-2">
+                            <i class="ph-bold ph-shopping-cart"></i>
+                            Agregar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product Card 4 -->
+                <div class="product-card bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-card">
+                    <div class="relative">
+                        <div class="aspect-square bg-gray-100 overflow-hidden">
+                            <img src="https://placehold.co/300x300/fce7f3/ec4899?text=Sublime+Clásico" alt="Producto" class="w-full h-full object-cover">
+                        </div>
+                        <span class="absolute top-3 left-3 px-3 py-1 bg-shop-accent text-white text-xs font-bold rounded-full shadow-lg">
+                            -15%
+                        </span>
+                        <button class="absolute top-3 right-3 w-9 h-9 bg-white rounded-full flex items-center justify-center text-shop-favorite hover:scale-110 transition-all shadow-md">
+                            <i class="ph-fill ph-heart"></i>
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-xs text-gray-500 font-medium mb-1">SNACKS</p>
+                        <h3 class="font-semibold text-brand-dark mb-2 line-clamp-2">Sublime Clásico 30g</h3>
+                        <div class="flex items-center gap-1 mb-3">
+                            <div class="flex text-yellow-400">
+                                <i class="ph-fill ph-star text-sm"></i>
+                                <i class="ph-fill ph-star text-sm"></i>
+                                <i class="ph-fill ph-star text-sm"></i>
+                                <i class="ph-fill ph-star text-sm"></i>
+                                <i class="ph-fill ph-star text-sm"></i>
+                            </div>
+                            <span class="text-xs text-gray-500">(201)</span>
+                        </div>
+                        <div class="flex items-end gap-2 mb-3">
+                            <span class="text-2xl font-bold text-brand-dark">S/ 1.70</span>
+                            <span class="text-sm text-gray-400 line-through">S/ 2.00</span>
+                        </div>
+                        <button class="w-full py-2.5 bg-shop-primary text-white font-semibold rounded-xl hover:bg-shop-primary-dark transition-colors flex items-center justify-center gap-2">
+                            <i class="ph-bold ph-shopping-cart"></i>
+                            Agregar
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         BANNER PROMOCIONAL
+         ============================================ -->
+    <section class="py-12 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-r from-shop-secondary to-purple-600 rounded-3xl overflow-hidden">
+                <div class="grid lg:grid-cols-2 gap-8 items-center p-8 lg:p-12">
+                    <div class="text-white">
+                        <span class="inline-block px-4 py-1 bg-white/20 backdrop-blur-sm rounded-full text-sm font-semibold mb-4">
+                            ⚡ Promoción Especial
+                        </span>
+                        <h2 class="text-3xl lg:text-4xl font-bold mb-4">
+                            Descarga nuestra App
+                        </h2>
+                        <p class="text-white/90 text-lg mb-6">
+                            Descuentos exclusivos y envío gratis en tu primera compra.
+                        </p>
+                        <div class="flex gap-4">
+                            <button class="px-6 py-3 bg-white text-shop-secondary font-bold rounded-xl hover:shadow-xl transition-all">
+                                <i class="ph-fill ph-apple-logo mr-2"></i>
+                                App Store
+                            </button>
+                            <button class="px-6 py-3 bg-white text-shop-secondary font-bold rounded-xl hover:shadow-xl transition-all">
+                                <i class="ph-fill ph-google-play-logo mr-2"></i>
+                                Google Play
+                            </button>
+                        </div>
+                    </div>
+                    <div class="hidden lg:flex justify-center">
+                        <div class="text-9xl">📱</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer class="bg-brand-dark text-white pt-12 pb-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+                
+                <!-- Company Info -->
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-10 h-10 bg-shop-primary rounded-xl flex items-center justify-center">
+                            <i class="ph-fill ph-basket text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">MINIMARKET PRO</h3>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-4">
+                        Tu tienda online de confianza. Productos frescos y de calidad a los mejores precios.
+                    </p>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-9 h-9 bg-white/10 rounded-lg flex items-center justify-center hover:bg-shop-primary transition-colors">
+                            <i class="ph-bold ph-facebook-logo"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 bg-white/10 rounded-lg flex items-center justify-center hover:bg-shop-primary transition-colors">
+                            <i class="ph-bold ph-instagram-logo"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 bg-white/10 rounded-lg flex items-center justify-center hover:bg-shop-primary transition-colors">
+                            <i class="ph-bold ph-whatsapp-logo"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Enlaces Rápidos</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-shop-primary transition-colors">Sobre Nosotros</a></li>
+                        <li><a href="#" class="hover:text-shop-primary transition-colors">Categorías</a></li>
+                        <li><a href="#" class="hover:text-shop-primary transition-colors">Ofertas</a></li>
+                        <li><a href="#" class="hover:text-shop-primary transition-colors">Blog</a></li>
+                        <li><a href="#" class="hover:text-shop-primary transition-colors">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <!-- Help -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Ayuda</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-shop-primary transition-colors">Mi Cuenta</a></li>
+                        <li><a href="#" class="hover:text-shop-primary transition-colors">Seguir Pedido</a></li>
+                        <li><a href="#" class="hover:text-shop-primary transition-colors">Envíos y Devoluciones</a></li>
+                        <li><a href="#" class="hover:text-shop-primary transition-colors">Preguntas Frecuentes</a></li>
+                        <li><a href="#" class="hover:text-shop-primary transition-colors">Términos y Condiciones</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Contacto</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li class="flex items-start gap-2">
+                            <i class="ph-bold ph-map-pin text-shop-primary mt-1"></i>
+                            <span>Av. Principal 123, Lima, Perú</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="ph-bold ph-phone text-shop-primary"></i>
+                            <span>+51 987 654 321</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="ph-bold ph-envelope text-shop-primary"></i>
+                            <span>info@minimarketpro.com</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="ph-bold ph-clock text-shop-primary"></i>
+                            <span>Lun - Dom: 8:00 AM - 10:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="border-t border-gray-700 pt-6">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-400">
+                    <p>© 2026 Minimarket Pro. Todos los derechos reservados.</p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://placehold.co/50x30/1B2559/FFFFFF?text=VISA" alt="Visa" class="h-6">
+                        <img src="https://placehold.co/50x30/1B2559/FFFFFF?text=MC" alt="Mastercard" class="h-6">
+                        <img src="https://placehold.co/50x30/1B2559/FFFFFF?text=YAPE" alt="Yape" class="h-6">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+         CARRITO LATERAL (Drawer)
+         ============================================ -->
+    <div id="cart-drawer" class="fixed inset-y-0 right-0 z-[60] w-full sm:w-96 bg-white shadow-2xl transform translate-x-full transition-transform duration-300">
+        
+        <!-- Header -->
+        <div class="flex items-center justify-between p-6 border-b border-gray-200">
+            <h3 class="text-xl font-bold text-brand-dark flex items-center gap-2">
+                <i class="ph-fill ph-shopping-cart text-shop-primary"></i>
+                Tu Carrito <span class="text-shop-primary">(3)</span>
+            </h3>
+            <button id="cart-close" class="w-9 h-9 rounded-full hover:bg-gray-100 flex items-center justify-center text-gray-500 transition-colors">
+                <i class="ph-bold ph-x text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Cart Items -->
+        <div class="flex-1 overflow-y-auto p-6 space-y-4" style="height: calc(100vh - 240px);">
+            
+            <!-- Cart Item 1 -->
+            <div class="flex gap-4 pb-4 border-b border-gray-100">
+                <div class="w-20 h-20 bg-gray-100 rounded-xl overflow-hidden flex-shrink-0">
+                    <img src="https://placehold.co/80x80/e0e7ff/4f46e5?text=Leche" alt="Producto" class="w-full h-full object-cover">
+                </div>
+                <div class="flex-1 min-w-0">
+                    <h4 class="font-semibold text-sm text-brand-dark mb-1 line-clamp-2">Leche Gloria Entera 1L</h4>
+                    <p class="text-xs text-gray-500 mb-2">S/ 4.50</p>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <button class="w-7 h-7 rounded-lg bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-600 transition-colors">
+                                <i class="ph-bold ph-minus text-xs"></i>
+                            </button>
+                            <span class="text-sm font-semibold w-8 text-center">2</span>
+                            <button class="w-7 h-7 rounded-lg bg-shop-primary hover:bg-shop-primary-dark flex items-center justify-center text-white transition-colors">
+                                <i class="ph-bold ph-plus text-xs"></i>
+                            </button>
+                        </div>
+                        <button class="text-gray-400 hover:text-red-500 transition-colors">
+                            <i class="ph-bold ph-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cart Item 2 -->
+            <div class="flex gap-4 pb-4 border-b border-gray-100">
+                <div class="w-20 h-20 bg-gray-100 rounded-xl overflow-hidden flex-shrink-0">
+                    <img src="https://placehold.co/80x80/fef3c7/f59e0b?text=Arroz" alt="Producto" class="w-full h-full object-cover">
+                </div>
+                <div class="flex-1 min-w-0">
+                    <h4 class="font-semibold text-sm text-brand-dark mb-1 line-clamp-2">Arroz Paisana Superior 750g</h4>
+                    <p class="text-xs text-gray-500 mb-2">S/ 3.80</p>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <button class="w-7 h-7 rounded-lg bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-600 transition-colors">
+                                <i class="ph-bold ph-minus text-xs"></i>
+                            </button>
+                            <span class="text-sm font-semibold w-8 text-center">1</span>
+                            <button class="w-7 h-7 rounded-lg bg-shop-primary hover:bg-shop-primary-dark flex items-center justify-center text-white transition-colors">
+                                <i class="ph-bold ph-plus text-xs"></i>
+                            </button>
+                        </div>
+                        <button class="text-gray-400 hover:text-red-500 transition-colors">
+                            <i class="ph-bold ph-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cart Item 3 -->
+            <div class="flex gap-4 pb-4 border-b border-gray-100">
+                <div class="w-20 h-20 bg-gray-100 rounded-xl overflow-hidden flex-shrink-0">
+                    <img src="https://placehold.co/80x80/fce7f3/ec4899?text=Sublime" alt="Producto" class="w-full h-full object-cover">
+                </div>
+                <div class="flex-1 min-w-0">
+                    <h4 class="font-semibold text-sm text-brand-dark mb-1 line-clamp-2">Sublime Clásico 30g</h4>
+                    <p class="text-xs text-gray-500 mb-2">S/ 1.70</p>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <button class="w-7 h-7 rounded-lg bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-600 transition-colors">
+                                <i class="ph-bold ph-minus text-xs"></i>
+                            </button>
+                            <span class="text-sm font-semibold w-8 text-center">3</span>
+                            <button class="w-7 h-7 rounded-lg bg-shop-primary hover:bg-shop-primary-dark flex items-center justify-center text-white transition-colors">
+                                <i class="ph-bold ph-plus text-xs"></i>
+                            </button>
+                        </div>
+                        <button class="text-gray-400 hover:text-red-500 transition-colors">
+                            <i class="ph-bold ph-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer (Summary) -->
+        <div class="border-t border-gray-200 p-6 bg-gray-50">
+            <div class="space-y-2 mb-4">
+                <div class="flex justify-between text-sm">
+                    <span class="text-gray-600">Subtotal</span>
+                    <span class="font-semibold text-brand-dark">S/ 17.90</span>
+                </div>
+                <div class="flex justify-between text-sm">
+                    <span class="text-gray-600">Envío</span>
+                    <span class="font-semibold text-shop-primary">Gratis</span>
+                </div>
+                <div class="h-px bg-gray-200 my-3"></div>
+                <div class="flex justify-between text-lg">
+                    <span class="font-bold text-brand-dark">Total</span>
+                    <span class="font-bold text-shop-primary">S/ 17.90</span>
+                </div>
+            </div>
+            <button class="w-full py-3 bg-shop-primary text-white font-bold rounded-xl hover:bg-shop-primary-dark transition-colors shadow-lg shadow-shop-primary/30">
+                Proceder al Checkout
+                <i class="ph-bold ph-arrow-right ml-2"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div id="cart-overlay" class="fixed inset-0 bg-black/50 z-[55] hidden backdrop-blur-sm"></div>
+
+    <!-- Scripts -->
+    <script>
+        // Toggle Cart Drawer
+        const cartToggle = document.getElementById('cart-toggle');
+        const cartDrawer = document.getElementById('cart-drawer');
+        const cartClose = document.getElementById('cart-close');
+        const cartOverlay = document.getElementById('cart-overlay');
+
+        function openCart() {
+            cartDrawer.classList.remove('translate-x-full');
+            cartDrawer.classList.add('cart-drawer-enter');
+            cartOverlay.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCart() {
+            cartDrawer.classList.add('translate-x-full');
+            cartOverlay.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        cartToggle.addEventListener('click', openCart);
+        cartClose.addEventListener('click', closeCart);
+        cartOverlay.addEventListener('click', closeCart);
+
+        // Add to Cart Animation
+        document.querySelectorAll('.product-card button').forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                // Pulse animation on cart icon
+                const cartCount = document.getElementById('cart-count');
+                cartCount.classList.add('pulse-cart');
+                
+                setTimeout(() => {
+                    cartCount.classList.remove('pulse-cart');
+                }, 300);
+
+                // Show notification (opcional)
+                console.log('Producto agregado al carrito');
+            });
+        });
+    </script>
+
+</body>
+</html>
