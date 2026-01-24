@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tipografía y Texto - Design System | Minimarket Pro</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+    
+    <!-- Fuente -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+    
+    <!-- Iconos -->
+    <script src="https://unpkg.com/@phosphor-icons/web@2.0.3"></script>
+    
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['DM Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#1B2559',
+                            light: '#F4F7FE',
+                            gray: '#A3AED0',
+                            primary: '#4318FF',
+                            'primary-dark': '#3311cc',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0px 4px 12px rgba(0, 0, 0, 0.05)',
+                        'card': '0px 18px 40px rgba(112, 144, 176, 0.12)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body class="antialiased bg-gray-50">
+
+    <!-- Navigation Header -->
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-brand-primary to-indigo-600 rounded-xl flex items-center justify-center text-white shadow-lg">
+                        <i class="ph-fill ph-palette text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-brand-dark">
+                            Design System <span class="text-brand-primary">v2.0</span>
+                        </h1>
+                        <p class="text-[10px] text-brand-primary font-bold uppercase tracking-wide">
+                            Minimarket Pro
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="hidden md:flex items-center gap-6">
+                    <a href="fundamentos.html" class="text-sm font-medium text-gray-600 hover:text-brand-primary transition-colors">Fundamentos</a>
+                    <a href="tipografia.html" class="text-sm font-semibold text-brand-primary">Tipografía</a>
+                    <a href="colores.html" class="text-sm font-medium text-gray-600 hover:text-brand-primary transition-colors">Colores</a>
+                    <a href="espaciado.html" class="text-sm font-medium text-gray-600 hover:text-brand-primary transition-colors">Espaciado</a>
+                </nav>
+
+                <!-- Actions -->
+                <div class="flex items-center gap-3">
+                    <a href="../../DESIGN_SYSTEM.md" class="hidden sm:flex items-center gap-2 px-4 py-2 text-sm font-semibold text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors">
+                        <i class="ph-bold ph-file-text"></i>
+                        Documentación
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        
+        <!-- Page Header -->
+        <div class="mb-12">
+            <div class="flex items-center gap-2 text-sm text-gray-500 mb-3">
+                <a href="fundamentos.html" class="hover:text-brand-primary">Design System</a>
+                <i class="ph-bold ph-caret-right text-xs"></i>
+                <span class="text-brand-dark font-semibold">Tipografía y Texto</span>
+            </div>
+            <h2 class="text-4xl font-bold text-brand-dark mb-4">II. Tipografía y Texto</h2>
+            <p class="text-lg text-gray-600 max-w-3xl">
+                Sistema tipográfico completo basado en DM Sans. Define escalas, pesos, jerarquías y patrones 
+                de uso para mantener consistencia visual en todo el proyecto.
+            </p>
+        </div>
+
+        <!-- 2.1 Fuente Principal -->
+        <section class="mb-16">
+            <div class="bg-white rounded-2xl p-8 shadow-soft border border-gray-100">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center text-white shadow-lg">
+                        <i class="ph-fill ph-text-aa text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-brand-dark">2.1 Fuente Principal</h3>
+                        <p class="text-sm text-gray-600">DM Sans - Sans-serif moderna y legible</p>
+                    </div>
+                </div>
+
+                <!-- Showcase -->
+                <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl p-8 mb-6 border border-purple-200">
+                    <p class="text-6xl font-bold text-brand-dark mb-4">DM Sans</p>
+                    <p class="text-2xl text-gray-600 mb-6">The quick brown fox jumps over the lazy dog</p>
+                    <p class="text-xl text-gray-500">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+                    <p class="text-xl text-gray-500">abcdefghijklmnopqrstuvwxyz</p>
+                    <p class="text-xl text-gray-500">0123456789 !@#$%^&*()</p>
+                </div>
+
+                <!-- Font Stack -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <h4 class="text-sm font-semibold text-gray-700 mb-3 uppercase tracking-wide">CSS Font Family</h4>
+                        <div class="bg-gray-900 rounded-xl p-4 overflow-x-auto">
+                            <pre class="text-sm text-gray-300 font-mono"><code><span class="text-pink-400">font-family:</span> <span class="text-green-400">'DM Sans'</span>, 
+             <span class="text-green-400">-apple-system</span>,
+             <span class="text-green-400">BlinkMacSystemFont</span>,
+             <span class="text-green-400">'Segoe UI'</span>,
+             <span class="text-green-400">Roboto</span>,
+             <span class="text-green-400">sans-serif</span>;</code></pre>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="text-sm font-semibold text-gray-700 mb-3 uppercase tracking-wide">Carga en HTML</h4>
+                        <div class="bg-gray-900 rounded-xl p-4 overflow-x-auto">
+                            <pre class="text-sm text-gray-300 font-mono leading-relaxed"><code><span class="text-pink-400">&lt;link</span> <span class="text-purple-400">href=</span><span class="text-green-400">"https://fonts.googleapis.com/
+css2?family=DM+Sans:opsz,wght@
+9..40,400;9..40,500;9..40,600;
+9..40,700&display=swap"</span> 
+<span class="text-purple-400">rel=</span><span class="text-green-400">"stylesheet"</span><span class="text-pink-400">&gt;</span></code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Características -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="bg-purple-50 rounded-lg p-4 text-center border border-purple-100">
+                        <i class="ph-fill ph-check-circle text-3xl text-purple-600 mb-2"></i>
+                        <p class="text-sm font-semibold text-brand-dark">Legible</p>
+                        <p class="text-xs text-gray-600">Alta legibilidad</p>
+                    </div>
+                    <div class="bg-purple-50 rounded-lg p-4 text-center border border-purple-100">
+                        <i class="ph-fill ph-devices text-3xl text-purple-600 mb-2"></i>
+                        <p class="text-sm font-semibold text-brand-dark">Responsive</p>
+                        <p class="text-xs text-gray-600">Todas las pantallas</p>
+                    </div>
+                    <div class="bg-purple-50 rounded-lg p-4 text-center border border-purple-100">
+                        <i class="ph-fill ph-text-t text-3xl text-purple-600 mb-2"></i>
+                        <p class="text-sm font-semibold text-brand-dark">Moderna</p>
+                        <p class="text-xs text-gray-600">Diseño actual</p>
+                    </div>
+                    <div class="bg-purple-50 rounded-lg p-4 text-center border border-purple-100">
+                        <i class="ph-fill ph-google-logo text-3xl text-purple-600 mb-2"></i>
+                        <p class="text-sm font-semibold text-brand-dark">Google Fonts</p>
+                        <p class="text-xs text-gray-600">CDN rápido</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2.2 Escala Tipográfica -->
+        <section class="mb-16">
+            <div class="bg-white rounded-2xl p-8 shadow-soft border border-gray-100">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-600 flex items-center justify-center text-white shadow-lg">
+                        <i class="ph-fill ph-text-h text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-brand-dark">2.2 Escala Tipográfica</h3>
+                        <p class="text-sm text-gray-600">Tamaños de fuente estandarizados con Tailwind CSS</p>
+                    </div>
+                </div>
+
+                <!-- Tabla de Escala -->
+                <div class="overflow-x-auto mb-8">
+                    <table class="w-full">
+                        <thead class="bg-gray-50 border-b-2 border-gray-200">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Clase Tailwind</th>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Tamaño</th>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Line Height</th>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Uso</th>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Ejemplo</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-6 py-4">
+                                    <code class="text-sm font-mono bg-gray-100 px-2 py-1 rounded text-brand-primary">text-[10px]</code>
+                                </td>
+                                <td class="px-6 py-4 text-sm font-semibold text-gray-700">10px</td>
+                                <td class="px-6 py-4 text-sm text-gray-600">14px</td>
+                                <td class="px-6 py-4 text-sm text-gray-600">Tags de logo, micro text</td>
+                                <td class="px-6 py-4">
+                                    <span class="text-[10px] text-brand-dark font-bold">MINIMARKET PRO</span>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-6 py-4">
+                                    <code class="text-sm font-mono bg-gray-100 px-2 py-1 rounded text-brand-primary">text-xs</code>
+                                </td>
+                                <td class="px-6 py-4 text-sm font-semibold text-gray-700">12px</td>
+                                <td class="px-6 py-4 text-sm text-gray-600">16px</td>
+                                <td class="px-6 py-4 text-sm text-gray-600">Badges, hints, subtítulos pequeños</td>
+                                <td class="px-6 py-4">
+                                    <span class="text-xs text-gray-600">Texto muy pequeño</span>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-blue-50 transition-colors bg-blue-50">
+                                <td class="px-6 py-4">
+                                    <code class="text-sm font-mono bg-blue-100 px-2 py-1 rounded text-blue-700 font-bold">text-sm</code>
+                                </td>
+                                <td class="px-6 py-4 text-sm font-semibold text-gray-700">14px</td>
+                                <td class="px-6 py-4 text-sm text-gray-600">20px</td>
+                                <td class="px-6 py-4 text-sm text-gray-600">
+                                    <span class="font-bold text-blue-700">Texto regular</span>, labels, inputs
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="text-sm text-gray-700">Texto estándar del sistema</span>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-6 py-4">
+                                    <code class="text-sm font-mono bg-gray-100 px-2 py-1 rounded text-brand-primary">text-base</code>
+                                </td>
+                                <td class="px-6 py-4 text-sm font-semibold text-gray-700">16px</td>
+                                <td class="px-6 py-4 text-sm text-gray-600">24px</td>
+                                <td class="px-6 py-4 text-sm text-gray-600">Texto base (body)</td>
+                                <td class="px-6 py-4">
+                                    <span class="text-base text-gray-700">Texto base del documento</span>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-6 py-4">
+                                    <code class="text-sm font-mono bg-gray-100 px-2 py-1 rounded text-brand-primary">text-lg</code>
+                                </td>
+                                <td class="px-6 py-4 text-sm font-semibold text-gray-700">18px</td>
+                                <td class="px-6 py-4 text-sm text-gray-600">28px</td>
+                                <td class="px-6 py-4 text-sm text-gray-600">Subtítulos destacados</td>
+                                <td class="px-6 py-4">
+                                    <span class="text-lg text-gray-700 font-semibold">Subtítulo Grande</span>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-6 py-4">
+                                    <code class="text-sm font-mono bg-gray-100 px-2 py-1 rounded text-brand-primary">text-xl</code>
+                                </td>
+                                <td class="px-6 py-4 text-sm font-semibold text-gray-700">20px</td>
+                                <td class="px-6 py-4 text-sm text-gray-600">28px</td>
+                                <td class="px-6 py-4 text-sm text-gray-600">Títulos de sección (h3)</td>
+                                <td class="px-6 py-4">
+                                    <span class="text-xl text-brand-dark font-bold">Título de Sección</span>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-blue-50 transition-colors bg-blue-50">
+                                <td class="px-6 py-4">
+                                    <code class="text-sm font-mono bg-blue-100 px-2 py-1 rounded text-blue-700 font-bold">text-2xl</code>
+                                </td>
+                                <td class="px-6 py-4 text-sm font-semibold text-gray-700">24px</td>
+                                <td class="px-6 py-4 text-sm text-gray-600">32px</td>
+                                <td class="px-6 py-4 text-sm text-gray-600">
+                                    <span class="font-bold text-blue-700">Títulos de página (h2)</span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="text-2xl text-brand-dark font-bold">Título Página</span>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-6 py-4">
+                                    <code class="text-sm font-mono bg-gray-100 px-2 py-1 rounded text-brand-primary">text-3xl</code>
+                                </td>
+                                <td class="px-6 py-4 text-sm font-semibold text-gray-700">30px</td>
+                                <td class="px-6 py-4 text-sm text-gray-600">36px</td>
+                                <td class="px-6 py-4 text-sm text-gray-600">Títulos principales (h1)</td>
+                                <td class="px-6 py-4">
+                                    <span class="text-3xl text-brand-dark font-bold">Título H1</span>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-6 py-4">
+                                    <code class="text-sm font-mono bg-gray-100 px-2 py-1 rounded text-brand-primary">text-4xl</code>
+                                </td>
+                                <td class="px-6 py-4 text-sm font-semibold text-gray-700">36px</td>
+                                <td class="px-6 py-4 text-sm text-gray-600">40px</td>
+                                <td class="px-6 py-4 text-sm text-gray-600">Hero titles</td>
+                                <td class="px-6 py-4">
+                                    <span class="text-4xl text-brand-dark font-bold">Hero</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Live Preview -->
+                <div class="bg-gradient-to-br from-gray-50 to-blue-50 rounded-xl p-8 border border-gray-200">
+                    <h4 class="text-sm font-semibold text-gray-700 mb-6 uppercase tracking-wide">Vista Previa en Cascada</h4>
+                    <div class="space-y-4">
+                        <p class="text-[10px] text-gray-600 font-bold uppercase tracking-wider">text-[10px] - MINIMARKET PRO</p>
+                        <p class="text-xs text-gray-700">text-xs - Badges, hints y subtítulos pequeños</p>
+                        <p class="text-sm text-gray-700 font-semibold">text-sm - TEXTO REGULAR: Labels, inputs y contenido estándar</p>
+                        <p class="text-base text-gray-800">text-base - Texto base para párrafos largos y cuerpo de documento</p>
+                        <p class="text-lg text-gray-800 font-semibold">text-lg - Subtítulos destacados y énfasis</p>
+                        <p class="text-xl text-brand-dark font-bold">text-xl - Títulos de sección (H3)</p>
+                        <p class="text-2xl text-brand-dark font-bold">text-2xl - Títulos de Página (H2)</p>
+                        <p class="text-3xl text-brand-dark font-bold">text-3xl - Título Principal (H1)</p>
+                        <p class="text-4xl text-brand-dark font-bold">text-4xl - Hero Title</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2.3 Pesos de Fuente -->
+        <section class="mb-16">
+            <div class="bg-white rounded-2xl p-8 shadow-soft border border-gray-100">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-lg">
+                        <i class="ph-fill ph-text-bold text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-brand-dark">2.3 Pesos de Fuente</h3>
+                        <p class="text-sm text-gray-600">4 pesos disponibles para jerarquía visual</p>
+                    </div>
+                </div>
+
+                <!-- Grid de Pesos -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    
+                    <!-- Normal 400 -->
+                    <div class="bg-gradient-to-br from-gray-50 to-slate-50 rounded-xl p-6 border border-gray-200">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h4 class="text-lg font-bold text-brand-dark">font-normal</h4>
+                                <p class="text-xs text-gray-500">Weight: 400</p>
+                            </div>
+                            <code class="px-3 py-1 bg-white rounded-lg text-sm font-mono text-gray-700 border">400</code>
+                        </div>
+                        <p class="text-2xl font-normal text-gray-700 mb-3">DM Sans Regular</p>
+                        <p class="text-sm font-normal text-gray-600 mb-4">
+                            Texto regular usado en párrafos, contenido general y cuerpo de documentos.
+                        </p>
+                        <div class="bg-white rounded-lg p-3 border">
+                            <code class="text-xs text-gray-700">&lt;p class="font-normal"&gt;</code>
+                        </div>
+                    </div>
+
+                    <!-- Medium 500 -->
+                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-6 border border-blue-200">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h4 class="text-lg font-bold text-brand-dark">font-medium</h4>
+                                <p class="text-xs text-gray-500">Weight: 500</p>
+                            </div>
+                            <code class="px-3 py-1 bg-white rounded-lg text-sm font-mono text-gray-700 border">500</code>
+                        </div>
+                        <p class="text-2xl font-medium text-gray-700 mb-3">DM Sans Medium</p>
+                        <p class="text-sm font-medium text-gray-600 mb-4">
+                            Énfasis leve, navegación inactiva y elementos que requieren ligero destacado.
+                        </p>
+                        <div class="bg-white rounded-lg p-3 border">
+                            <code class="text-xs text-gray-700">&lt;span class="font-medium"&gt;</code>
+                        </div>
+                    </div>
+
+                    <!-- Semibold 600 -->
+                    <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl p-6 border border-purple-200">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h4 class="text-lg font-bold text-brand-dark">font-semibold</h4>
+                                <p class="text-xs text-gray-500">Weight: 600</p>
+                            </div>
+                            <code class="px-3 py-1 bg-white rounded-lg text-sm font-mono text-gray-700 border">600</code>
+                        </div>
+                        <p class="text-2xl font-semibold text-gray-700 mb-3">DM Sans Semibold</p>
+                        <p class="text-sm font-semibold text-gray-600 mb-4">
+                            Subtítulos, botones, labels importantes y elementos que necesitan énfasis.
+                        </p>
+                        <div class="bg-white rounded-lg p-3 border">
+                            <code class="text-xs text-gray-700">&lt;button class="font-semibold"&gt;</code>
+                        </div>
+                    </div>
+
+                    <!-- Bold 700 -->
+                    <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl p-6 border border-amber-200">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h4 class="text-lg font-bold text-brand-dark">font-bold</h4>
+                                <p class="text-xs text-gray-500">Weight: 700</p>
+                            </div>
+                            <code class="px-3 py-1 bg-white rounded-lg text-sm font-mono text-gray-700 border">700</code>
+                        </div>
+                        <p class="text-2xl font-bold text-gray-700 mb-3">DM Sans Bold</p>
+                        <p class="text-sm font-bold text-gray-600 mb-4">
+                            Títulos principales, valores numéricos destacados y elementos de máximo énfasis.
+                        </p>
+                        <div class="bg-white rounded-lg p-3 border">
+                            <code class="text-xs text-gray-700">&lt;h1 class="font-bold"&gt;</code>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Comparación Visual -->
+                <div class="mt-8 bg-gradient-to-br from-gray-900 to-gray-800 rounded-xl p-8">
+                    <h4 class="text-sm font-semibold text-gray-400 mb-6 uppercase tracking-wide">Comparación Visual (2xl)</h4>
+                    <div class="space-y-4">
+                        <p class="text-2xl font-normal text-white">400 - font-normal - The quick brown fox</p>
+                        <p class="text-2xl font-medium text-white">500 - font-medium - The quick brown fox</p>
+                        <p class="text-2xl font-semibold text-white">600 - font-semibold - The quick brown fox</p>
+                        <p class="text-2xl font-bold text-white">700 - font-bold - The quick brown fox</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2.4 Jerarquía de Contenido -->
+        <section class="mb-16">
+            <div class="bg-white rounded-2xl p-8 shadow-soft border border-gray-100">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white shadow-lg">
+                        <i class="ph-fill ph-list-bullets text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-brand-dark">2.4 Jerarquía de Contenido</h3>
+                        <p class="text-sm text-gray-600">Patrones estandarizados para elementos HTML</p>
+                    </div>
+                </div>
+
+                <!-- Headers (H1-H3) -->
+                <div class="mb-8">
+                    <h4 class="text-sm font-semibold text-gray-700 mb-4 uppercase tracking-wide flex items-center gap-2">
+                        <i class="ph-bold ph-text-h"></i>
+                        Encabezados
+                    </h4>
+                    <div class="space-y-6">
+                        
+                        <!-- H1 -->
+                        <div class="bg-gray-50 rounded-xl p-6 border border-gray-200">
+                            <div class="flex items-start justify-between mb-4">
+                                <div>
+                                    <span class="px-2 py-1 bg-indigo-100 text-indigo-700 text-xs font-bold rounded uppercase">H1</span>
+                                    <p class="text-sm text-gray-600 mt-2">Título principal (landing/hero)</p>
+                                </div>
+                                <code class="px-3 py-1 bg-white rounded text-xs font-mono text-gray-700">text-3xl lg:text-4xl font-bold</code>
+                            </div>
+                            <h1 class="text-3xl lg:text-4xl font-bold text-brand-dark mb-4">
+                                Título Principal de la Página
+                            </h1>
+                            <div class="bg-white rounded-lg p-3 border">
+                                <code class="text-xs text-gray-700">&lt;h1 class="text-3xl lg:text-4xl font-bold text-brand-dark"&gt;</code>
+                            </div>
+                        </div>
+
+                        <!-- H2 -->
+                        <div class="bg-gray-50 rounded-xl p-6 border border-gray-200">
+                            <div class="flex items-start justify-between mb-4">
+                                <div>
+                                    <span class="px-2 py-1 bg-blue-100 text-blue-700 text-xs font-bold rounded uppercase">H2</span>
+                                    <p class="text-sm text-gray-600 mt-2">Título de página en dashboard</p>
+                                </div>
+                                <code class="px-3 py-1 bg-white rounded text-xs font-mono text-gray-700">text-2xl font-bold</code>
+                            </div>
+                            <h2 class="text-2xl font-bold text-brand-dark mb-4">
+                                Título de Sección Dashboard
+                            </h2>
+                            <div class="bg-white rounded-lg p-3 border">
+                                <code class="text-xs text-gray-700">&lt;h2 class="text-2xl font-bold text-brand-dark"&gt;</code>
+                            </div>
+                        </div>
+
+                        <!-- H3 Large -->
+                        <div class="bg-gray-50 rounded-xl p-6 border border-gray-200">
+                            <div class="flex items-start justify-between mb-4">
+                                <div>
+                                    <span class="px-2 py-1 bg-purple-100 text-purple-700 text-xs font-bold rounded uppercase">H3 - Large</span>
+                                    <p class="text-sm text-gray-600 mt-2">Título de sección/card</p>
+                                </div>
+                                <code class="px-3 py-1 bg-white rounded text-xs font-mono text-gray-700">text-xl font-bold</code>
+                            </div>
+                            <h3 class="text-xl font-bold text-brand-dark mb-4">
+                                Título de Card o Sección
+                            </h3>
+                            <div class="bg-white rounded-lg p-3 border">
+                                <code class="text-xs text-gray-700">&lt;h3 class="text-xl font-bold text-brand-dark"&gt;</code>
+                            </div>
+                        </div>
+
+                        <!-- H3 Small -->
+                        <div class="bg-gray-50 rounded-xl p-6 border border-gray-200">
+                            <div class="flex items-start justify-between mb-4">
+                                <div>
+                                    <span class="px-2 py-1 bg-purple-100 text-purple-700 text-xs font-bold rounded uppercase">H3 - Small</span>
+                                    <p class="text-sm text-gray-600 mt-2">Título de sección secundaria</p>
+                                </div>
+                                <code class="px-3 py-1 bg-white rounded text-xs font-mono text-gray-700">text-lg font-bold</code>
+                            </div>
+                            <h3 class="text-lg font-bold text-brand-dark mb-4">
+                                Subsección o Componente
+                            </h3>
+                            <div class="bg-white rounded-lg p-3 border">
+                                <code class="text-xs text-gray-700">&lt;h3 class="text-lg font-bold text-brand-dark"&gt;</code>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Labels -->
+                <div class="mb-8">
+                    <h4 class="text-sm font-semibold text-gray-700 mb-4 uppercase tracking-wide flex items-center gap-2">
+                        <i class="ph-bold ph-tag"></i>
+                        Labels y Formularios
+                    </h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        
+                        <div class="bg-gray-50 rounded-xl p-6 border border-gray-200">
+                            <div class="mb-4">
+                                <span class="px-2 py-1 bg-green-100 text-green-700 text-xs font-bold rounded uppercase">Label</span>
+                                <p class="text-sm text-gray-600 mt-2">Etiquetas de formulario</p>
+                            </div>
+                            <label class="text-sm font-semibold text-gray-700 mb-2 block">
+                                Nombre del Campo
+                            </label>
+                            <div class="bg-white rounded-lg p-3 border">
+                                <code class="text-xs text-gray-700">&lt;label class="text-sm font-semibold text-gray-700"&gt;</code>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-50 rounded-xl p-6 border border-gray-200">
+                            <div class="mb-4">
+                                <span class="px-2 py-1 bg-green-100 text-green-700 text-xs font-bold rounded uppercase">KPI Label</span>
+                                <p class="text-sm text-gray-600 mt-2">Indicadores numéricos</p>
+                            </div>
+                            <p class="text-sm text-gray-600 font-medium mb-2">Total Ventas</p>
+                            <div class="bg-white rounded-lg p-3 border">
+                                <code class="text-xs text-gray-700">&lt;p class="text-sm text-gray-600 font-medium"&gt;</code>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Body & Captions -->
+                <div>
+                    <h4 class="text-sm font-semibold text-gray-700 mb-4 uppercase tracking-wide flex items-center gap-2">
+                        <i class="ph-bold ph-paragraph"></i>
+                        Cuerpo y Detalles
+                    </h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        
+                        <div class="bg-gray-50 rounded-xl p-6 border border-gray-200">
+                            <div class="mb-4">
+                                <span class="px-2 py-1 bg-amber-100 text-amber-700 text-xs font-bold rounded uppercase">Body Text</span>
+                                <p class="text-sm text-gray-600 mt-2">Texto regular</p>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-4">
+                                Este es el texto regular usado en párrafos, descripciones y contenido general del sistema.
+                            </p>
+                            <div class="bg-white rounded-lg p-3 border">
+                                <code class="text-xs text-gray-700">&lt;p class="text-sm text-gray-600"&gt;</code>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-50 rounded-xl p-6 border border-gray-200">
+                            <div class="mb-4">
+                                <span class="px-2 py-1 bg-amber-100 text-amber-700 text-xs font-bold rounded uppercase">Caption</span>
+                                <p class="text-sm text-gray-600 mt-2">Texto secundario</p>
+                            </div>
+                            <span class="text-xs text-gray-500 block mb-4">
+                                Información adicional, metadatos, timestamps y detalles secundarios.
+                            </span>
+                            <div class="bg-white rounded-lg p-3 border">
+                                <code class="text-xs text-gray-700">&lt;span class="text-xs text-gray-500"&gt;</code>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Ejemplo Completo -->
+                <div class="mt-8 bg-gradient-to-br from-indigo-50 to-purple-50 rounded-xl p-8 border-2 border-indigo-200">
+                    <div class="flex items-center gap-3 mb-6">
+                        <i class="ph-fill ph-eye text-3xl text-indigo-600"></i>
+                        <h4 class="text-lg font-bold text-brand-dark">Ejemplo de Jerarquía Completa</h4>
+                    </div>
+                    
+                    <article class="bg-white rounded-xl p-6 shadow-sm">
+                        <span class="text-xs text-gray-500 mb-2 block">Publicado el 10 de Enero, 2026</span>
+                        <h1 class="text-3xl font-bold text-brand-dark mb-3">
+                            Sistema de Diseño Moderno
+                        </h1>
+                        <p class="text-sm text-gray-600 mb-6">
+                            Un sistema de diseño completo que mantiene la consistencia visual en todas las plataformas 
+                            del proyecto, facilitando el desarrollo y mejorando la experiencia de usuario.
+                        </p>
+                        
+                        <h2 class="text-2xl font-bold text-brand-dark mb-3">
+                            Componentes Principales
+                        </h2>
+                        <p class="text-sm text-gray-600 mb-4">
+                            Los componentes están diseñados para ser reutilizables y escalables.
+                        </p>
+                        
+                        <h3 class="text-xl font-bold text-brand-dark mb-3">
+                            Tipografía
+                        </h3>
+                        <p class="text-sm text-gray-600 mb-3">
+                            DM Sans proporciona excelente legibilidad en todas las resoluciones.
+                        </p>
+
+                        <label class="text-sm font-semibold text-gray-700 block mb-2">
+                            Campo de Ejemplo:
+                        </label>
+                        <input type="text" class="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm" placeholder="Ingresa texto aquí">
+                    </article>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Navigation Footer -->
+        <div class="flex items-center justify-between pt-8 border-t border-gray-200">
+            <a href="fundamentos.html" class="flex items-center gap-2 px-6 py-3 text-gray-600 hover:text-brand-primary transition-colors">
+                <i class="ph-bold ph-arrow-left"></i>
+                <span class="font-semibold">Fundamentos</span>
+            </a>
+            <a href="colores.html" class="flex items-center gap-2 px-6 py-3 bg-brand-primary text-white rounded-xl font-semibold hover:bg-brand-primary-dark transition-all shadow-sm hover:shadow-md">
+                <span>Paleta de Colores</span>
+                <i class="ph-bold ph-arrow-right"></i>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-sm text-gray-600">
+                    <span class="font-semibold text-brand-dark">Design System v2.0</span> - Minimarket Pro © 2026
+                </p>
+                <div class="flex items-center gap-4">
+                    <a href="../../DESIGN_SYSTEM.md" class="text-sm text-gray-600 hover:text-brand-primary transition-colors">
+                        Documentación Completa
+                    </a>
+                    <span class="text-gray-300">|</span>
+                    <a href="#" class="text-sm text-gray-600 hover:text-brand-primary transition-colors">
+                        GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

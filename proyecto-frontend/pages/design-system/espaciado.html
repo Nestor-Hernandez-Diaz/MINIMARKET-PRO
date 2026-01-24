@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espaciado y Layout - Design System | Minimarket Pro</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+    
+    <!-- Fuente -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+    
+    <!-- Iconos -->
+    <script src="https://unpkg.com/@phosphor-icons/web@2.0.3"></script>
+    
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['DM Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#1B2559',
+                            light: '#F4F7FE',
+                            gray: '#A3AED0',
+                            primary: '#4318FF',
+                            'primary-dark': '#3311cc',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0px 4px 12px rgba(0, 0, 0, 0.05)',
+                        'card': '0px 18px 40px rgba(112, 144, 176, 0.12)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="../../css/styles.css">
+    
+    <style>
+        .spacing-demo {
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 7px, rgba(67, 24, 255, 0.1) 7px, rgba(67, 24, 255, 0.1) 8px),
+                repeating-linear-gradient(90deg, transparent, transparent 7px, rgba(67, 24, 255, 0.1) 7px, rgba(67, 24, 255, 0.1) 8px);
+        }
+        .layout-grid {
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 23px, rgba(67, 24, 255, 0.15) 23px, rgba(67, 24, 255, 0.15) 24px),
+                repeating-linear-gradient(90deg, transparent, transparent 23px, rgba(67, 24, 255, 0.15) 23px, rgba(67, 24, 255, 0.15) 24px);
+        }
+    </style>
+</head>
+<body class="antialiased bg-gray-50">
+
+    <!-- Navigation Header -->
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-brand-primary to-indigo-600 rounded-xl flex items-center justify-center text-white shadow-lg">
+                        <i class="ph-fill ph-palette text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-brand-dark">
+                            Design System <span class="text-brand-primary">v2.0</span>
+                        </h1>
+                        <p class="text-[10px] text-brand-primary font-bold uppercase tracking-wide">
+                            Minimarket Pro
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="hidden md:flex items-center gap-6">
+                    <a href="fundamentos.html" class="text-sm font-medium text-gray-600 hover:text-brand-primary transition-colors">Fundamentos</a>
+                    <a href="tipografia.html" class="text-sm font-medium text-gray-600 hover:text-brand-primary transition-colors">Tipografía</a>
+                    <a href="colores.html" class="text-sm font-medium text-gray-600 hover:text-brand-primary transition-colors">Colores</a>
+                    <a href="espaciado.html" class="text-sm font-semibold text-brand-primary">Espaciado</a>
+                </nav>
+
+                <!-- Actions -->
+                <div class="flex items-center gap-3">
+                    <a href="../../DESIGN_SYSTEM.md" class="hidden sm:flex items-center gap-2 px-4 py-2 text-sm font-semibold text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors">
+                        <i class="ph-bold ph-file-text"></i>
+                        Documentación
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        
+        <!-- Page Header -->
+        <div class="mb-12">
+            <div class="flex items-center gap-2 text-sm text-gray-500 mb-3">
+                <a href="fundamentos.html" class="hover:text-brand-primary">Design System</a>
+                <i class="ph-bold ph-caret-right text-xs"></i>
+                <span class="text-brand-dark font-semibold">Espaciado y Layout</span>
+            </div>
+            <h2 class="text-4xl font-bold text-brand-dark mb-4">IV. Espaciado y Layout</h2>
+            <p class="text-lg text-gray-600 max-w-3xl">
+                Sistema de espaciado basado en múltiplos de 8px, breakpoints responsive, anchos máximos 
+                y estructura de layout principal para mantener consistencia visual en todo el proyecto.
+            </p>
+        </div>
+
+        <!-- 4.1 Sistema de Espaciado (Base 8px) -->
+        <section class="mb-16">
+            <div class="bg-white rounded-2xl p-8 shadow-soft border border-gray-100">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white shadow-lg">
+                        <i class="ph-fill ph-ruler text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-brand-dark">4.1 Sistema de Espaciado (Base 8px)</h3>
+                        <p class="text-sm text-gray-600">Escala consistente basada en múltiplos de 8</p>
+                    </div>
+                </div>
+
+                <!-- Explicación -->
+                <div class="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-xl p-6 mb-8 border border-indigo-200">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-500 flex items-center justify-center text-white flex-shrink-0">
+                            <i class="ph-fill ph-info text-2xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-brand-dark mb-2">¿Por qué Base 8px?</h4>
+                            <ul class="text-sm text-gray-700 space-y-1">
+                                <li>• <strong>Consistencia Visual:</strong> Mantiene ritmo vertical y horizontal uniforme</li>
+                                <li>• <strong>Escalabilidad:</strong> Múltiplos fáciles de calcular mentalmente</li>
+                                <li>• <strong>Responsive:</strong> Se adapta bien a diferentes resoluciones de pantalla</li>
+                                <li>• <strong>Estándar de la Industria:</strong> Usado por Google Material, Apple HIG, etc.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabla de Espaciado -->
+                <div class="overflow-x-auto mb-8">
+                    <table class="w-full">
+                        <thead class="bg-gray-50 border-b-2 border-gray-200">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase">Clase</th>
+                                <th class="px-6 py-3 text-center text-xs font-bold text-gray-700 uppercase">Valor</th>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase">Uso Común</th>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase">Visual</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4">
+                                    <code class="text-sm font-mono bg-indigo-100 text-indigo-700 px-2 py-1 rounded">p-1, m-1</code>
+                                </td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="text-lg font-bold text-brand-dark">4px</span>
+                                </td>
+                                <td class="px-6 py-4 text-sm text-gray-600">Espacios mínimos entre elementos inline</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-1 h-8 bg-indigo-500"></div>
+                                        <span class="text-xs text-gray-500">4px</span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4">
+                                    <code class="text-sm font-mono bg-indigo-100 text-indigo-700 px-2 py-1 rounded">p-2, m-2</code>
+                                </td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="text-lg font-bold text-brand-dark">8px</span>
+                                </td>
+                                <td class="px-6 py-4 text-sm text-gray-600">Padding interno pequeño, badges</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-2 h-8 bg-indigo-500"></div>
+                                        <span class="text-xs text-gray-500">8px</span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4">
+                                    <code class="text-sm font-mono bg-indigo-100 text-indigo-700 px-2 py-1 rounded">p-3, m-3</code>
+                                </td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="text-lg font-bold text-brand-dark">12px</span>
+                                </td>
+                                <td class="px-6 py-4 text-sm text-gray-600">Separaciones ligeras</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-3 h-8 bg-indigo-500"></div>
+                                        <span class="text-xs text-gray-500">12px</span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-indigo-50 bg-indigo-50">
+                                <td class="px-6 py-4">
+                                    <code class="text-sm font-mono bg-indigo-200 text-indigo-800 px-2 py-1 rounded font-bold">p-4, m-4</code>
+                                </td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="text-lg font-bold text-indigo-700">16px</span>
+                                </td>
+                                <td class="px-6 py-4 text-sm text-gray-700 font-semibold">Padding estándar (Default)</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-4 h-8 bg-indigo-600"></div>
+                                        <span class="text-xs text-indigo-700 font-bold">16px</span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4">
+                                    <code class="text-sm font-mono bg-indigo-100 text-indigo-700 px-2 py-1 rounded">p-5, m-5</code>
+                                </td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="text-lg font-bold text-brand-dark">20px</span>
+                                </td>
+                                <td class="px-6 py-4 text-sm text-gray-600">Espaciado medio</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-5 h-8 bg-indigo-500"></div>
+                                        <span class="text-xs text-gray-500">20px</span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-purple-50 bg-purple-50">
+                                <td class="px-6 py-4">
+                                    <code class="text-sm font-mono bg-purple-200 text-purple-800 px-2 py-1 rounded font-bold">p-6, m-6</code>
+                                </td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="text-lg font-bold text-purple-700">24px</span>
+                                </td>
+                                <td class="px-6 py-4 text-sm text-gray-700 font-semibold">Padding de cards</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-6 h-8 bg-purple-600"></div>
+                                        <span class="text-xs text-purple-700 font-bold">24px</span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-pink-50 bg-pink-50">
+                                <td class="px-6 py-4">
+                                    <code class="text-sm font-mono bg-pink-200 text-pink-800 px-2 py-1 rounded font-bold">p-8, m-8</code>
+                                </td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="text-lg font-bold text-pink-700">32px</span>
+                                </td>
+                                <td class="px-6 py-4 text-sm text-gray-700 font-semibold">Separación de secciones</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-8 h-8 bg-pink-600"></div>
+                                        <span class="text-xs text-pink-700 font-bold">32px</span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-blue-50 bg-blue-50">
+                                <td class="px-6 py-4">
+                                    <code class="text-sm font-mono bg-blue-200 text-blue-800 px-2 py-1 rounded font-bold">gap-4</code>
+                                </td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="text-lg font-bold text-blue-700">16px</span>
+                                </td>
+                                <td class="px-6 py-4 text-sm text-gray-700 font-semibold">Gap en grids pequeños</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-6 h-6 bg-blue-600 rounded"></div>
+                                        <div class="w-6 h-6 bg-blue-600 rounded"></div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-cyan-50 bg-cyan-50">
+                                <td class="px-6 py-4">
+                                    <code class="text-sm font-mono bg-cyan-200 text-cyan-800 px-2 py-1 rounded font-bold">gap-6</code>
+                                </td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="text-lg font-bold text-cyan-700">24px</span>
+                                </td>
+                                <td class="px-6 py-4 text-sm text-gray-700 font-semibold">Gap en grids estándar</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-6">
+                                        <div class="w-6 h-6 bg-cyan-600 rounded"></div>
+                                        <div class="w-6 h-6 bg-cyan-600 rounded"></div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Ejemplos Visuales Interactivos -->
+                <div>
+                    <h4 class="text-sm font-semibold text-gray-700 mb-4 uppercase tracking-wide">Ejemplos Visuales de Espaciado</h4>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        
+                        <!-- Padding Examples -->
+                        <div class="bg-gray-50 rounded-xl p-6 border border-gray-200">
+                            <h5 class="text-sm font-bold text-brand-dark mb-4">Padding (p-*)</h5>
+                            <div class="space-y-4">
+                                <div class="spacing-demo">
+                                    <div class="bg-indigo-100 border-2 border-indigo-300">
+                                        <div class="bg-white p-2 border border-indigo-500">
+                                            <code class="text-xs">p-2 (8px)</code>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="spacing-demo">
+                                    <div class="bg-purple-100 border-2 border-purple-300">
+                                        <div class="bg-white p-4 border border-purple-500">
+                                            <code class="text-xs">p-4 (16px) - Estándar</code>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="spacing-demo">
+                                    <div class="bg-pink-100 border-2 border-pink-300">
+                                        <div class="bg-white p-6 border border-pink-500">
+                                            <code class="text-xs">p-6 (24px) - Cards</code>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Margin Examples -->
+                        <div class="bg-gray-50 rounded-xl p-6 border border-gray-200">
+                            <h5 class="text-sm font-bold text-brand-dark mb-4">Margin (m-*)</h5>
+                            <div class="space-y-2 bg-white p-4 rounded-lg border">
+                                <div class="bg-blue-500 text-white px-3 py-2 rounded text-xs mb-2">Elemento 1</div>
+                                <div class="bg-blue-500 text-white px-3 py-2 rounded text-xs mb-4">Elemento 2 - mb-4</div>
+                                <div class="bg-blue-500 text-white px-3 py-2 rounded text-xs mb-6">Elemento 3 - mb-6</div>
+                                <div class="bg-blue-500 text-white px-3 py-2 rounded text-xs mb-8">Elemento 4 - mb-8</div>
+                                <div class="bg-blue-500 text-white px-3 py-2 rounded text-xs">Elemento 5</div>
+                            </div>
+                        </div>
+
+                        <!-- Gap Examples -->
+                        <div class="bg-gray-50 rounded-xl p-6 border border-gray-200">
+                            <h5 class="text-sm font-bold text-brand-dark mb-4">Gap en Grids</h5>
+                            <div class="space-y-4">
+                                <div>
+                                    <p class="text-xs text-gray-600 mb-2">gap-4 (16px)</p>
+                                    <div class="grid grid-cols-3 gap-4">
+                                        <div class="bg-indigo-500 h-12 rounded"></div>
+                                        <div class="bg-indigo-500 h-12 rounded"></div>
+                                        <div class="bg-indigo-500 h-12 rounded"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-600 mb-2">gap-6 (24px) - Estándar</p>
+                                    <div class="grid grid-cols-3 gap-6">
+                                        <div class="bg-purple-500 h-12 rounded"></div>
+                                        <div class="bg-purple-500 h-12 rounded"></div>
+                                        <div class="bg-purple-500 h-12 rounded"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Space-y Examples -->
+                        <div class="bg-gray-50 rounded-xl p-6 border border-gray-200">
+                            <h5 class="text-sm font-bold text-brand-dark mb-4">Space-y (Vertical)</h5>
+                            <div class="bg-white p-4 rounded-lg border">
+                                <div class="space-y-4">
+                                    <div class="bg-emerald-500 text-white px-3 py-2 rounded text-xs">Item 1</div>
+                                    <div class="bg-emerald-500 text-white px-3 py-2 rounded text-xs">Item 2</div>
+                                    <div class="bg-emerald-500 text-white px-3 py-2 rounded text-xs">Item 3</div>
+                                </div>
+                                <p class="text-xs text-gray-500 mt-4">space-y-4 (16px entre elementos)</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Card Real Example -->
+                <div class="mt-8">
+                    <h4 class="text-sm font-semibold text-gray-700 mb-4 uppercase tracking-wide">Ejemplo: Card Estándar con Espaciado</h4>
+                    <div class="bg-white rounded-2xl p-6 shadow-soft border border-gray-100 max-w-md">
+                        <div class="flex items-start gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white shadow-lg">
+                                <i class="ph-fill ph-chart-line text-2xl"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-lg font-bold text-brand-dark mb-1">Total Ventas</h3>
+                                <p class="text-sm text-gray-600">Último mes</p>
+                            </div>
+                        </div>
+                        <p class="text-3xl font-bold text-brand-dark mb-3">S/ 45,890</p>
+                        <div class="flex items-center gap-2 text-sm">
+                            <span class="text-green-600 font-semibold flex items-center gap-1">
+                                <i class="ph-fill ph-arrow-up"></i>
+                                +12.5%
+                            </span>
+                            <span class="text-gray-500">vs mes anterior</span>
+                        </div>
+                        
+                        <div class="mt-4 pt-4 border-t border-gray-100 text-xs text-gray-500">
+                            <p><code class="bg-gray-100 px-1 rounded">p-6</code> = 24px padding</p>
+                            <p><code class="bg-gray-100 px-1 rounded">gap-4</code> = 16px entre elementos</p>
+                            <p><code class="bg-gray-100 px-1 rounded">mb-4, mb-3</code> = Espaciado vertical</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 4.2 Breakpoints Responsive -->
+        <section class="mb-16">
+            <div class="bg-white rounded-2xl p-8 shadow-soft border border-gray-100">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-600 flex items-center justify-center text-white shadow-lg">
+                        <i class="ph-fill ph-devices text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-brand-dark">4.2 Breakpoints Responsive</h3>
+                        <p class="text-sm text-gray-600">Sistema mobile-first de Tailwind CSS</p>
+                    </div>
+                </div>
+
+                <!-- Breakpoints Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                    
+                    <!-- Base (Mobile) -->
+                    <div class="bg-gradient-to-br from-gray-50 to-slate-50 rounded-xl p-6 border-2 border-gray-300">
+                        <div class="flex items-center gap-3 mb-4">
+                            <i class="ph-fill ph-device-mobile text-3xl text-gray-600"></i>
+                            <div>
+                                <h4 class="text-lg font-bold text-brand-dark">Base</h4>
+                                <p class="text-xs text-gray-500">Mobile First</p>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <p class="text-3xl font-bold text-gray-700 mb-2">0px+</p>
+                            <p class="text-sm text-gray-600">Sin prefijo</p>
+                        </div>
+                        <code class="block bg-white p-3 rounded text-xs font-mono text-gray-700 border mb-3">
+                            text-sm p-4
+                        </code>
+                        <p class="text-xs text-gray-600">Diseño móvil por defecto</p>
+                    </div>
+
+                    <!-- SM -->
+                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-6 border-2 border-blue-200">
+                        <div class="flex items-center gap-3 mb-4">
+                            <i class="ph-fill ph-device-tablet text-3xl text-blue-600"></i>
+                            <div>
+                                <h4 class="text-lg font-bold text-brand-dark">sm:</h4>
+                                <p class="text-xs text-gray-500">Tablet Pequeño</p>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <p class="text-3xl font-bold text-blue-700 mb-2">640px</p>
+                            <p class="text-sm text-gray-600">≥ 640px</p>
+                        </div>
+                        <code class="block bg-white p-3 rounded text-xs font-mono text-gray-700 border mb-3">
+                            sm:text-base sm:p-6
+                        </code>
+                        <p class="text-xs text-gray-600">Tablets verticales</p>
+                    </div>
+
+                    <!-- MD -->
+                    <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl p-6 border-2 border-purple-200">
+                        <div class="flex items-center gap-3 mb-4">
+                            <i class="ph-fill ph-device-tablet-speaker text-3xl text-purple-600"></i>
+                            <div>
+                                <h4 class="text-lg font-bold text-brand-dark">md:</h4>
+                                <p class="text-xs text-gray-500">Tablet</p>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <p class="text-3xl font-bold text-purple-700 mb-2">768px</p>
+                            <p class="text-sm text-gray-600">≥ 768px</p>
+                        </div>
+                        <code class="block bg-white p-3 rounded text-xs font-mono text-gray-700 border mb-3">
+                            md:grid-cols-2
+                        </code>
+                        <p class="text-xs text-gray-600">Tablets horizontales</p>
+                    </div>
+
+                    <!-- LG -->
+                    <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl p-6 border-2 border-green-200">
+                        <div class="flex items-center gap-3 mb-4">
+                            <i class="ph-fill ph-desktop text-3xl text-green-600"></i>
+                            <div>
+                                <h4 class="text-lg font-bold text-brand-dark">lg:</h4>
+                                <p class="text-xs text-gray-500">Desktop</p>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <p class="text-3xl font-bold text-green-700 mb-2">1024px</p>
+                            <p class="text-sm text-gray-600">≥ 1024px</p>
+                        </div>
+                        <code class="block bg-white p-3 rounded text-xs font-mono text-gray-700 border mb-3">
+                            lg:grid-cols-3 lg:p-8
+                        </code>
+                        <p class="text-xs text-gray-600">Laptops y desktops</p>
+                    </div>
+
+                    <!-- XL -->
+                    <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl p-6 border-2 border-amber-200">
+                        <div class="flex items-center gap-3 mb-4">
+                            <i class="ph-fill ph-monitor text-3xl text-amber-600"></i>
+                            <div>
+                                <h4 class="text-lg font-bold text-brand-dark">xl:</h4>
+                                <p class="text-xs text-gray-500">Desktop Grande</p>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <p class="text-3xl font-bold text-amber-700 mb-2">1280px</p>
+                            <p class="text-sm text-gray-600">≥ 1280px</p>
+                        </div>
+                        <code class="block bg-white p-3 rounded text-xs font-mono text-gray-700 border mb-3">
+                            xl:grid-cols-4
+                        </code>
+                        <p class="text-xs text-gray-600">Pantallas grandes</p>
+                    </div>
+
+                    <!-- 2XL -->
+                    <div class="bg-gradient-to-br from-red-50 to-pink-50 rounded-xl p-6 border-2 border-red-200">
+                        <div class="flex items-center gap-3 mb-4">
+                            <i class="ph-fill ph-television text-3xl text-red-600"></i>
+                            <div>
+                                <h4 class="text-lg font-bold text-brand-dark">2xl:</h4>
+                                <p class="text-xs text-gray-500">Ultra Wide</p>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <p class="text-3xl font-bold text-red-700 mb-2">1536px</p>
+                            <p class="text-sm text-gray-600">≥ 1536px</p>
+                        </div>
+                        <code class="block bg-white p-3 rounded text-xs font-mono text-gray-700 border mb-3">
+                            2xl:max-w-7xl
+                        </code>
+                        <p class="text-xs text-gray-600">Pantallas ultra anchas</p>
+                    </div>
+
+                </div>
+
+                <!-- Tabla Resumen -->
+                <div class="overflow-x-auto mb-8">
+                    <table class="w-full">
+                        <thead class="bg-gray-50 border-b-2 border-gray-200">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase">Prefijo</th>
+                                <th class="px-6 py-3 text-center text-xs font-bold text-gray-700 uppercase">Min-Width</th>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase">Dispositivo</th>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase">Ejemplo</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4"><code class="text-sm font-mono text-gray-700">-</code></td>
+                                <td class="px-6 py-4 text-center"><span class="font-semibold">0px</span></td>
+                                <td class="px-6 py-4 text-sm">Mobile (default)</td>
+                                <td class="px-6 py-4"><code class="text-xs font-mono bg-gray-100 px-2 py-1 rounded">grid-cols-1</code></td>
+                            </tr>
+                            <tr class="hover:bg-blue-50">
+                                <td class="px-6 py-4"><code class="text-sm font-mono text-blue-700">sm:</code></td>
+                                <td class="px-6 py-4 text-center"><span class="font-semibold">640px</span></td>
+                                <td class="px-6 py-4 text-sm">Tablet pequeño</td>
+                                <td class="px-6 py-4"><code class="text-xs font-mono bg-blue-100 px-2 py-1 rounded">sm:grid-cols-2</code></td>
+                            </tr>
+                            <tr class="hover:bg-purple-50">
+                                <td class="px-6 py-4"><code class="text-sm font-mono text-purple-700">md:</code></td>
+                                <td class="px-6 py-4 text-center"><span class="font-semibold">768px</span></td>
+                                <td class="px-6 py-4 text-sm">Tablet</td>
+                                <td class="px-6 py-4"><code class="text-xs font-mono bg-purple-100 px-2 py-1 rounded">md:grid-cols-3</code></td>
+                            </tr>
+                            <tr class="hover:bg-green-50">
+                                <td class="px-6 py-4"><code class="text-sm font-mono text-green-700">lg:</code></td>
+                                <td class="px-6 py-4 text-center"><span class="font-semibold">1024px</span></td>
+                                <td class="px-6 py-4 text-sm">Desktop</td>
+                                <td class="px-6 py-4"><code class="text-xs font-mono bg-green-100 px-2 py-1 rounded">lg:grid-cols-4</code></td>
+                            </tr>
+                            <tr class="hover:bg-amber-50">
+                                <td class="px-6 py-4"><code class="text-sm font-mono text-amber-700">xl:</code></td>
+                                <td class="px-6 py-4 text-center"><span class="font-semibold">1280px</span></td>
+                                <td class="px-6 py-4 text-sm">Desktop grande</td>
+                                <td class="px-6 py-4"><code class="text-xs font-mono bg-amber-100 px-2 py-1 rounded">xl:p-8</code></td>
+                            </tr>
+                            <tr class="hover:bg-red-50">
+                                <td class="px-6 py-4"><code class="text-sm font-mono text-red-700">2xl:</code></td>
+                                <td class="px-6 py-4 text-center"><span class="font-semibold">1536px</span></td>
+                                <td class="px-6 py-4 text-sm">Ultra wide</td>
+                                <td class="px-6 py-4"><code class="text-xs font-mono bg-red-100 px-2 py-1 rounded">2xl:text-lg</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Ejemplo Responsive -->
+                <div>
+                    <h4 class="text-sm font-semibold text-gray-700 mb-4 uppercase tracking-wide">Ejemplo: Grid Responsive</h4>
+                    <div class="bg-gray-900 rounded-xl p-6 mb-6">
+                        <pre class="text-sm text-gray-300 font-mono leading-relaxed overflow-x-auto"><code><span class="text-gray-500">&lt;!-- Mobile: 1 columna, Tablet: 2, Desktop: 4 --&gt;</span>
+<span class="text-pink-400">&lt;div</span> <span class="text-purple-400">class=</span><span class="text-green-400">"grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"</span><span class="text-pink-400">&gt;</span>
+  <span class="text-pink-400">&lt;div</span> <span class="text-purple-400">class=</span><span class="text-green-400">"bg-white p-6 rounded-xl"</span><span class="text-pink-400">&gt;</span>Card 1<span class="text-pink-400">&lt;/div&gt;</span>
+  <span class="text-pink-400">&lt;div</span> <span class="text-purple-400">class=</span><span class="text-green-400">"bg-white p-6 rounded-xl"</span><span class="text-pink-400">&gt;</span>Card 2<span class="text-pink-400">&lt;/div&gt;</span>
+  <span class="text-pink-400">&lt;div</span> <span class="text-purple-400">class=</span><span class="text-green-400">"bg-white p-6 rounded-xl"</span><span class="text-pink-400">&gt;</span>Card 3<span class="text-pink-400">&lt;/div&gt;</span>
+  <span class="text-pink-400">&lt;div</span> <span class="text-purple-400">class=</span><span class="text-green-400">"bg-white p-6 rounded-xl"</span><span class="text-pink-400">&gt;</span>Card 4<span class="text-pink-400">&lt;/div&gt;</span>
+<span class="text-pink-400">&lt;/div&gt;</span></code></pre>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-gradient-to-br from-blue-500 to-indigo-600 p-6 rounded-xl text-white">
+                            <p class="font-bold mb-2">Card 1</p>
+                            <p class="text-sm opacity-90">Responsive</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-purple-500 to-pink-600 p-6 rounded-xl text-white">
+                            <p class="font-bold mb-2">Card 2</p>
+                            <p class="text-sm opacity-90">Grid</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-emerald-500 to-teal-600 p-6 rounded-xl text-white">
+                            <p class="font-bold mb-2">Card 3</p>
+                            <p class="text-sm opacity-90">System</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-amber-500 to-orange-600 p-6 rounded-xl text-white">
+                            <p class="font-bold mb-2">Card 4</p>
+                            <p class="text-sm opacity-90">Layout</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 4.3 Anchos Máximos de Contenido -->
+        <section class="mb-16">
+            <div class="bg-white rounded-2xl p-8 shadow-soft border border-gray-100">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-lg">
+                        <i class="ph-fill ph-frame-corners text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-brand-dark">4.3 Anchos Máximos de Contenido</h3>
+                        <p class="text-sm text-gray-600">Contenedores responsivos con max-width</p>
+                    </div>
+                </div>
+
+                <!-- Max Width Cards -->
+                <div class="space-y-6 mb-8">
+                    
+                    <!-- max-w-7xl -->
+                    <div class="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-xl p-6 border-2 border-indigo-200">
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <code class="text-lg font-mono font-bold text-indigo-700 bg-indigo-100 px-3 py-1 rounded">max-w-7xl</code>
+                                <p class="text-sm text-gray-600 mt-2">Dashboard, páginas internas</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-3xl font-bold text-indigo-700">1280px</p>
+                                <p class="text-xs text-gray-500">Ancho máximo</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg p-4 border-2 border-indigo-300" style="max-width: 1280px; margin: 0 auto;">
+                            <div class="h-20 bg-gradient-to-r from-indigo-500 to-purple-600 rounded flex items-center justify-center text-white font-semibold">
+                                Contenido Principal del Dashboard
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- max-w-6xl -->
+                    <div class="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-xl p-6 border border-blue-200">
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <code class="text-lg font-mono font-bold text-blue-700 bg-blue-100 px-3 py-1 rounded">max-w-6xl</code>
+                                <p class="text-sm text-gray-600 mt-2">Formularios complejos</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-3xl font-bold text-blue-700">1152px</p>
+                                <p class="text-xs text-gray-500">Ancho máximo</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg p-4 border-2 border-blue-300" style="max-width: 1152px; margin: 0 auto;">
+                            <div class="h-16 bg-gradient-to-r from-blue-500 to-cyan-600 rounded flex items-center justify-center text-white font-semibold text-sm">
+                                Formulario con Múltiples Campos
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- max-w-4xl -->
+                    <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl p-6 border border-purple-200">
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <code class="text-lg font-mono font-bold text-purple-700 bg-purple-100 px-3 py-1 rounded">max-w-4xl</code>
+                                <p class="text-sm text-gray-600 mt-2">Artículos, contenido</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-3xl font-bold text-purple-700">896px</p>
+                                <p class="text-xs text-gray-500">Ancho máximo</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg p-4 border-2 border-purple-300" style="max-width: 896px; margin: 0 auto;">
+                            <div class="h-12 bg-gradient-to-r from-purple-500 to-pink-600 rounded flex items-center justify-center text-white font-semibold text-sm">
+                                Artículo o Documentación
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- max-w-2xl -->
+                    <div class="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-xl p-6 border border-emerald-200">
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <code class="text-lg font-mono font-bold text-emerald-700 bg-emerald-100 px-3 py-1 rounded">max-w-2xl</code>
+                                <p class="text-sm text-gray-600 mt-2">Formularios simples, modales</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-3xl font-bold text-emerald-700">672px</p>
+                                <p class="text-xs text-gray-500">Ancho máximo</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg p-4 border-2 border-emerald-300" style="max-width: 672px; margin: 0 auto;">
+                            <div class="h-12 bg-gradient-to-r from-emerald-500 to-teal-600 rounded flex items-center justify-center text-white font-semibold text-sm">
+                                Modal o Formulario Simple
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- max-w-md -->
+                    <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl p-6 border border-amber-200">
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <code class="text-lg font-mono font-bold text-amber-700 bg-amber-100 px-3 py-1 rounded">max-w-md</code>
+                                <p class="text-sm text-gray-600 mt-2">Modales pequeños, login</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-3xl font-bold text-amber-700">448px</p>
+                                <p class="text-xs text-gray-500">Ancho máximo</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg p-4 border-2 border-amber-300" style="max-width: 448px; margin: 0 auto;">
+                            <div class="h-12 bg-gradient-to-r from-amber-500 to-orange-600 rounded flex items-center justify-center text-white font-semibold text-sm">
+                                Login / Modal Pequeño
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Tabla Resumen -->
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-gray-50 border-b-2 border-gray-200">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase">Clase</th>
+                                <th class="px-6 py-3 text-center text-xs font-bold text-gray-700 uppercase">Valor</th>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase">Uso</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            <tr class="hover:bg-indigo-50">
+                                <td class="px-6 py-4"><code class="text-sm font-mono text-indigo-700 font-bold">max-w-7xl</code></td>
+                                <td class="px-6 py-4 text-center"><span class="text-lg font-bold">1280px</span></td>
+                                <td class="px-6 py-4 text-sm text-gray-600"><strong>Dashboard, páginas internas</strong></td>
+                            </tr>
+                            <tr class="hover:bg-blue-50">
+                                <td class="px-6 py-4"><code class="text-sm font-mono text-blue-700">max-w-6xl</code></td>
+                                <td class="px-6 py-4 text-center"><span class="text-lg font-bold">1152px</span></td>
+                                <td class="px-6 py-4 text-sm text-gray-600">Formularios complejos</td>
+                            </tr>
+                            <tr class="hover:bg-purple-50">
+                                <td class="px-6 py-4"><code class="text-sm font-mono text-purple-700">max-w-4xl</code></td>
+                                <td class="px-6 py-4 text-center"><span class="text-lg font-bold">896px</span></td>
+                                <td class="px-6 py-4 text-sm text-gray-600">Artículos, contenido largo</td>
+                            </tr>
+                            <tr class="hover:bg-emerald-50">
+                                <td class="px-6 py-4"><code class="text-sm font-mono text-emerald-700">max-w-2xl</code></td>
+                                <td class="px-6 py-4 text-center"><span class="text-lg font-bold">672px</span></td>
+                                <td class="px-6 py-4 text-sm text-gray-600">Formularios simples, modales</td>
+                            </tr>
+                            <tr class="hover:bg-amber-50">
+                                <td class="px-6 py-4"><code class="text-sm font-mono text-amber-700">max-w-md</code></td>
+                                <td class="px-6 py-4 text-center"><span class="text-lg font-bold">448px</span></td>
+                                <td class="px-6 py-4 text-sm text-gray-600">Modales pequeños, login</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 4.4 Layout Principal -->
+        <section class="mb-16">
+            <div class="bg-white rounded-2xl p-8 shadow-soft border border-gray-100">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center text-white shadow-lg">
+                        <i class="ph-fill ph-layout text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-brand-dark">4.4 Layout Principal</h3>
+                        <p class="text-sm text-gray-600">Estructura estándar de dashboard con sidebar + main</p>
+                    </div>
+                </div>
+
+                <!-- Diagrama ASCII -->
+                <div class="bg-gray-900 rounded-xl p-6 mb-8 overflow-x-auto">
+                    <pre class="text-sm text-gray-300 font-mono leading-relaxed"><code><span class="text-green-400">┌─────────────────────────────────────────────────────────┐</span>
+<span class="text-green-400">│</span> <span class="text-blue-400">SIDEBAR (w-72)</span>     <span class="text-green-400">│</span>     <span class="text-purple-400">CONTENIDO PRINCIPAL</span>            <span class="text-green-400">│</span>
+<span class="text-green-400">│</span> <span class="text-blue-400">288px fixed</span>        <span class="text-green-400">│</span>     <span class="text-purple-400">flex-1</span>                         <span class="text-green-400">│</span>
+<span class="text-green-400">│</span>                    <span class="text-green-400">│</span> <span class="text-pink-400">┌─────────────────────────────────┐</span><span class="text-green-400">│</span>
+<span class="text-green-400">│</span> <span class="text-blue-400">Logo (h-20)</span>        <span class="text-green-400">│</span> <span class="text-pink-400">│</span> <span class="text-cyan-400">HEADER (h-20, sticky)</span>          <span class="text-pink-400">│</span><span class="text-green-400">│</span>
+<span class="text-green-400">│</span> <span class="text-blue-400">Navigation</span>         <span class="text-green-400">│</span> <span class="text-pink-400">├─────────────────────────────────┤</span><span class="text-green-400">│</span>
+<span class="text-green-400">│</span> <span class="text-blue-400">User Profile</span>       <span class="text-green-400">│</span> <span class="text-pink-400">│</span> <span class="text-amber-400">MAIN (overflow-y-auto)</span>          <span class="text-pink-400">│</span><span class="text-green-400">│</span>
+<span class="text-green-400">│</span>                    <span class="text-green-400">│</span> <span class="text-pink-400">│</span> <span class="text-amber-400">p-6 lg:p-8</span>                      <span class="text-pink-400">│</span><span class="text-green-400">│</span>
+<span class="text-green-400">│</span>                    <span class="text-green-400">│</span> <span class="text-pink-400">│</span>                                 <span class="text-pink-400">│</span><span class="text-green-400">│</span>
+<span class="text-green-400">└─────────────────────────────────────────────────────────┘</span></code></pre>
+                </div>
+
+                <!-- Componentes del Layout -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    
+                    <!-- Sidebar Specs -->
+                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-6 border border-blue-200">
+                        <div class="flex items-center gap-3 mb-4">
+                            <i class="ph-fill ph-sidebar text-3xl text-blue-600"></i>
+                            <h4 class="text-lg font-bold text-brand-dark">SIDEBAR</h4>
+                        </div>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-600">Ancho:</span>
+                                <code class="bg-white px-2 py-1 rounded font-mono text-blue-700">w-72 (288px)</code>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-600">Altura:</span>
+                                <code class="bg-white px-2 py-1 rounded font-mono text-blue-700">h-screen (100vh)</code>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-600">Position:</span>
+                                <code class="bg-white px-2 py-1 rounded font-mono text-blue-700">fixed / static</code>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-600">Z-index:</span>
+                                <code class="bg-white px-2 py-1 rounded font-mono text-blue-700">z-50</code>
+                            </div>
+                        </div>
+                        <div class="mt-4 p-3 bg-blue-100 rounded-lg border border-blue-200">
+                            <p class="text-xs text-blue-800 font-semibold mb-2">Estructura:</p>
+                            <ul class="text-xs text-blue-700 space-y-1">
+                                <li>• Logo Area (h-20 / 80px)</li>
+                                <li>• Navigation (flex-1, scrollable)</li>
+                                <li>• User Profile (fixed bottom)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Header Specs -->
+                    <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl p-6 border border-purple-200">
+                        <div class="flex items-center gap-3 mb-4">
+                            <i class="ph-fill ph-rows text-3xl text-purple-600"></i>
+                            <h4 class="text-lg font-bold text-brand-dark">HEADER</h4>
+                        </div>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-600">Altura:</span>
+                                <code class="bg-white px-2 py-1 rounded font-mono text-purple-700">h-20 (80px)</code>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-600">Position:</span>
+                                <code class="bg-white px-2 py-1 rounded font-mono text-purple-700">sticky top-0</code>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-600">Z-index:</span>
+                                <code class="bg-white px-2 py-1 rounded font-mono text-purple-700">z-30</code>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-600">Padding:</span>
+                                <code class="bg-white px-2 py-1 rounded font-mono text-purple-700">px-6 lg:px-8</code>
+                            </div>
+                        </div>
+                        <div class="mt-4 p-3 bg-purple-100 rounded-lg border border-purple-200">
+                            <p class="text-xs text-purple-800 font-semibold mb-2">Contenido:</p>
+                            <ul class="text-xs text-purple-700 space-y-1">
+                                <li>• Breadcrumbs + Título</li>
+                                <li>• Search, Notificaciones</li>
+                                <li>• Avatar de usuario</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Main Content Specs -->
+                    <div class="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-xl p-6 border border-emerald-200">
+                        <div class="flex items-center gap-3 mb-4">
+                            <i class="ph-fill ph-article text-3xl text-emerald-600"></i>
+                            <h4 class="text-lg font-bold text-brand-dark">MAIN CONTENT</h4>
+                        </div>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-600">Flex:</span>
+                                <code class="bg-white px-2 py-1 rounded font-mono text-emerald-700">flex-1</code>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-600">Overflow:</span>
+                                <code class="bg-white px-2 py-1 rounded font-mono text-emerald-700">overflow-y-auto</code>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-600">Padding:</span>
+                                <code class="bg-white px-2 py-1 rounded font-mono text-emerald-700">p-6 lg:p-8</code>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-600">Background:</span>
+                                <code class="bg-white px-2 py-1 rounded font-mono text-emerald-700">bg-gray-50</code>
+                            </div>
+                        </div>
+                        <div class="mt-4 p-3 bg-emerald-100 rounded-lg border border-emerald-200">
+                            <p class="text-xs text-emerald-800 font-semibold mb-2">Características:</p>
+                            <ul class="text-xs text-emerald-700 space-y-1">
+                                <li>• Área scrollable principal</li>
+                                <li>• Padding responsive</li>
+                                <li>• Custom scrollbar</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Container -->
+                    <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl p-6 border border-amber-200">
+                        <div class="flex items-center gap-3 mb-4">
+                            <i class="ph-fill ph-container text-3xl text-amber-600"></i>
+                            <h4 class="text-lg font-bold text-brand-dark">CONTAINER</h4>
+                        </div>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-600">Max Width:</span>
+                                <code class="bg-white px-2 py-1 rounded font-mono text-amber-700">max-w-7xl</code>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-600">Margin:</span>
+                                <code class="bg-white px-2 py-1 rounded font-mono text-amber-700">mx-auto</code>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-600">Padding:</span>
+                                <code class="bg-white px-2 py-1 rounded font-mono text-amber-700">px-4 sm:px-6 lg:px-8</code>
+                            </div>
+                        </div>
+                        <div class="mt-4 p-3 bg-amber-100 rounded-lg border border-amber-200">
+                            <p class="text-xs text-amber-800 font-semibold mb-2">Uso:</p>
+                            <ul class="text-xs text-amber-700 space-y-1">
+                                <li>• Dentro de main content</li>
+                                <li>• Centra el contenido</li>
+                                <li>• 1280px máximo</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Ejemplo Visual del Layout -->
+                <div>
+                    <h4 class="text-sm font-semibold text-gray-700 mb-4 uppercase tracking-wide">Layout Visual</h4>
+                    <div class="bg-gray-100 rounded-xl p-4 border-2 border-gray-300">
+                        <div class="flex gap-4 h-96">
+                            
+                            <!-- Sidebar -->
+                            <div class="w-72 bg-white rounded-xl shadow-lg flex flex-col overflow-hidden">
+                                <!-- Logo Area -->
+                                <div class="h-20 bg-gradient-to-r from-indigo-500 to-purple-600 flex items-center justify-center border-b-2 border-indigo-300">
+                                    <div class="text-white font-bold text-sm">LOGO (h-20)</div>
+                                </div>
+                                <!-- Navigation -->
+                                <div class="flex-1 bg-white p-4 overflow-y-auto">
+                                    <div class="space-y-2">
+                                        <div class="h-10 bg-indigo-100 rounded flex items-center px-3 text-xs font-semibold text-indigo-700">Nav Item 1</div>
+                                        <div class="h-10 bg-gray-100 rounded flex items-center px-3 text-xs text-gray-600">Nav Item 2</div>
+                                        <div class="h-10 bg-gray-100 rounded flex items-center px-3 text-xs text-gray-600">Nav Item 3</div>
+                                        <div class="h-10 bg-gray-100 rounded flex items-center px-3 text-xs text-gray-600">Nav Item 4</div>
+                                        <div class="h-10 bg-gray-100 rounded flex items-center px-3 text-xs text-gray-600">Nav Item 5</div>
+                                    </div>
+                                </div>
+                                <!-- User Profile -->
+                                <div class="h-16 bg-gray-50 border-t flex items-center px-4 gap-3">
+                                    <div class="w-8 h-8 rounded-full bg-indigo-500"></div>
+                                    <div class="text-xs font-semibold text-gray-700">Usuario</div>
+                                </div>
+                            </div>
+
+                            <!-- Main Content Area -->
+                            <div class="flex-1 flex flex-col bg-white rounded-xl shadow-lg overflow-hidden">
+                                <!-- Header -->
+                                <div class="h-20 bg-white border-b flex items-center px-6 gap-4">
+                                    <div class="text-xs font-bold text-gray-700">HEADER (h-20, sticky)</div>
+                                    <div class="flex-1"></div>
+                                    <div class="w-8 h-8 rounded-full bg-gray-200"></div>
+                                </div>
+                                <!-- Main Scrollable Content -->
+                                <div class="flex-1 bg-gray-50 p-6 overflow-y-auto">
+                                    <div class="space-y-4">
+                                        <div class="h-24 bg-white rounded-lg shadow-sm flex items-center justify-center text-xs font-semibold text-gray-600">
+                                            MAIN CONTENT (p-6 lg:p-8)
+                                        </div>
+                                        <div class="grid grid-cols-3 gap-4">
+                                            <div class="h-20 bg-indigo-100 rounded flex items-center justify-center text-xs">Card 1</div>
+                                            <div class="h-20 bg-purple-100 rounded flex items-center justify-center text-xs">Card 2</div>
+                                            <div class="h-20 bg-pink-100 rounded flex items-center justify-center text-xs">Card 3</div>
+                                        </div>
+                                        <div class="h-32 bg-white rounded-lg shadow-sm"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Código HTML Base -->
+                <div class="mt-8 bg-gray-900 rounded-xl p-6 overflow-x-auto">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-semibold text-gray-400 uppercase tracking-wide">Estructura HTML Base</span>
+                    </div>
+                    <pre class="text-sm text-gray-300 font-mono leading-relaxed"><code><span class="text-pink-400">&lt;div</span> <span class="text-purple-400">class=</span><span class="text-green-400">"flex h-screen"</span><span class="text-pink-400">&gt;</span>
+  
+  <span class="text-gray-500">&lt;!-- SIDEBAR --&gt;</span>
+  <span class="text-pink-400">&lt;aside</span> <span class="text-purple-400">class=</span><span class="text-green-400">"fixed inset-y-0 left-0 z-50 w-72 bg-white 
+              lg:static flex flex-col shadow-xl"</span><span class="text-pink-400">&gt;</span>
+    <span class="text-gray-500">&lt;!-- Logo Area (80px) --&gt;</span>
+    <span class="text-pink-400">&lt;div</span> <span class="text-purple-400">class=</span><span class="text-green-400">"h-20 flex items-center justify-center border-b"</span><span class="text-pink-400">&gt;</span>
+      Logo
+    <span class="text-pink-400">&lt;/div&gt;</span>
+    
+    <span class="text-gray-500">&lt;!-- Navigation (scrollable) --&gt;</span>
+    <span class="text-pink-400">&lt;nav</span> <span class="text-purple-400">class=</span><span class="text-green-400">"flex-1 px-4 py-6 space-y-1 overflow-y-auto"</span><span class="text-pink-400">&gt;</span>
+      Menu items
+    <span class="text-pink-400">&lt;/nav&gt;</span>
+    
+    <span class="text-gray-500">&lt;!-- User Profile --&gt;</span>
+    <span class="text-pink-400">&lt;div</span> <span class="text-purple-400">class=</span><span class="text-green-400">"p-4 border-t"</span><span class="text-pink-400">&gt;</span>
+      User info
+    <span class="text-pink-400">&lt;/div&gt;</span>
+  <span class="text-pink-400">&lt;/aside&gt;</span>
+  
+  <span class="text-gray-500">&lt;!-- MAIN CONTENT --&gt;</span>
+  <span class="text-pink-400">&lt;div</span> <span class="text-purple-400">class=</span><span class="text-green-400">"flex-1 flex flex-col overflow-hidden"</span><span class="text-pink-400">&gt;</span>
+    
+    <span class="text-gray-500">&lt;!-- HEADER --&gt;</span>
+    <span class="text-pink-400">&lt;header</span> <span class="text-purple-400">class=</span><span class="text-green-400">"h-20 bg-white backdrop-blur-md flex items-center 
+                justify-between px-6 lg:px-8 z-30 sticky top-0 border-b"</span><span class="text-pink-400">&gt;</span>
+      Breadcrumbs + Actions
+    <span class="text-pink-400">&lt;/header&gt;</span>
+    
+    <span class="text-gray-500">&lt;!-- MAIN --&gt;</span>
+    <span class="text-pink-400">&lt;main</span> <span class="text-purple-400">class=</span><span class="text-green-400">"flex-1 overflow-y-auto p-6 lg:p-8 bg-gray-50"</span><span class="text-pink-400">&gt;</span>
+      Contenido scrollable
+    <span class="text-pink-400">&lt;/main&gt;</span>
+    
+  <span class="text-pink-400">&lt;/div&gt;</span>
+  
+<span class="text-pink-400">&lt;/div&gt;</span></code></pre>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Navigation Footer -->
+        <div class="flex items-center justify-between pt-8 border-t border-gray-200">
+            <a href="colores.html" class="flex items-center gap-2 px-6 py-3 text-gray-600 hover:text-brand-primary transition-colors">
+                <i class="ph-bold ph-arrow-left"></i>
+                <span class="font-semibold">Paleta de Colores</span>
+            </a>
+            <a href="fundamentos.html" class="flex items-center gap-2 px-6 py-3 bg-brand-primary text-white rounded-xl font-semibold hover:bg-brand-primary-dark transition-all shadow-sm hover:shadow-md">
+                <span>Volver al Inicio</span>
+                <i class="ph-bold ph-house"></i>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-sm text-gray-600">
+                    <span class="font-semibold text-brand-dark">Design System v2.0</span> - Minimarket Pro © 2026
+                </p>
+                <div class="flex items-center gap-4">
+                    <a href="../../DESIGN_SYSTEM.md" class="text-sm text-gray-600 hover:text-brand-primary transition-colors">
+                        Documentación Completa
+                    </a>
+                    <span class="text-gray-300">|</span>
+                    <a href="#" class="text-sm text-gray-600 hover:text-brand-primary transition-colors">
+                        GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
