@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="description" content="Gestión de unidades de medida - Minimarket Pro">
+    <title>Unidades de Medida - Minimarket Pro</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="../../../assets/img/favicon.svg">
+    
+    <!-- Fuente: DM Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+    
+    <!-- Iconos: Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web@2.0.3"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['DM Sans', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            dark: '#1B2559',
+                            primary: '#4318FF',
+                            light: '#F4F7FE',
+                            gray: '#A3AED0',
+                            success: '#05CD99',
+                            warning: '#FFCE20',
+                            danger: '#EE5D50',
+                        }
+                    },
+                    boxShadow: {
+                        'card': '0px 18px 40px rgba(112, 144, 176, 0.12)',
+                        'soft': '0px 4px 12px rgba(0, 0, 0, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
+    
+    <!-- Estilos Personalizados -->
+    <link rel="stylesheet" href="../../../css/styles.css">
+</head>
+<body class="antialiased overflow-hidden">
+
+    <div class="flex h-screen w-full">
+        
+        <!-- SIDEBAR -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-white transition-transform duration-300 transform -translate-x-full lg:translate-x-0 lg:static lg:inset-0 shadow-xl lg:shadow-none flex flex-col border-r border-gray-100">
+            
+            <!-- Logo -->
+            <div class="h-20 flex items-center justify-center border-b border-gray-50 px-6">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 bg-brand-primary rounded-xl flex items-center justify-center text-white shadow-lg shadow-blue-500/30">
+                        <i class="ph-fill ph-basket text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold tracking-tight text-brand-dark leading-none">
+                            MINIMARKET <span class="text-brand-primary">PRO</span>
+                        </h1>
+                        <p class="text-[10px] text-brand-gray font-semibold uppercase tracking-wide">SaaS Multi-tenant</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navegación -->
+            <nav class="flex-1 px-4 py-6 space-y-1 overflow-y-auto custom-scrollbar" id="sidebar-nav">
+                <!-- Se carga dinámicamente desde sidebar.js -->
+            </nav>
+
+            <!-- User Profile -->
+            <div class="p-4 border-t border-gray-50">
+                <div class="flex items-center gap-3 p-3 rounded-xl bg-brand-light hover:bg-blue-50 cursor-pointer transition-colors group">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-primary to-purple-600 flex items-center justify-center text-white font-bold text-sm shadow-md">
+                        JS
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-bold text-brand-dark truncate">Juan Soto</p>
+                        <p class="text-xs text-brand-gray truncate">Administrador</p>
+                    </div>
+                    <i class="ph-bold ph-caret-right text-brand-gray group-hover:text-brand-primary transition-colors"></i>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Overlay para móvil -->
+        <div id="sidebar-overlay" class="fixed inset-0 bg-brand-dark/50 z-40 hidden lg:hidden backdrop-blur-sm"></div>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <div class="flex-1 flex flex-col h-full relative overflow-hidden">
+            
+            <!-- Header -->
+            <header class="h-20 bg-brand-light/50 backdrop-blur-md flex items-center justify-between px-6 lg:px-8 z-30 sticky top-0 border-b border-gray-100">
+                <div class="flex items-center gap-4">
+                    <button id="sidebar-toggle" class="lg:hidden p-2 text-brand-dark rounded-lg hover:bg-white transition-colors shadow-sm">
+                        <i class="ph-bold ph-list text-2xl"></i>
+                    </button>
+                    <div class="flex flex-col">
+                        <span class="text-xs text-brand-gray font-medium">Catálogo / Unidades de Medida</span>
+                        <h2 class="text-2xl font-bold text-brand-dark">Unidades de Medida</h2>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <!-- Search Bar (Hidden on small screens) -->
+                    <div class="hidden md:flex items-center bg-white rounded-full px-4 py-2.5 w-64 shadow-sm border border-gray-100">
+                        <i class="ph-bold ph-magnifying-glass text-brand-gray"></i>
+                        <input type="text" placeholder="Buscar..." class="bg-transparent border-none outline-none text-sm ml-2 w-full text-brand-dark placeholder-gray-400">
+                    </div>
+
+                    <!-- Notifications -->
+                    <button class="w-10 h-10 rounded-full flex items-center justify-center text-brand-gray hover:bg-white hover:text-brand-primary transition-colors relative shadow-sm border border-gray-100 bg-white">
+                        <i class="ph-bold ph-bell text-xl"></i>
+                        <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+                    </button>
+                    <!-- Selector Sucursal -->
+                    <div class="hidden sm:flex items-center gap-2 px-3 py-2 bg-white rounded-full cursor-pointer hover:shadow-md transition-all border border-gray-100">
+                        <i class="ph-fill ph-storefront text-brand-primary"></i>
+                        <span class="text-xs font-bold text-brand-dark">Tienda Principal</span>
+                        <i class="ph-bold ph-caret-down text-xs text-brand-gray"></i>
+                    </div>
+                    <!-- Avatar -->
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Juan" alt="Avatar" class="w-10 h-10 rounded-full border-2 border-white shadow-md cursor-pointer hover:border-brand-primary transition-colors">
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <main class="flex-1 overflow-y-auto p-6 lg:p-8 scroll-smooth custom-scrollbar">
+                
+                <!-- KPI Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                    <div class="kpi-card">
+                        <div class="kpi-icon kpi-icon-primary">
+                            <i class="ph-fill ph-ruler"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <p class="kpi-label">Total Unidades</p>
+                            <p class="kpi-value" id="totalUnits">12</p>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon kpi-icon-success">
+                            <i class="ph-fill ph-check-circle"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <p class="kpi-label">Activas</p>
+                            <p class="kpi-value" id="activeUnits">11</p>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon kpi-icon-warning">
+                            <i class="ph-fill ph-package"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <p class="kpi-label">En Productos</p>
+                            <p class="kpi-value" id="usedUnits">10</p>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon kpi-icon-info">
+                            <i class="ph-fill ph-certificate"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <p class="kpi-label">Código SUNAT</p>
+                            <p class="kpi-value" id="sunatCodes">12</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FILTROS AVANZADOS -->
+                <div class="card mb-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        
+                        <!-- Filtro 1: Tipo -->
+                        <div class="form-group">
+                            <label class="form-label">Tipo de Unidad</label>
+                            <select id="filterType" class="form-select">
+                                <option value="">Todos</option>
+                                <option value="masa">Masa</option>
+                                <option value="volumen">Volumen</option>
+                                <option value="longitud">Longitud</option>
+                                <option value="unidad">Unidad</option>
+                            </select>
+                        </div>
+
+                        <!-- Filtro 2: Estado -->
+                        <div class="form-group">
+                            <label class="form-label">Estado</label>
+                            <select id="filterStatus" class="form-select">
+                                <option value="">Todos</option>
+                                <option value="active">Activo</option>
+                                <option value="inactive">Inactivo</option>
+                            </select>
+                        </div>
+
+                        <!-- Filtro 3: Código SUNAT -->
+                        <div class="form-group">
+                            <label class="form-label">Código SUNAT</label>
+                            <input type="text" id="filterSunatCode" class="form-input" placeholder="Ej: NIU, ZZ">
+                        </div>
+
+                        <!-- Filtro 4: Productos -->
+                        <div class="form-group">
+                            <label class="form-label">Uso en Productos</label>
+                            <select id="filterProductUsage" class="form-select">
+                                <option value="">Todos</option>
+                                <option value="used">En uso</option>
+                                <option value="unused">Sin usar</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Botones de Filtro -->
+                    <div class="flex gap-2 mt-4">
+                        <button id="btnApplyFilters" class="btn btn-primary">
+                            <i class="ph-bold ph-funnel"></i>
+                            Aplicar Filtros
+                        </button>
+                        <button id="btnClearFilters" class="btn btn-secondary">
+                            <i class="ph-bold ph-x"></i>
+                            Limpiar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Toolbar de Acciones -->
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h2 class="text-xl font-semibold text-brand-dark">Lista de Unidades de Medida</h2>
+                    </div>
+                    <div class="flex gap-2">
+                        <a href="productos.html" class="btn btn-secondary flex items-center gap-2" title="Ir a Productos">
+                            <i class="ph-bold ph-package"></i>
+                            <span class="hidden md:inline">Productos</span>
+                        </a>
+                        <button id="btnExportExcel" class="btn-export-excel">
+                            <i class="ph ph-file-xls text-lg"></i>
+                            <span class="hidden sm:inline">Excel</span>
+                        </button>
+                        <button id="btnExportPDF" class="btn-export-pdf">
+                            <i class="ph ph-file-pdf text-lg"></i>
+                            <span class="hidden sm:inline">PDF</span>
+                        </button>
+                        <button id="btnNewUnit" class="btn btn-primary">
+                            <i class="ph-bold ph-plus-circle"></i>
+                            Nueva Unidad
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tabla de Unidades de Medida -->
+                <div class="card">
+                    <div class="overflow-x-auto">
+                        <table id="unitsTable" class="display w-full">
+                            <thead>
+                                <tr>
+                                    <th>Código SUNAT</th>
+                                    <th>Nombre</th>
+                                    <th>Símbolo</th>
+                                    <th>Tipo</th>
+                                    <th>Productos</th>
+                                    <th>Estado</th>
+                                    <th class="text-right">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Se llena dinámicamente -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- MODAL: Crear/Editar Unidad de Medida -->
+    <div id="unitModal" class="modal-overlay hidden">
+        <div class="modal" style="max-width: 600px;">
+            
+            <!-- Header -->
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Nueva Unidad de Medida</h3>
+                <button type="button" id="btnCloseModal" class="p-2 hover:bg-gray-100 rounded-lg transition-colors">
+                    <i class="ph-bold ph-x text-xl text-brand-gray"></i>
+                </button>
+            </div>
+
+            <!-- Body -->
+            <form id="unitForm" class="modal-body">
+                
+                <!-- Información SUNAT -->
+                <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 mb-6">
+                    <div class="flex items-start gap-3">
+                        <i class="ph-fill ph-info text-blue-500 text-xl mt-0.5"></i>
+                        <div>
+                            <p class="text-sm font-semibold text-blue-700">Códigos SUNAT</p>
+                            <p class="text-xs text-blue-600">Los códigos de unidad de medida deben coincidir con el catálogo de SUNAT para facturación electrónica.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    
+                    <!-- Código SUNAT -->
+                    <div class="form-group">
+                        <label class="form-label">Código SUNAT *</label>
+                        <input type="text" id="unitCode" class="form-input uppercase" placeholder="Ej: NIU, KGM, LTR" required maxlength="5" autocomplete="off">
+                        <span class="text-xs text-brand-gray">Código oficial de SUNAT (3-5 caracteres)</span>
+                    </div>
+
+                    <!-- Símbolo -->
+                    <div class="form-group">
+                        <label class="form-label">Símbolo/Abreviatura *</label>
+                        <input type="text" id="unitSymbol" class="form-input" placeholder="Ej: Und, Kg, Lt" required maxlength="10" autocomplete="off">
+                        <span class="text-xs text-brand-gray">Se muestra en facturas y reportes</span>
+                    </div>
+
+                </div>
+
+                <!-- Nombre Completo -->
+                <div class="form-group">
+                    <label class="form-label">Nombre Completo *</label>
+                    <input type="text" id="unitName" class="form-input" placeholder="Ej: Unidad (Bienes), Kilogramo, Litro" required autocomplete="off">
+                </div>
+
+                <!-- Descripción -->
+                <div class="form-group">
+                    <label class="form-label">Descripción</label>
+                    <textarea id="unitDescription" class="form-textarea" rows="2" placeholder="Descripción adicional de la unidad (opcional)"></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    
+                    <!-- Tipo de Unidad -->
+                    <div class="form-group">
+                        <label class="form-label">Tipo de Unidad *</label>
+                        <select id="unitType" class="form-select" required>
+                            <option value="">Seleccionar...</option>
+                            <option value="cantidad">Cantidad/Unidades</option>
+                            <option value="peso">Peso</option>
+                            <option value="volumen">Volumen/Líquidos</option>
+                            <option value="longitud">Longitud</option>
+                            <option value="area">Área</option>
+                            <option value="tiempo">Tiempo</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                    </div>
+
+                    <!-- Factor de Conversión -->
+                    <div class="form-group">
+                        <label class="form-label">Factor Base</label>
+                        <input type="number" id="unitFactor" class="form-input" min="0" step="0.0001" value="1" placeholder="1">
+                        <span class="text-xs text-brand-gray">Para conversiones (ej: 1000g = 1kg)</span>
+                    </div>
+
+                </div>
+
+                <!-- Estado Activo/Inactivo -->
+                <div class="form-group">
+                    <label class="flex items-center gap-3 cursor-pointer">
+                        <input type="checkbox" id="unitActive" class="form-checkbox" checked>
+                        <span class="text-brand-dark font-medium">Unidad activa</span>
+                    </label>
+                    <p class="text-xs text-brand-gray ml-8">Solo las unidades activas se pueden asignar a productos</p>
+                </div>
+
+            </form>
+
+            <!-- Footer -->
+            <div class="modal-footer">
+                <button type="button" id="btnCancelModal" class="btn btn-secondary">
+                    Cancelar
+                </button>
+                <button type="submit" form="unitForm" class="btn btn-primary">
+                    <i class="ph-bold ph-check-circle"></i>
+                    Guardar Unidad
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Confirmar Eliminación -->
+    <div id="deleteModal" class="modal-overlay hidden">
+        <div class="modal" style="max-width: 450px;">
+            <div class="modal-body text-center py-8">
+                <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="ph-fill ph-trash text-3xl text-red-500"></i>
+                </div>
+                <h3 class="text-xl font-bold text-brand-dark mb-2">¿Eliminar Unidad?</h3>
+                <p class="text-brand-gray mb-2" id="deleteMessage">¿Estás seguro de eliminar esta unidad de medida?</p>
+                <p class="text-sm text-brand-danger font-medium" id="deleteWarning"></p>
+            </div>
+            <div class="modal-footer justify-center">
+                <button type="button" id="btnCancelDelete" class="btn btn-secondary">
+                    Cancelar
+                </button>
+                <button type="button" id="btnConfirmDelete" class="btn bg-red-500 hover:bg-red-600 text-white">
+                    <i class="ph-bold ph-trash"></i>
+                    Sí, Eliminar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <!-- SheetJS para Excel -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+    
+    <!-- jsPDF para PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+    
+    <script src="../../../js/app.js"></script>
+    <script src="../../../js/app/sidebar.js"></script>
+    <script src="../../../js/services/api.js"></script>
+    <script src="../../../js/utils/export-manager.js"></script>
+    <script src="../../../js/sucursal/units.js"></script>
+    
+    <script>
+        // Inicializar el módulo cuando jQuery y DataTables estén listos
+        function initWhenReady() {
+            console.log('🔍 Verificando dependencias...', {
+                jQuery: typeof jQuery !== 'undefined',
+                DataTable: typeof jQuery !== 'undefined' && typeof jQuery.fn.DataTable !== 'undefined',
+                initUnitsModule: typeof window.initUnitsModule === 'function'
+            });
+            
+            if (typeof jQuery !== 'undefined' && typeof jQuery.fn.DataTable !== 'undefined') {
+                if (typeof window.initUnitsModule === 'function') {
+                    window.initUnitsModule();
+                } else {
+                    console.error('❌ window.initUnitsModule no está definido');
+                }
+            } else {
+                setTimeout(initWhenReady, 100);
+            }
+        }
+        
+        initWhenReady();
+    </script>
+
+</body>
+</html>

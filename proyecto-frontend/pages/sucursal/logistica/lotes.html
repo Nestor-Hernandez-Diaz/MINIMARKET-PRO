@@ -3,52 +3,71 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Control de Lotes | MINIMARKET PRO</title>
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="description" content="Control de Lotes y Vencimientos - Minimarket Pro">
+    <title>Control de Lotes - Minimarket Pro</title>
     
-    <!-- Tailwind CSS (CDN) -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="../../../assets/img/favicon.svg">
     
-    <!-- Phosphor Icons -->
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Fuente: DM Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
     
-    <!-- DataTables CSS -->
-    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
+    <!-- Iconos: Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web@2.0.3"></script>
     
-    <!-- Custom Styles -->
-    <link rel="stylesheet" href="../../../css/styles.css">
-    
-    <!-- Tailwind Config -->
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
+                    fontFamily: {
+                        sans: ['DM Sans', 'sans-serif'],
+                    },
                     colors: {
-                        'brand-primary': '#2563EB',
-                        'brand-secondary': '#7C3AED',
-                        'brand-dark': '#1E293B',
-                        'brand-gray': '#64748B',
-                        'brand-light': '#F1F5F9'
+                        brand: {
+                            dark: '#1B2559',
+                            primary: '#4318FF',
+                            light: '#F4F7FE',
+                            gray: '#A3AED0',
+                            success: '#05CD99',
+                            warning: '#FFCE20',
+                            danger: '#EE5D50',
+                        }
+                    },
+                    boxShadow: {
+                        'card': '0px 18px 40px rgba(112, 144, 176, 0.12)',
+                        'soft': '0px 4px 12px rgba(0, 0, 0, 0.05)',
                     }
                 }
             }
         }
     </script>
+    
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
+    
+    <!-- Sistema de Diseño -->
+    <link rel="stylesheet" href="../../../css/styles.css">
 </head>
-<body class="bg-brand-light font-sans antialiased">
+<body class="antialiased overflow-hidden">
 
-    <div class="flex h-screen overflow-hidden">
+    <div class="flex h-screen w-full">
         
         <!-- SIDEBAR -->
-        <aside id="sidebar" class="sidebar">
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-white transition-transform duration-300 transform -translate-x-full lg:translate-x-0 lg:static lg:inset-0 shadow-xl lg:shadow-none flex flex-col border-r border-gray-100">
             
             <!-- Logo -->
-            <div class="h-20 flex items-center justify-center border-b border-gray-100 px-6">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 bg-gradient-to-br from-brand-primary to-brand-secondary rounded-xl flex items-center justify-center shadow-lg">
-                        <i class="ph-fill ph-storefront text-white text-2xl"></i>
+            <div class="h-20 flex items-center justify-center border-b border-gray-50 px-6">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 bg-brand-primary rounded-xl flex items-center justify-center text-white shadow-lg shadow-blue-500/30">
+                        <i class="ph-fill ph-basket text-2xl"></i>
                     </div>
                     <div>
-                        <h1 class="text-xl font-black text-brand-dark leading-none">
+                        <h1 class="text-xl font-bold tracking-tight text-brand-dark leading-none">
                             MINIMARKET <span class="text-brand-primary">PRO</span>
                         </h1>
                         <p class="text-[10px] text-brand-gray font-semibold uppercase tracking-wide">SaaS Multi-tenant</p>
@@ -61,20 +80,19 @@
                 <!-- Se carga dinámicamente desde sidebar.js -->
             </nav>
 
-            <!-- Usuario -->
-            <div class="border-t border-gray-100 p-4">
-                <div class="flex items-center gap-3 p-3 rounded-xl hover:bg-brand-light transition-colors cursor-pointer">
-                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-primary to-purple-600 flex items-center justify-center text-white font-bold text-sm">
+            <!-- User Profile -->
+            <div class="p-4 border-t border-gray-50">
+                <div class="flex items-center gap-3 p-3 rounded-xl bg-brand-light hover:bg-blue-50 cursor-pointer transition-colors group">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-primary to-purple-600 flex items-center justify-center text-white font-bold text-sm shadow-md">
                         JS
                     </div>
                     <div class="flex-1 min-w-0">
-                        <div class="font-semibold text-brand-dark text-sm truncate">Juan Soto</div>
-                        <div class="text-xs text-brand-gray">Administrador</div>
+                        <p class="text-sm font-bold text-brand-dark truncate">Juan Soto</p>
+                        <p class="text-xs text-brand-gray truncate">Administrador</p>
                     </div>
-                    <i class="ph-bold ph-sign-out text-brand-gray text-lg"></i>
+                    <i class="ph-bold ph-caret-right text-brand-gray group-hover:text-brand-primary transition-colors"></i>
                 </div>
             </div>
-
         </aside>
 
         <!-- Overlay para móvil -->
@@ -94,113 +112,91 @@
                         <h2 class="text-2xl font-bold text-brand-dark">Gestión de Lotes y Vencimientos</h2>
                     </div>
                 </div>
-                
+
                 <div class="flex items-center gap-3">
-                    <div class="hidden md:flex items-center gap-2 text-sm text-brand-gray">
-                        <i class="ph-duotone ph-calendar-blank"></i>
-                        <span id="current-date"></span>
+                    <!-- Search Bar (Hidden on small screens) -->
+                    <div class="hidden md:flex items-center bg-white rounded-full px-4 py-2.5 w-64 shadow-sm border border-gray-100">
+                        <i class="ph-bold ph-magnifying-glass text-brand-gray"></i>
+                        <input type="text" placeholder="Buscar..." class="bg-transparent border-none outline-none text-sm ml-2 w-full text-brand-dark placeholder-gray-400">
                     </div>
+
+                    <!-- Notifications -->
+                    <button class="w-10 h-10 rounded-full flex items-center justify-center text-brand-gray hover:bg-white hover:text-brand-primary transition-colors relative shadow-sm border border-gray-100 bg-white">
+                        <i class="ph-bold ph-bell text-xl"></i>
+                        <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+                    </button>
+                    <!-- Selector Sucursal -->
+                    <div class="hidden sm:flex items-center gap-2 px-3 py-2 bg-white rounded-full cursor-pointer hover:shadow-md transition-all border border-gray-100">
+                        <i class="ph-fill ph-storefront text-brand-primary"></i>
+                        <span class="text-xs font-bold text-brand-dark">Tienda Principal</span>
+                        <i class="ph-bold ph-caret-down text-xs text-brand-gray"></i>
+                    </div>
+                    <!-- Avatar -->
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Juan" alt="Avatar" class="w-10 h-10 rounded-full border-2 border-white shadow-md cursor-pointer hover:border-brand-primary transition-colors">
                 </div>
             </header>
 
             <!-- Main Content -->
             <main class="flex-1 overflow-y-auto p-6 lg:p-8 scroll-smooth custom-scrollbar">
                 
-                <!-- Alertas de Vencimiento -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                <!-- KPI Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
                     
                     <!-- Crítico: Vencen en 7 días -->
-                    <div class="card bg-gradient-to-br from-red-50 to-white border-l-4 border-red-500 hover:shadow-xl transition-shadow cursor-pointer" id="filter-critical">
-                        <div class="flex items-center justify-between">
-                            <div>
-                                <p class="text-xs font-semibold text-red-600 uppercase tracking-wide mb-1">Crítico (≤7 días)</p>
-                                <p class="text-3xl font-bold text-red-700" id="count-critical">0</p>
-                                <p class="text-xs text-red-500 mt-1">Lotes próximos a vencer</p>
-                            </div>
-                            <div class="w-14 h-14 bg-red-500 rounded-2xl flex items-center justify-center shadow-lg">
-                                <i class="ph-fill ph-warning text-white text-3xl"></i>
-                            </div>
+                    <div class="kpi-card" id="filter-critical">
+                        <div class="kpi-icon kpi-icon-danger">
+                            <i class="ph-fill ph-warning"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <p class="kpi-label">Crítico (≤7 días)</p>
+                            <p class="kpi-value" id="count-critical">0</p>
                         </div>
                     </div>
 
                     <!-- Advertencia: Vencen en 15 días -->
-                    <div class="card bg-gradient-to-br from-yellow-50 to-white border-l-4 border-yellow-500 hover:shadow-xl transition-shadow cursor-pointer" id="filter-warning">
-                        <div class="flex items-center justify-between">
-                            <div>
-                                <p class="text-xs font-semibold text-yellow-600 uppercase tracking-wide mb-1">Advertencia (≤15 días)</p>
-                                <p class="text-3xl font-bold text-yellow-700" id="count-warning">0</p>
-                                <p class="text-xs text-yellow-500 mt-1">Lotes a revisar</p>
-                            </div>
-                            <div class="w-14 h-14 bg-yellow-500 rounded-2xl flex items-center justify-center shadow-lg">
-                                <i class="ph-fill ph-clock-countdown text-white text-3xl"></i>
-                            </div>
+                    <div class="kpi-card" id="filter-warning">
+                        <div class="kpi-icon kpi-icon-warning">
+                            <i class="ph-fill ph-clock-countdown"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <p class="kpi-label">Advertencia (≤15 días)</p>
+                            <p class="kpi-value" id="count-warning">0</p>
                         </div>
                     </div>
 
                     <!-- Precaución: Vencen en 30 días -->
-                    <div class="card bg-gradient-to-br from-blue-50 to-white border-l-4 border-blue-500 hover:shadow-xl transition-shadow cursor-pointer" id="filter-caution">
-                        <div class="flex items-center justify-between">
-                            <div>
-                                <p class="text-xs font-semibold text-blue-600 uppercase tracking-wide mb-1">Precaución (≤30 días)</p>
-                                <p class="text-3xl font-bold text-blue-700" id="count-caution">0</p>
-                                <p class="text-xs text-blue-500 mt-1">Lotes a monitorear</p>
-                            </div>
-                            <div class="w-14 h-14 bg-blue-500 rounded-2xl flex items-center justify-center shadow-lg">
-                                <i class="ph-fill ph-info text-white text-3xl"></i>
-                            </div>
+                    <div class="kpi-card" id="filter-caution">
+                        <div class="kpi-icon kpi-icon-info">
+                            <i class="ph-fill ph-info"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <p class="kpi-label">Precaución (≤30 días)</p>
+                            <p class="kpi-value" id="count-caution">0</p>
                         </div>
                     </div>
 
                 </div>
 
-                <!-- Toolbar -->
-                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
-                    <div>
-                        <h3 class="text-lg font-bold text-brand-dark">Lotes Registrados</h3>
-                        <p class="text-sm text-brand-gray">Control FEFO - First Expired, First Out</p>
-                    </div>
-                    <div class="flex gap-2">
-                        <!-- Navegación rápida -->
-                        <a href="../catalogo/productos.html" class="btn btn-secondary flex items-center gap-2" title="Ver Productos">
-                            <i class="ph-bold ph-cube"></i>
-                            <span class="hidden md:inline">Productos</span>
-                        </a>
-                        <button id="btnClearFilters" class="btn btn-secondary">
-                            <i class="ph-bold ph-x-circle"></i>
-                            <span class="hidden sm:inline">Limpiar Filtros</span>
-                        </button>
-                        <button id="btnExportExcel" class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg font-medium transition-colors flex items-center gap-2">
-                            <i class="ph ph-file-xls"></i>
-                            <span class="hidden sm:inline">Excel</span>
-                        </button>
-                        <button id="btnExportPDF" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg font-medium transition-colors flex items-center gap-2">
-                            <i class="ph ph-file-pdf"></i>
-                            <span class="hidden sm:inline">PDF</span>
-                        </button>
-                        <button id="btnNewBatch" class="btn btn-primary">
-                            <i class="ph-bold ph-plus-circle"></i>
-                            Nuevo Lote
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Filtros Rápidos -->
+                <!-- Filtros -->
                 <div class="card mb-6">
-                    <div class="flex flex-wrap gap-3">
-                        <div class="flex-1 min-w-[200px]">
-                            <label class="block text-xs font-semibold text-brand-gray mb-2">Filtrar por Producto</label>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        
+                        <div class="form-group">
+                            <label class="form-label">Producto</label>
                             <select id="filterProduct" class="form-select">
                                 <option value="">Todos los productos</option>
                             </select>
                         </div>
-                        <div class="flex-1 min-w-[200px]">
-                            <label class="block text-xs font-semibold text-brand-gray mb-2">Filtrar por Categoría</label>
+
+                        <div class="form-group">
+                            <label class="form-label">Categoría</label>
                             <select id="filterCategory" class="form-select">
                                 <option value="">Todas las categorías</option>
                             </select>
                         </div>
-                        <div class="flex-1 min-w-[200px]">
-                            <label class="block text-xs font-semibold text-brand-gray mb-2">Estado del Lote</label>
+
+                        <div class="form-group">
+                            <label class="form-label">Estado</label>
                             <select id="filterStatus" class="form-select">
                                 <option value="">Todos los estados</option>
                                 <option value="active">Activo</option>
@@ -208,6 +204,53 @@
                                 <option value="disposed">Dado de baja</option>
                             </select>
                         </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Días Restantes</label>
+                            <select id="filterDays" class="form-select">
+                                <option value="">Todos</option>
+                                <option value="7">Crítico (≤7 días)</option>
+                                <option value="15">Advertencia (≤15 días)</option>
+                                <option value="30">Precaución (≤30 días)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Botones de Filtro -->
+                    <div class="flex gap-2 mt-4">
+                        <button id="btnApplyFilters" class="btn btn-primary">
+                            <i class="ph-bold ph-funnel"></i>
+                            Aplicar Filtros
+                        </button>
+                        <button id="btnClearFilters" class="btn btn-secondary">
+                            <i class="ph-bold ph-x"></i>
+                            Limpiar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Toolbar de Acciones -->
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h2 class="text-xl font-semibold text-brand-dark">Lotes Registrados</h2>
+                    </div>
+                    <div class="flex gap-2">
+                        <a href="../catalogo/productos.html" class="btn btn-secondary flex items-center gap-2" title="Ver Productos">
+                            <i class="ph-bold ph-cube"></i>
+                            <span class="hidden md:inline">Productos</span>
+                        </a>
+                        <button id="btnExportExcel" class="btn-export-excel">
+                            <i class="ph ph-file-xls text-lg"></i>
+                            <span class="hidden sm:inline">Excel</span>
+                        </button>
+                        <button id="btnExportPDF" class="btn-export-pdf">
+                            <i class="ph ph-file-pdf text-lg"></i>
+                            <span class="hidden sm:inline">PDF</span>
+                        </button>
+                        <button id="btnNewBatch" class="btn btn-primary">
+                            <i class="ph-bold ph-plus-circle"></i>
+                            Nuevo Lote
+                        </button>
                     </div>
                 </div>
 

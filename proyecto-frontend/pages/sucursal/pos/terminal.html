@@ -3,32 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Terminal POS | Minimarket Pro</title>
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="description" content="Terminal POS - Minimarket Pro">
+    <title>Terminal POS - Minimarket Pro</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="../../../assets/img/favicon.svg">
+    
+    <!-- Fuente: DM Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+    
+    <!-- Iconos: Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web@2.0.3"></script>
     
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
+                    fontFamily: { sans: ['DM Sans', 'sans-serif'] },
                     colors: {
                         brand: {
                             dark: '#1B2559',
-                            primary: '#2563EB',
+                            primary: '#4318FF',
                             light: '#F4F7FE',
                             gray: '#A3AED0',
                             success: '#05CD99',
                             warning: '#FFCE20',
-                            danger: '#EE5D50'
+                            danger: '#EE5D50',
                         }
+                    },
+                    boxShadow: {
+                        'card': '0px 18px 40px rgba(112, 144, 176, 0.12)',
+                        'soft': '0px 4px 12px rgba(0, 0, 0, 0.05)',
                     }
                 }
             }
         }
     </script>
-    
-    <!-- Phosphor Icons -->
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
     
     <!-- jQuery -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
@@ -43,61 +58,30 @@
     <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
     
-    <!-- Estilos personalizados -->
+    <!-- Sistema de Diseño -->
     <link rel="stylesheet" href="../../../css/styles.css">
     
     <style>
-        /* POS Full Screen Layout */
-        body {
-            overflow: hidden;
-            background: #F4F7FE;
-        }
-        
-        .pos-container {
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-        
-        .pos-header {
-            height: 80px;
-            background: white;
-            border-bottom: 2px solid #E9EDF7;
-            flex-shrink: 0;
-        }
-        
-        .pos-main {
-            flex: 1;
-            display: flex;
-            overflow: hidden;
-        }
-        
-        .pos-footer {
-            height: 60px;
-            background: #1B2559;
-            flex-shrink: 0;
-        }
-        
         /* Grid de Productos */
         .products-section {
             flex: 1;
-            background: #F4F7FE;
+            background: var(--brand-light);
             overflow-y: auto;
-            padding: 1rem;
+            padding: var(--spacing-md);
         }
         
         .product-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-            gap: 0.75rem;
+            gap: var(--spacing-md);
         }
         
         .product-card {
             background: white;
-            border-radius: 12px;
-            padding: 0.75rem;
+            border-radius: var(--radius-md);
+            padding: var(--spacing-md);
             cursor: pointer;
-            transition: all 0.2s;
+            transition: all var(--transition-base);
             border: 2px solid transparent;
             height: 160px;
             display: flex;
@@ -105,22 +89,22 @@
         }
         
         .product-card:hover {
-            border-color: #2563EB;
+            border-color: var(--brand-primary);
             transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+            box-shadow: 0 4px 12px rgba(67, 24, 255, 0.15);
         }
         
         .product-card.selected {
-            border-color: #05CD99;
+            border-color: var(--brand-success);
             background: #F0FDF9;
         }
         
         .product-image {
             width: 60px;
             height: 60px;
-            margin: 0 auto 0.5rem;
-            border-radius: 8px;
-            background: #F4F7FE;
+            margin: 0 auto var(--spacing-sm);
+            border-radius: var(--radius-sm);
+            background: var(--brand-light);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -131,60 +115,60 @@
         .cart-section {
             width: 400px;
             background: white;
-            border-left: 2px solid #E9EDF7;
+            border-left: 2px solid var(--gray-200);
             display: flex;
             flex-direction: column;
         }
         
         .cart-header {
-            padding: 1rem;
-            border-bottom: 2px solid #E9EDF7;
+            padding: var(--spacing-md);
+            border-bottom: 2px solid var(--gray-200);
         }
         
         .cart-items {
             flex: 1;
             overflow-y: auto;
-            padding: 0.5rem;
+            padding: var(--spacing-sm);
         }
         
         .cart-item {
-            background: #F4F7FE;
-            border-radius: 8px;
-            padding: 0.75rem;
-            margin-bottom: 0.5rem;
+            background: var(--brand-light);
+            border-radius: var(--radius-sm);
+            padding: var(--spacing-md);
+            margin-bottom: var(--spacing-sm);
             position: relative;
         }
         
         .cart-item.selected {
             background: #FEF3C7;
-            border: 2px solid #FFCE20;
+            border: 2px solid var(--brand-warning);
         }
         
         .cart-totals {
-            padding: 1rem;
-            border-top: 2px solid #E9EDF7;
-            background: #F9FAFB;
+            padding: var(--spacing-md);
+            border-top: 2px solid var(--gray-200);
+            background: var(--gray-50);
         }
         
         /* Categorías */
         .categories-bar {
             display: flex;
-            gap: 0.5rem;
-            padding: 0.75rem;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-md);
             background: white;
-            border-radius: 12px;
-            margin-bottom: 1rem;
+            border-radius: var(--radius-md);
+            margin-bottom: var(--spacing-md);
             overflow-x: auto;
             white-space: nowrap;
         }
         
         .category-chip {
-            padding: 0.5rem 1rem;
-            border-radius: 20px;
-            background: #F4F7FE;
-            color: #1B2559;
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: var(--radius-full);
+            background: var(--brand-light);
+            color: var(--brand-dark);
             cursor: pointer;
-            transition: all 0.2s;
+            transition: all var(--transition-base);
             flex-shrink: 0;
             font-weight: 500;
             font-size: 0.875rem;
@@ -195,101 +179,8 @@
         }
         
         .category-chip.active {
-            background: #2563EB;
+            background: var(--brand-primary);
             color: white;
-        }
-        
-        /* Shortcuts Panel */
-        .shortcuts-panel {
-            display: flex;
-            gap: 0.5rem;
-            padding: 0.75rem 1rem;
-            align-items: center;
-        }
-        
-        .shortcut-btn {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.5rem 1rem;
-            background: rgba(255,255,255,0.1);
-            color: white;
-            border-radius: 6px;
-            font-size: 0.75rem;
-            font-weight: 500;
-            transition: all 0.2s;
-        }
-        
-        .shortcut-btn:hover {
-            background: rgba(255,255,255,0.2);
-        }
-        
-        .shortcut-key {
-            background: rgba(255,255,255,0.2);
-            padding: 0.125rem 0.375rem;
-            border-radius: 4px;
-            font-family: monospace;
-            font-size: 0.625rem;
-        }
-        
-        /* Scrollbar personalizado */
-        .cart-items::-webkit-scrollbar,
-        .products-section::-webkit-scrollbar {
-            width: 6px;
-        }
-        
-        .cart-items::-webkit-scrollbar-track,
-        .products-section::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        
-        .cart-items::-webkit-scrollbar-thumb,
-        .products-section::-webkit-scrollbar-thumb {
-            background: #CBD5E1;
-            border-radius: 10px;
-        }
-        
-        /* Botones de acción pequeños */
-        .btn-icon-sm {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 32px;
-            height: 32px;
-            padding: 0;
-            background: #F4F7FE;
-            border: 1px solid #E9EDF7;
-            border-radius: 6px;
-            color: #2563EB;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        
-        .btn-icon-sm:hover {
-            background: #2563EB;
-            color: white;
-            border-color: #2563EB;
-        }
-        
-        /* DataTables customización */
-        .dataTables_wrapper .dataTables_paginate .paginate_button {
-            padding: 0.25rem 0.75rem !important;
-            margin: 0 0.125rem !important;
-            border-radius: 6px !important;
-            border: 1px solid #E9EDF7 !important;
-        }
-        
-        .dataTables_wrapper .dataTables_paginate .paginate_button.current {
-            background: #2563EB !important;
-            color: white !important;
-            border-color: #2563EB !important;
-        }
-        
-        .dataTables_wrapper .dataTables_filter input,
-        .dataTables_wrapper .dataTables_length select {
-            border: 1px solid #E9EDF7 !important;
-            border-radius: 6px !important;
-            padding: 0.375rem 0.75rem !important;
         }
         
         /* Input de cantidad */
@@ -313,61 +204,120 @@
             border-radius: 20px;
             font-weight: 500;
         }
+        
+        /* POS layout específico */
+        .pos-content {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
     </style>
 </head>
-<body>
-    <div class="pos-container">
-        <!-- Header -->
-        <header class="pos-header">
-            <div class="flex items-center justify-between h-full px-6">
-                <!-- Logo y Título -->
-                <div class="flex items-center gap-4">
-                    <button id="toggleSidebar" class="p-2 hover:bg-gray-100 rounded-lg transition-colors">
-                        <i class="ph ph-list text-2xl text-brand-dark"></i>
-                    </button>
+<body class="antialiased overflow-hidden">
+
+    <div class="flex h-screen w-full">
+
+        <!-- SIDEBAR -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-white transition-transform duration-300 transform -translate-x-full lg:translate-x-0 lg:static lg:inset-0 shadow-xl lg:shadow-none flex flex-col border-r border-gray-100">
+            
+            <!-- Logo -->
+            <div class="h-20 flex items-center justify-center border-b border-gray-50 px-6">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 bg-brand-primary rounded-xl flex items-center justify-center text-white shadow-lg shadow-blue-500/30">
+                        <i class="ph-fill ph-basket text-2xl"></i>
+                    </div>
                     <div>
-                        <h1 class="text-xl font-bold text-brand-dark">Terminal POS</h1>
-                        <p class="text-sm text-brand-gray">Sucursal Principal</p>
+                        <h1 class="text-xl font-bold tracking-tight text-brand-dark leading-none">
+                            MINIMARKET <span class="text-brand-primary">PRO</span>
+                        </h1>
+                        <p class="text-[10px] text-brand-gray font-semibold uppercase tracking-wide">SaaS Multi-tenant</p>
                     </div>
-                </div>
-                
-                <!-- Búsqueda Rápida -->
-                <div class="flex-1 max-w-2xl mx-8">
-                    <div class="relative">
-                        <i class="ph ph-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-brand-gray text-lg"></i>
-                        <input 
-                            type="text" 
-                            id="searchInput"
-                            class="w-full pl-12 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:border-brand-primary focus:outline-none text-base"
-                            placeholder="Buscar por código, nombre o escanear código de barras... (F2)"
-                            autofocus
-                        >
-                        <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-brand-gray font-mono">F2</span>
-                    </div>
-                </div>
-                
-                <!-- Cliente y Acciones -->
-                <div class="flex items-center gap-4">
-                    <button id="selectCustomerBtn" class="customer-badge hover:bg-emerald-100 transition-colors cursor-pointer">
-                        <i class="ph ph-user text-lg"></i>
-                        <span id="customerName">Cliente General</span>
-                    </button>
-                    
-                    <button id="newSaleBtn" class="btn btn-secondary" title="Nueva Venta (F5)">
-                        <i class="ph ph-plus-circle"></i>
-                        Nueva
-                    </button>
                 </div>
             </div>
-        </header>
-        
-        <!-- Main Content -->
-        <main class="pos-main">
-            <!-- Sidebar (Dynamic) -->
-            <nav id="sidebar-nav" class="sidebar"></nav>
+
+            <!-- Navegación -->
+            <nav class="flex-1 px-4 py-6 space-y-1 overflow-y-auto custom-scrollbar" id="sidebar-nav">
+                <!-- Se carga dinámicamente desde sidebar.js -->
+            </nav>
+
+            <!-- User Profile -->
+            <div class="p-4 border-t border-gray-50">
+                <div class="flex items-center gap-3 p-3 rounded-xl bg-brand-light hover:bg-blue-50 cursor-pointer transition-colors group">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-primary to-purple-600 flex items-center justify-center text-white font-bold text-sm shadow-md">
+                        JS
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-bold text-brand-dark truncate">Juan Soto</p>
+                        <p class="text-xs text-brand-gray truncate">Administrador</p>
+                    </div>
+                    <i class="ph-bold ph-caret-right text-brand-gray group-hover:text-brand-primary transition-colors"></i>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Overlay para móvil -->
+        <div id="sidebar-overlay" class="fixed inset-0 bg-brand-dark/50 z-40 hidden lg:hidden backdrop-blur-sm"></div>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <div class="flex-1 flex flex-col h-full relative overflow-hidden">
+            
+            <!-- Header -->
+            <header class="h-20 bg-brand-light/50 backdrop-blur-md flex items-center justify-between px-6 lg:px-8 z-30 sticky top-0 border-b border-gray-100">
+                <div class="flex items-center gap-4">
+                    <button id="sidebar-toggle" class="lg:hidden p-2 text-brand-dark rounded-lg hover:bg-white transition-colors shadow-sm">
+                        <i class="ph-bold ph-list text-2xl"></i>
+                    </button>
+                    <div class="flex flex-col">
+                        <span class="text-xs text-brand-gray font-medium">POS / Terminal de Venta</span>
+                        <h2 class="text-2xl font-bold text-brand-dark">Terminal POS</h2>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <!-- Search Bar (Hidden on small screens) -->
+                    <div class="hidden md:flex items-center bg-white rounded-full px-4 py-2.5 w-64 shadow-sm border border-gray-100">
+                        <i class="ph-bold ph-magnifying-glass text-brand-gray"></i>
+                        <input type="text" id="searchInput" placeholder="Buscar..." class="bg-transparent border-none outline-none text-sm ml-2 w-full text-brand-dark placeholder-gray-400" autofocus>
+                    </div>
+
+                    <!-- Notifications -->
+                    <button class="w-10 h-10 rounded-full flex items-center justify-center text-brand-gray hover:bg-white hover:text-brand-primary transition-colors relative shadow-sm border border-gray-100 bg-white">
+                        <i class="ph-bold ph-bell text-xl"></i>
+                        <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+                    </button>
+                    <!-- Selector Sucursal -->
+                    <div class="hidden sm:flex items-center gap-2 px-3 py-2 bg-white rounded-full cursor-pointer hover:shadow-md transition-all border border-gray-100">
+                        <i class="ph-fill ph-storefront text-brand-primary"></i>
+                        <span class="text-xs font-bold text-brand-dark">Tienda Principal</span>
+                        <i class="ph-bold ph-caret-down text-xs text-brand-gray"></i>
+                    </div>
+                    <!-- Avatar -->
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Juan" alt="Avatar" class="w-10 h-10 rounded-full border-2 border-white shadow-md cursor-pointer hover:border-brand-primary transition-colors">
+                </div>
+            </header>
+
+            <!-- Main Content - POS Layout -->
+            <main class="flex-1 overflow-hidden flex pos-content">
             
             <!-- Productos -->
             <section class="products-section">
+                <!-- Barra de Acciones POS -->
+                <div class="bg-white rounded-xl p-4 mb-4 shadow-sm border border-gray-100">
+                    <div class="flex items-center gap-3 justify-end">
+                        <!-- Cliente -->
+                        <button id="selectCustomerBtn" class="customer-badge hover:bg-emerald-100 transition-colors cursor-pointer whitespace-nowrap">
+                            <i class="ph ph-user text-lg"></i>
+                            <span id="customerName">Cliente General</span>
+                        </button>
+                        
+                        <!-- Nueva Venta -->
+                        <button id="newSaleBtn" class="btn btn-secondary whitespace-nowrap" title="Nueva Venta (F5)">
+                            <i class="ph ph-plus-circle"></i>
+                            <span>Nueva Venta</span>
+                        </button>
+                    </div>
+                </div>
+                
                 <!-- Categorías -->
                 <div class="categories-bar" id="categoriesBar">
                     <div class="category-chip active" data-category="all">
@@ -465,67 +415,11 @@
                     </button>
                 </div>
             </aside>
-        </main>
+            </main> <!-- Fin main -->
+            
+        </div> <!-- Fin contenido principal -->
         
-        <!-- Footer con Shortcuts -->
-        <footer class="pos-footer">
-            <div class="shortcuts-panel">
-                <div class="shortcut-btn">
-                    <span class="shortcut-key">F1</span>
-                    <span>Ayuda</span>
-                </div>
-                <div class="shortcut-btn">
-                    <span class="shortcut-key">F2</span>
-                    <span>Buscar</span>
-                </div>
-                <div class="shortcut-btn">
-                    <span class="shortcut-key">F3</span>
-                    <span>Cliente</span>
-                </div>
-                <div class="shortcut-btn">
-                    <span class="shortcut-key">F4</span>
-                    <span>Descuento</span>
-                </div>
-                <div class="shortcut-btn">
-                    <span class="shortcut-key">F5</span>
-                    <span>Nueva Venta</span>
-                </div>
-                <div class="shortcut-btn">
-                    <span class="shortcut-key">F6</span>
-                    <span>Historial</span>
-                </div>
-                <div class="shortcut-btn">
-                    <span class="shortcut-key">F7</span>
-                    <span>Suspender</span>
-                </div>
-                <div class="shortcut-btn">
-                    <span class="shortcut-key">F8</span>
-                    <span>Recuperar</span>
-                </div>
-                <div class="flex-1"></div>
-                <div class="shortcut-btn">
-                    <span class="shortcut-key">F9</span>
-                    <span>Efectivo</span>
-                </div>
-                <div class="shortcut-btn">
-                    <span class="shortcut-key">F10</span>
-                    <span>Tarjeta</span>
-                </div>
-                <div class="shortcut-btn">
-                    <span class="shortcut-key">F11</span>
-                    <span>Yape</span>
-                </div>
-                <div class="shortcut-btn">
-                    <span class="shortcut-key">Ctrl+P</span>
-                    <span>Plin</span>
-                </div>
-                <div class="shortcut-btn bg-emerald-600 hover:bg-emerald-700">
-                    <span class="shortcut-key">F12</span>
-                    <span>Cobrar</span>
-                </div>
-            </div>
-        </footer>
-    </div>
+    </div> <!-- Fin contenedor principal -->
 
     <!-- Scripts -->
     <script src="../../../js/app.js"></script>

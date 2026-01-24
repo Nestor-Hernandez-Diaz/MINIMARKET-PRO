@@ -52,65 +52,29 @@
     <link rel="stylesheet" href="../../../css/styles.css">
     
     <style>
-        /* Personalización de DataTables */
-        .dataTables_wrapper {
-            padding: 0;
-        }
-        .dataTables_filter input {
-            border: 1.5px solid #E5E7EB;
-            border-radius: 0.75rem;
-            padding: 0.5rem 1rem;
-            outline: none;
-            transition: all 0.2s;
-        }
-        .dataTables_filter input:focus {
-            border-color: #4318FF;
-            box-shadow: 0 0 0 3px rgba(67, 24, 255, 0.1);
-        }
-        .dataTables_length select {
-            border: 1.5px solid #E5E7EB;
-            border-radius: 0.75rem;
-            padding: 0.5rem;
-            outline: none;
-        }
-        table.dataTable thead th {
-            background: #F9FAFB !important;
-            color: #A3AED0 !important;
-            font-weight: 700 !important;
-            text-transform: uppercase;
-            font-size: 0.75rem;
-            letter-spacing: 0.05em;
-            padding: 1rem !important;
-        }
-        table.dataTable tbody td {
-            padding: 1rem !important;
-            vertical-align: middle;
-        }
-        table.dataTable tbody tr:hover {
-            background-color: #F4F7FE !important;
-        }
-        /* Tabs */
+        /* Tabs personalizados */
         .tab-active {
-            background: #4318FF !important;
+            background: var(--brand-primary) !important;
             color: white !important;
         }
-        /* Image Preview */
+        
+        /* Image Preview personalizado para productos */
         .image-preview {
             width: 120px;
             height: 120px;
-            border: 2px dashed #E5E7EB;
-            border-radius: 0.75rem;
+            border: 2px dashed var(--gray-200);
+            border-radius: var(--radius-md);
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: all var(--transition-base);
             overflow: hidden;
             position: relative;
         }
         .image-preview:hover {
-            border-color: #4318FF;
-            background: #F4F7FE;
+            border-color: var(--brand-primary);
+            background: var(--brand-light);
         }
         .image-preview img {
             width: 100%;
@@ -127,7 +91,7 @@
     <div class="flex h-screen w-full">
 
         <!-- SIDEBAR -->
-        <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-white transition-transform duration-300 transform -translate-x-full lg:translate-x-0 lg:static shadow-xl lg:shadow-none flex flex-col border-r border-gray-100">
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-white transition-transform duration-300 transform -translate-x-full lg:translate-x-0 lg:static lg:inset-0 shadow-xl lg:shadow-none flex flex-col border-r border-gray-100">
             
             <!-- Logo -->
             <div class="h-20 flex items-center justify-center border-b border-gray-50 px-6">
@@ -185,16 +149,24 @@
                 </div>
 
                 <div class="flex items-center gap-3">
+                    <!-- Search Bar (Hidden on small screens) -->
+                    <div class="hidden md:flex items-center bg-white rounded-full px-4 py-2.5 w-64 shadow-sm border border-gray-100">
+                        <i class="ph-bold ph-magnifying-glass text-brand-gray"></i>
+                        <input type="text" placeholder="Buscar..." class="bg-transparent border-none outline-none text-sm ml-2 w-full text-brand-dark placeholder-gray-400">
+                    </div>
+
+                    <!-- Notifications -->
                     <button class="w-10 h-10 rounded-full flex items-center justify-center text-brand-gray hover:bg-white hover:text-brand-primary transition-colors relative shadow-sm border border-gray-100 bg-white">
                         <i class="ph-bold ph-bell text-xl"></i>
+                        <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
                     </button>
-
+                    <!-- Selector Sucursal -->
                     <div class="hidden sm:flex items-center gap-2 px-3 py-2 bg-white rounded-full cursor-pointer hover:shadow-md transition-all border border-gray-100">
                         <i class="ph-fill ph-storefront text-brand-primary"></i>
                         <span class="text-xs font-bold text-brand-dark">Tienda Principal</span>
                         <i class="ph-bold ph-caret-down text-xs text-brand-gray"></i>
                     </div>
-
+                    <!-- Avatar -->
                     <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Juan" alt="Avatar" class="w-10 h-10 rounded-full border-2 border-white shadow-md cursor-pointer hover:border-brand-primary transition-colors">
                 </div>
             </header>
@@ -202,14 +174,116 @@
             <!-- MAIN CONTENT -->
             <main class="flex-1 overflow-y-auto p-6 lg:p-8 scroll-smooth custom-scrollbar">
                 
-                <!-- Acciones Superiores -->
-                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+                <!-- KPI Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                    <div class="kpi-card">
+                        <div class="kpi-icon kpi-icon-primary">
+                            <i class="ph-fill ph-package"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <p class="kpi-label">Total Productos</p>
+                            <p class="kpi-value" id="totalProducts">156</p>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon kpi-icon-success">
+                            <i class="ph-fill ph-check-circle"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <p class="kpi-label">Activos</p>
+                            <p class="kpi-value" id="activeProducts">142</p>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon kpi-icon-danger">
+                            <i class="ph-fill ph-warning"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <p class="kpi-label">Stock Bajo</p>
+                            <p class="kpi-value" id="lowStockProducts">8</p>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon kpi-icon-warning">
+                            <i class="ph-fill ph-currency-circle-dollar"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <p class="kpi-label">Valor Inventario</p>
+                            <p class="kpi-value" id="inventoryValue">S/ 45K</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FILTROS AVANZADOS -->
+                <div class="card mb-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        
+                        <!-- Filtro 1: Categoría -->
+                        <div class="form-group">
+                            <label class="form-label">Categoría</label>
+                            <select id="filterCategory" class="form-select">
+                                <option value="">Todas las categorías</option>
+                                <option value="limpieza">Limpieza</option>
+                                <option value="electronica">Electrónica</option>
+                                <option value="panaderia">Panadería</option>
+                                <option value="lacteos">Lácteos</option>
+                            </select>
+                        </div>
+
+                        <!-- Filtro 2: Estado -->
+                        <div class="form-group">
+                            <label class="form-label">Estado</label>
+                            <select id="filterStatus" class="form-select">
+                                <option value="">Todos</option>
+                                <option value="active">Activo</option>
+                                <option value="inactive">Inactivo</option>
+                            </select>
+                        </div>
+
+                        <!-- Filtro 3: Stock -->
+                        <div class="form-group">
+                            <label class="form-label">Stock</label>
+                            <select id="filterStock" class="form-select">
+                                <option value="">Todos</option>
+                                <option value="low">Stock Bajo</option>
+                                <option value="normal">Stock Normal</option>
+                                <option value="high">Stock Alto</option>
+                                <option value="zero">Sin Stock</option>
+                            </select>
+                        </div>
+
+                        <!-- Filtro 4: Rango de Precio -->
+                        <div class="form-group">
+                            <label class="form-label">Rango de Precio</label>
+                            <select id="filterPriceRange" class="form-select">
+                                <option value="">Todos los precios</option>
+                                <option value="0-10">S/ 0 - S/ 10</option>
+                                <option value="10-50">S/ 10 - S/ 50</option>
+                                <option value="50-100">S/ 50 - S/ 100</option>
+                                <option value="100+">Más de S/ 100</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Botones de Filtro -->
+                    <div class="flex gap-2 mt-4">
+                        <button id="btnApplyFilters" class="btn btn-primary">
+                            <i class="ph-bold ph-funnel"></i>
+                            Aplicar Filtros
+                        </button>
+                        <button id="btnClearFilters" class="btn btn-secondary">
+                            <i class="ph-bold ph-x"></i>
+                            Limpiar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Toolbar de Acciones -->
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
                     <div>
-                        <h3 class="text-lg font-bold text-brand-dark">Lista de Productos</h3>
-                        <p class="text-sm text-brand-gray">Administra tu catálogo e inventario</p>
+                        <h2 class="text-xl font-semibold text-brand-dark">Lista de Productos</h2>
                     </div>
                     <div class="flex gap-2">
-                        <!-- Navegación rápida -->
                         <a href="categorias.html" class="btn btn-secondary flex items-center gap-2" title="Ir a Categorías">
                             <i class="ph-bold ph-folders"></i>
                             <span class="hidden md:inline">Categorías</span>
@@ -218,15 +292,15 @@
                             <i class="ph-bold ph-tag"></i>
                             <span class="hidden md:inline">Precios</span>
                         </a>
-                        <button id="btnExportExcel" class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg font-medium transition-colors flex items-center gap-2">
-                            <i class="ph ph-file-xls"></i>
+                        <button id="btnExportExcel" class="btn-export-excel">
+                            <i class="ph ph-file-xls text-lg"></i>
                             <span class="hidden sm:inline">Excel</span>
                         </button>
-                        <button id="btnExportPDF" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg font-medium transition-colors flex items-center gap-2">
-                            <i class="ph ph-file-pdf"></i>
+                        <button id="btnExportPDF" class="btn-export-pdf">
+                            <i class="ph ph-file-pdf text-lg"></i>
                             <span class="hidden sm:inline">PDF</span>
                         </button>
-                        <button id="btnNewProduct" class="btn btn-primary flex items-center gap-2">
+                        <button id="btnNewProduct" class="btn btn-primary">
                             <i class="ph-bold ph-plus-circle"></i>
                             Nuevo Producto
                         </button>
@@ -235,23 +309,25 @@
 
                 <!-- Tabla de Productos -->
                 <div class="card">
-                    <table id="productsTable" class="display" style="width:100%">
-                        <thead>
-                            <tr>
-                                <th>Producto</th>
-                                <th>Categoría</th>
-                                <th>Precio Compra</th>
-                                <th>Precio Venta</th>
-                                <th>Margen</th>
-                                <th>Stock</th>
-                                <th>Estado</th>
-                                <th>Acciones</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <!-- Los datos se cargan dinámicamente -->
-                        </tbody>
-                    </table>
+                    <div class="overflow-x-auto">
+                        <table id="productsTable" class="display w-full">
+                            <thead>
+                                <tr>
+                                    <th>Producto</th>
+                                    <th>Categoría</th>
+                                    <th>Precio Compra</th>
+                                    <th>Precio Venta</th>
+                                    <th>Margen</th>
+                                    <th>Stock</th>
+                                    <th>Estado</th>
+                                    <th class="text-right">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Los datos se cargan dinámicamente -->
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
 
             </main>

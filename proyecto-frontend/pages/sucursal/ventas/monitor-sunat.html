@@ -3,24 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Monitor SUNAT | Minimarket Pro</title>
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="description" content="Monitor SUNAT - Minimarket Pro">
+    <title>Monitor SUNAT - Minimarket Pro</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="../../../assets/img/favicon.svg">
+    
+    <!-- Fuente: DM Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
     
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
+                    fontFamily: {
+                        sans: ['DM Sans', 'sans-serif'],
+                    },
                     colors: {
                         brand: {
                             dark: '#1B2559',
-                            primary: '#2563EB',
+                            primary: '#4318FF',
                             light: '#F4F7FE',
                             gray: '#A3AED0',
                             success: '#05CD99',
                             warning: '#FFCE20',
-                            danger: '#EE5D50'
+                            danger: '#EE5D50',
                         }
+                    },
+                    boxShadow: {
+                        'card': '0px 18px 40px rgba(112, 144, 176, 0.12)',
+                        'soft': '0px 4px 12px rgba(0, 0, 0, 0.05)',
                     }
                 }
             }
@@ -28,7 +45,7 @@
     </script>
     
     <!-- Phosphor Icons -->
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web@2.0.3"></script>
     
     <!-- jQuery -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
@@ -90,8 +107,8 @@
         }
         
         .dataTables_wrapper .dataTables_filter input:focus {
-            border-color: #2563EB !important;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1) !important;
+            border-color: #4318FF !important;
+            box-shadow: 0 0 0 3px rgba(67, 24, 255, 0.1) !important;
         }
         
         table.dataTable thead th {
@@ -169,12 +186,12 @@
         }
         
         .btn-reenviar {
-            color: #2563EB;
-            background-color: #EFF6FF;
+            color: #4318FF;
+            background-color: #EDE9FE;
         }
         
         .btn-reenviar:hover {
-            background-color: #DBEAFE;
+            background-color: #DDD6FE;
         }
         
         .btn-descargar {
@@ -230,8 +247,8 @@
         
         .filter-input:focus {
             outline: none;
-            border-color: #2563EB;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            border-color: #4318FF;
+            box-shadow: 0 0 0 3px rgba(67, 24, 255, 0.1);
         }
         
         /* Comprobante tipo badges */
@@ -278,23 +295,25 @@
             <!-- Logo Area -->
             <div class="h-20 flex items-center justify-center border-b border-gray-50 px-6">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-10 h-10 bg-gradient-to-br from-brand-primary to-purple-600 rounded-xl flex items-center justify-center shadow-lg shadow-brand-primary/30">
-                        <i class="ph-bold ph-storefront text-white text-xl"></i>
+                    <div class="w-10 h-10 bg-brand-primary rounded-xl flex items-center justify-center text-white shadow-lg shadow-blue-500/30">
+                        <i class="ph-fill ph-basket text-2xl"></i>
                     </div>
                     <div>
-                        <h1 class="font-bold text-lg text-brand-dark">Minimarket Pro</h1>
-                        <p class="text-xs text-brand-gray -mt-0.5">Gestión Inteligente</p>
+                        <h1 class="text-xl font-bold tracking-tight text-brand-dark leading-none">
+                            MINIMARKET <span class="text-brand-primary">PRO</span>
+                        </h1>
+                        <p class="text-[10px] text-brand-gray font-semibold uppercase tracking-wide">SaaS Multi-tenant</p>
                     </div>
                 </div>
             </div>
 
             <!-- Navigation Menu -->
-            <nav id="sidebar-nav" class="flex-1 overflow-y-auto px-3 py-4 space-y-1">
+            <nav class="flex-1 px-4 py-6 space-y-1 overflow-y-auto custom-scrollbar" id="sidebar-nav">
                 <!-- Se carga dinámicamente desde sidebar.js -->
             </nav>
 
             <!-- User Profile -->
-            <div class="border-t border-gray-100 p-4">
+            <div class="p-4 border-t border-gray-50">
                 <div class="flex items-center gap-3 p-3 rounded-xl bg-brand-light hover:bg-blue-50 cursor-pointer transition-colors group">
                     <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-primary to-purple-600 flex items-center justify-center text-white font-bold text-sm shadow-md">
                         JS
@@ -309,131 +328,117 @@
         </aside>
 
         <!-- Overlay para móvil -->
-        <div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-40 lg:hidden hidden"></div>
+        <div id="sidebar-overlay" class="fixed inset-0 bg-brand-dark/50 z-40 hidden lg:hidden backdrop-blur-sm"></div>
 
         <!-- ══════════════════════════════════════════════════════════════════════════════ -->
         <!-- CONTENIDO PRINCIPAL -->
         <!-- ══════════════════════════════════════════════════════════════════════════════ -->
-        <main class="flex-1 flex flex-col overflow-hidden bg-brand-light">
+        <div class="flex-1 flex flex-col h-full relative overflow-hidden">
             
             <!-- Header -->
-            <header class="h-20 bg-white border-b border-gray-100 px-6 flex items-center shadow-sm">
-                <button id="sidebar-toggle" class="lg:hidden text-brand-dark hover:text-brand-primary mr-4">
-                    <i class="ph-bold ph-list text-2xl"></i>
-                </button>
-                <div class="flex items-center gap-3">
-                    <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-blue-500/30">
-                        <i class="ph-fill ph-cloud-check text-2xl"></i>
-                    </div>
-                    <div>
-                        <h1 class="text-2xl font-bold text-brand-dark">Monitor SUNAT</h1>
-                        <p class="text-sm text-brand-gray">Gestión de comprobantes electrónicos</p>
+            <header class="h-20 bg-brand-light/50 backdrop-blur-md flex items-center justify-between px-6 lg:px-8 z-30 sticky top-0 border-b border-gray-100">
+                <div class="flex items-center gap-4">
+                    <button id="sidebar-toggle" class="lg:hidden p-2 text-brand-dark rounded-lg hover:bg-white transition-colors shadow-sm">
+                        <i class="ph-bold ph-list text-2xl"></i>
+                    </button>
+                    <div class="flex flex-col">
+                        <span class="text-xs text-brand-gray font-medium">Ventas / Monitor SUNAT</span>
+                        <h2 class="text-2xl font-bold text-brand-dark">Monitor SUNAT</h2>
                     </div>
                 </div>
-                <div class="ml-auto flex gap-2">
-                    <button onclick="refreshData()" class="px-4 py-2 bg-white text-brand-dark rounded-lg shadow-sm hover:shadow-md transition-all flex items-center gap-2 border border-gray-200">
-                        <i class="ph ph-arrows-clockwise text-lg"></i>
-                        <span class="font-medium">Actualizar</span>
+
+                <div class="flex items-center gap-3">
+                    <!-- Search Bar (Hidden on small screens) -->
+                    <div class="hidden md:flex items-center bg-white rounded-full px-4 py-2.5 w-64 shadow-sm border border-gray-100">
+                        <i class="ph-bold ph-magnifying-glass text-brand-gray"></i>
+                        <input type="text" placeholder="Buscar..." class="bg-transparent border-none outline-none text-sm ml-2 w-full text-brand-dark placeholder-gray-400">
+                    </div>
+
+                    <!-- Notifications -->
+                    <button class="w-10 h-10 rounded-full flex items-center justify-center text-brand-gray hover:bg-white hover:text-brand-primary transition-colors relative shadow-sm border border-gray-100 bg-white">
+                        <i class="ph-bold ph-bell text-xl"></i>
+                        <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
                     </button>
-                    <button onclick="syncWithSUNAT()" class="px-4 py-2 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-lg shadow-lg shadow-blue-500/30 hover:shadow-xl hover:shadow-blue-500/40 transition-all flex items-center gap-2">
-                        <i class="ph-fill ph-cloud-arrow-down text-lg"></i>
-                        <span class="font-medium">Sincronizar SUNAT</span>
-                    </button>
+                    <!-- Selector Sucursal -->
+                    <div class="hidden sm:flex items-center gap-2 px-3 py-2 bg-white rounded-full cursor-pointer hover:shadow-md transition-all border border-gray-100">
+                        <i class="ph-fill ph-storefront text-brand-primary"></i>
+                        <span class="text-xs font-bold text-brand-dark">Tienda Principal</span>
+                        <i class="ph-bold ph-caret-down text-xs text-brand-gray"></i>
+                    </div>
+                    <!-- Avatar -->
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Juan" alt="Avatar" class="w-10 h-10 rounded-full border-2 border-white shadow-md cursor-pointer hover:border-brand-primary transition-colors">
                 </div>
             </header>
 
-            <!-- Contenido con scroll -->
-            <div class="flex-1 overflow-y-auto p-6">
+            <!-- Main Content -->
+            <main class="flex-1 overflow-y-auto p-6 lg:p-8 scroll-smooth custom-scrollbar">
 
             <!-- KPIs Section -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 mb-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
                 <!-- Total Comprobantes -->
                 <div class="kpi-card">
-                    <div class="flex items-center justify-between mb-3">
-                        <div class="kpi-icon bg-blue-50">
-                            <i class="ph-fill ph-receipt text-blue-500"></i>
-                        </div>
-                        <span class="text-xs font-medium text-brand-gray">HOY</span>
+                    <div class="kpi-icon kpi-icon-primary">
+                        <i class="ph-fill ph-receipt"></i>
                     </div>
-                    <div>
-                        <p class="text-2xl font-bold text-brand-dark" id="kpi-total">0</p>
-                        <p class="text-sm text-brand-gray mt-1">Total Comprobantes</p>
+                    <div class="kpi-content">
+                        <p class="kpi-label">Total Comprobantes</p>
+                        <p class="kpi-value" id="kpi-total">0</p>
                     </div>
                 </div>
 
                 <!-- Aceptados -->
                 <div class="kpi-card">
-                    <div class="flex items-center justify-between mb-3">
-                        <div class="kpi-icon bg-green-50">
-                            <i class="ph-fill ph-check-circle text-green-500"></i>
-                        </div>
-                        <span class="text-xs font-medium text-green-600">ACEPTADO</span>
+                    <div class="kpi-icon kpi-icon-success">
+                        <i class="ph-fill ph-check-circle"></i>
                     </div>
-                    <div>
-                        <p class="text-2xl font-bold text-green-600" id="kpi-aceptados">0</p>
-                        <p class="text-sm text-brand-gray mt-1">Aceptados SUNAT</p>
+                    <div class="kpi-content">
+                        <p class="kpi-label">Aceptados</p>
+                        <p class="kpi-value" id="kpi-aceptados">0</p>
                     </div>
                 </div>
 
                 <!-- Pendientes -->
                 <div class="kpi-card">
-                    <div class="flex items-center justify-between mb-3">
-                        <div class="kpi-icon bg-yellow-50">
-                            <i class="ph-fill ph-clock text-yellow-500"></i>
-                        </div>
-                        <span class="text-xs font-medium text-yellow-600">PENDIENTE</span>
+                    <div class="kpi-icon kpi-icon-warning">
+                        <i class="ph-fill ph-clock"></i>
                     </div>
-                    <div>
-                        <p class="text-2xl font-bold text-yellow-600" id="kpi-pendientes">0</p>
-                        <p class="text-sm text-brand-gray mt-1">Pendientes Envío</p>
+                    <div class="kpi-content">
+                        <p class="kpi-label">Pendientes</p>
+                        <p class="kpi-value" id="kpi-pendientes">0</p>
                     </div>
                 </div>
 
                 <!-- Rechazados -->
                 <div class="kpi-card">
-                    <div class="flex items-center justify-between mb-3">
-                        <div class="kpi-icon bg-red-50">
-                            <i class="ph-fill ph-x-circle text-red-500"></i>
-                        </div>
-                        <span class="text-xs font-medium text-red-600">RECHAZADO</span>
+                    <div class="kpi-icon kpi-icon-danger">
+                        <i class="ph-fill ph-x-circle"></i>
                     </div>
-                    <div>
-                        <p class="text-2xl font-bold text-red-600" id="kpi-rechazados">0</p>
-                        <p class="text-sm text-brand-gray mt-1">Rechazados SUNAT</p>
+                    <div class="kpi-content">
+                        <p class="kpi-label">Rechazados</p>
+                        <p class="kpi-value" id="kpi-rechazados">0</p>
                     </div>
                 </div>
 
                 <!-- Observados -->
                 <div class="kpi-card">
-                    <div class="flex items-center justify-between mb-3">
-                        <div class="kpi-icon bg-indigo-50">
-                            <i class="ph-fill ph-warning text-indigo-500"></i>
-                        </div>
-                        <span class="text-xs font-medium text-indigo-600">OBSERVADO</span>
+                    <div class="kpi-icon kpi-icon-info">
+                        <i class="ph-fill ph-warning"></i>
                     </div>
-                    <div>
-                        <p class="text-2xl font-bold text-indigo-600" id="kpi-observados">0</p>
-                        <p class="text-sm text-brand-gray mt-1">Con Observaciones</p>
+                    <div class="kpi-content">
+                        <p class="kpi-label">Observados</p>
+                        <p class="kpi-value" id="kpi-observados">0</p>
                     </div>
                 </div>
             </div>
 
-            <!-- Filtros Avanzados -->
-            <div class="filter-section">
-                <div class="flex items-center justify-between mb-4">
-                    <h3 class="text-lg font-semibold text-brand-dark flex items-center gap-2">
-                        <i class="ph ph-funnel text-xl"></i>
-                        Filtros Avanzados
-                    </h3>
-                    <button onclick="clearFilters()" class="text-sm text-brand-primary hover:text-brand-dark transition-colors flex items-center gap-1">
-                        <i class="ph ph-x"></i>
-                        Limpiar filtros
-                    </button>
-                </div>
-                <div class="filter-group">
-                    <div>
-                        <label class="block text-sm font-medium text-brand-dark mb-2">Tipo de Comprobante</label>
-                        <select id="filter-tipo" class="filter-input">
+            <!-- FILTROS AVANZADOS -->
+            <div class="card mb-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    
+                    <!-- Filtro 1: Tipo de Comprobante -->
+                    <div class="form-group">
+                        <label class="form-label">Tipo de Comprobante</label>
+                        <select id="filterTipo" class="form-select">
                             <option value="">Todos</option>
                             <option value="01">Factura</option>
                             <option value="03">Boleta</option>
@@ -441,9 +446,11 @@
                             <option value="08">Nota de Débito</option>
                         </select>
                     </div>
-                    <div>
-                        <label class="block text-sm font-medium text-brand-dark mb-2">Estado SUNAT</label>
-                        <select id="filter-estado" class="filter-input">
+
+                    <!-- Filtro 2: Estado SUNAT -->
+                    <div class="form-group">
+                        <label class="form-label">Estado SUNAT</label>
+                        <select id="filterEstado" class="form-select">
                             <option value="">Todos</option>
                             <option value="aceptado">Aceptado</option>
                             <option value="pendiente">Pendiente</option>
@@ -452,46 +459,56 @@
                             <option value="anulado">Anulado</option>
                         </select>
                     </div>
-                    <div>
-                        <label class="block text-sm font-medium text-brand-dark mb-2">Fecha Desde</label>
-                        <input type="date" id="filter-fecha-desde" class="filter-input">
+
+                    <!-- Filtro 3: Fecha Desde -->
+                    <div class="form-group">
+                        <label class="form-label">Fecha Desde</label>
+                        <input type="date" id="filterFechaDesde" class="form-input">
                     </div>
-                    <div>
-                        <label class="block text-sm font-medium text-brand-dark mb-2">Fecha Hasta</label>
-                        <input type="date" id="filter-fecha-hasta" class="filter-input">
+
+                    <!-- Filtro 4: Fecha Hasta -->
+                    <div class="form-group">
+                        <label class="form-label">Fecha Hasta</label>
+                        <input type="date" id="filterFechaHasta" class="form-input">
                     </div>
-                    <div>
-                        <label class="block text-sm font-medium text-brand-dark mb-2">Buscar</label>
-                        <input type="text" id="filter-search" placeholder="Serie, número, cliente..." class="filter-input">
-                    </div>
-                    <div class="flex items-end">
-                        <button onclick="applyFilters()" class="w-full px-4 py-2.5 bg-brand-primary text-white rounded-lg hover:bg-blue-600 transition-colors font-medium flex items-center justify-center gap-2">
-                            <i class="ph ph-magnifying-glass"></i>
-                            Aplicar Filtros
-                        </button>
-                    </div>
+                </div>
+
+                <!-- Botones de Filtro -->
+                <div class="flex gap-2 mt-4">
+                    <button id="btnApplyFilters" class="btn btn-primary">
+                        <i class="ph-bold ph-funnel"></i>
+                        Aplicar Filtros
+                    </button>
+                    <button id="btnClearFilters" class="btn btn-secondary">
+                        <i class="ph-bold ph-x"></i>
+                        Limpiar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Toolbar de Acciones -->
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+                <div>
+                    <h2 class="text-xl font-semibold text-brand-dark">Comprobantes Electrónicos</h2>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="syncWithSUNAT()" class="btn btn-primary">
+                        <i class="ph-fill ph-cloud-arrow-down"></i>
+                        Sincronizar SUNAT
+                    </button>
+                    <button id="btnExportExcel" class="btn-export-excel">
+                        <i class="ph ph-file-xls text-lg"></i>
+                        <span class="hidden sm:inline">Excel</span>
+                    </button>
+                    <button id="btnExportPDF" class="btn-export-pdf">
+                        <i class="ph ph-file-pdf text-lg"></i>
+                        <span class="hidden sm:inline">PDF</span>
+                    </button>
                 </div>
             </div>
 
             <!-- Tabla de Comprobantes -->
-            <div class="bg-white rounded-2xl shadow-sm p-6">
-                <div class="flex items-center justify-between mb-6">
-                    <h2 class="text-xl font-semibold text-brand-dark flex items-center gap-2">
-                        <i class="ph-fill ph-list-checks text-brand-primary"></i>
-                        Comprobantes Electrónicos
-                    </h2>
-                    <div class="flex gap-2">
-                        <button onclick="exportToExcel()" class="px-4 py-2 bg-green-50 text-green-600 rounded-lg hover:bg-green-100 transition-colors flex items-center gap-2 font-medium">
-                            <i class="ph-fill ph-file-xls text-lg"></i>
-                            Excel
-                        </button>
-                        <button onclick="exportToPDF()" class="px-4 py-2 bg-red-50 text-red-600 rounded-lg hover:bg-red-100 transition-colors flex items-center gap-2 font-medium">
-                            <i class="ph-fill ph-file-pdf text-lg"></i>
-                            PDF
-                        </button>
-                    </div>
-                </div>
-                
+            <div class="card">
                 <div class="overflow-x-auto">
                     <table id="comprobantes-table" class="display nowrap" style="width:100%">
                         <thead>
@@ -514,9 +531,9 @@
                 </div>
             </div>
             
-            </div> <!-- Fin contenido con scroll -->
+            </main> <!-- Fin main -->
             
-        </main> <!-- Fin main -->
+        </div> <!-- Fin contenido principal -->
         
     </div> <!-- Fin contenedor principal -->
 

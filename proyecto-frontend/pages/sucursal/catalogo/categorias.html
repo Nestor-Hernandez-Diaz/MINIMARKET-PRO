@@ -51,12 +51,12 @@
     <!-- Estilos Personalizados -->
     <link rel="stylesheet" href="../../../css/styles.css">
 </head>
-<body class="antialiased bg-brand-light">
+<body class="antialiased overflow-hidden">
 
     <div class="flex h-screen w-full">
         
         <!-- SIDEBAR -->
-        <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-white transition-transform duration-300 transform -translate-x-full lg:translate-x-0 lg:static shadow-xl lg:shadow-none flex flex-col border-r border-gray-100">
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-white transition-transform duration-300 transform -translate-x-full lg:translate-x-0 lg:static lg:inset-0 shadow-xl lg:shadow-none flex flex-col border-r border-gray-100">
             
             <!-- Logo -->
             <div class="h-20 flex items-center justify-center border-b border-gray-50 px-6">
@@ -78,20 +78,19 @@
                 <!-- Se carga dinámicamente desde sidebar.js -->
             </nav>
 
-            <!-- Usuario -->
-            <div class="border-t border-gray-100 p-4">
-                <div class="flex items-center gap-3 p-3 rounded-xl hover:bg-brand-light transition-colors cursor-pointer">
-                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-primary to-purple-600 flex items-center justify-center text-white font-bold text-sm">
+            <!-- User Profile -->
+            <div class="p-4 border-t border-gray-50">
+                <div class="flex items-center gap-3 p-3 rounded-xl bg-brand-light hover:bg-blue-50 cursor-pointer transition-colors group">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-primary to-purple-600 flex items-center justify-center text-white font-bold text-sm shadow-md">
                         JS
                     </div>
                     <div class="flex-1 min-w-0">
-                        <div class="font-semibold text-brand-dark text-sm truncate">Juan Soto</div>
-                        <div class="text-xs text-brand-gray">Administrador</div>
+                        <p class="text-sm font-bold text-brand-dark truncate">Juan Soto</p>
+                        <p class="text-xs text-brand-gray truncate">Administrador</p>
                     </div>
-                    <i class="ph-bold ph-sign-out text-brand-gray text-lg"></i>
+                    <i class="ph-bold ph-caret-right text-brand-gray group-hover:text-brand-primary transition-colors"></i>
                 </div>
             </div>
-
         </aside>
 
         <!-- Overlay para móvil -->
@@ -111,30 +110,137 @@
                         <h2 class="text-2xl font-bold text-brand-dark">Gestión de Categorías</h2>
                     </div>
                 </div>
-                
+
                 <div class="flex items-center gap-3">
-                    <div class="hidden md:flex items-center gap-2 text-sm text-brand-gray">
-                        <i class="ph-duotone ph-calendar-blank"></i>
-                        <span id="current-date"></span>
+                    <!-- Search Bar (Hidden on small screens) -->
+                    <div class="hidden md:flex items-center bg-white rounded-full px-4 py-2.5 w-64 shadow-sm border border-gray-100">
+                        <i class="ph-bold ph-magnifying-glass text-brand-gray"></i>
+                        <input type="text" placeholder="Buscar..." class="bg-transparent border-none outline-none text-sm ml-2 w-full text-brand-dark placeholder-gray-400">
                     </div>
+
+                    <!-- Notifications -->
+                    <button class="w-10 h-10 rounded-full flex items-center justify-center text-brand-gray hover:bg-white hover:text-brand-primary transition-colors relative shadow-sm border border-gray-100 bg-white">
+                        <i class="ph-bold ph-bell text-xl"></i>
+                        <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+                    </button>
+                    <!-- Selector Sucursal -->
+                    <div class="hidden sm:flex items-center gap-2 px-3 py-2 bg-white rounded-full cursor-pointer hover:shadow-md transition-all border border-gray-100">
+                        <i class="ph-fill ph-storefront text-brand-primary"></i>
+                        <span class="text-xs font-bold text-brand-dark">Tienda Principal</span>
+                        <i class="ph-bold ph-caret-down text-xs text-brand-gray"></i>
+                    </div>
+                    <!-- Avatar -->
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Juan" alt="Avatar" class="w-10 h-10 rounded-full border-2 border-white shadow-md cursor-pointer hover:border-brand-primary transition-colors">
                 </div>
             </header>
 
             <!-- Main Content -->
             <main class="flex-1 overflow-y-auto p-6 lg:p-8 scroll-smooth custom-scrollbar">
                 
-                <!-- Toolbar -->
+                <!-- KPI Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                    <div class="kpi-card">
+                        <div class="kpi-icon kpi-icon-primary">
+                            <i class="ph-fill ph-folders"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <p class="kpi-label">Total Categorías</p>
+                            <p class="kpi-value" id="totalCategories">8</p>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon kpi-icon-success">
+                            <i class="ph-fill ph-check-circle"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <p class="kpi-label">Activas</p>
+                            <p class="kpi-value" id="activeCategories">7</p>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon kpi-icon-warning">
+                            <i class="ph-fill ph-package"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <p class="kpi-label">Productos</p>
+                            <p class="kpi-value" id="totalProducts">156</p>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon kpi-icon-info">
+                            <i class="ph-fill ph-chart-pie-slice"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <p class="kpi-label">Prom. Productos</p>
+                            <p class="kpi-value" id="avgProducts">22</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FILTROS AVANZADOS -->
+                <div class="card mb-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        
+                        <!-- Filtro 1: Estado -->
+                        <div class="form-group">
+                            <label class="form-label">Estado</label>
+                            <select id="filterStatus" class="form-select">
+                                <option value="">Todos</option>
+                                <option value="active">Activo</option>
+                                <option value="inactive">Inactivo</option>
+                            </select>
+                        </div>
+
+                        <!-- Filtro 2: Productos -->
+                        <div class="form-group">
+                            <label class="form-label">Cantidad de Productos</label>
+                            <select id="filterProductCount" class="form-select">
+                                <option value="">Todos</option>
+                                <option value="0">Sin productos</option>
+                                <option value="1-10">1 a 10 productos</option>
+                                <option value="11-50">11 a 50 productos</option>
+                                <option value="50+">Más de 50 productos</option>
+                            </select>
+                        </div>
+
+                        <!-- Filtro 3: Fecha Desde -->
+                        <div class="form-group">
+                            <label class="form-label">Creada Desde</label>
+                            <input type="date" id="filterDateFrom" class="form-input">
+                        </div>
+
+                        <!-- Filtro 4: Fecha Hasta -->
+                        <div class="form-group">
+                            <label class="form-label">Creada Hasta</label>
+                            <input type="date" id="filterDateTo" class="form-input">
+                        </div>
+                    </div>
+
+                    <!-- Botones de Filtro -->
+                    <div class="flex gap-2 mt-4">
+                        <button id="btnApplyFilters" class="btn btn-primary">
+                            <i class="ph-bold ph-funnel"></i>
+                            Aplicar Filtros
+                        </button>
+                        <button id="btnClearFilters" class="btn btn-secondary">
+                            <i class="ph-bold ph-x"></i>
+                            Limpiar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Toolbar de Acciones -->
                 <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
                     <div>
-                        <p class="text-brand-gray">Organiza tu catálogo en categorías para facilitar la búsqueda</p>
+                        <h2 class="text-xl font-semibold text-brand-dark">Lista de Categorías</h2>
                     </div>
                     <div class="flex gap-2">
-                        <button id="btnExportExcel" class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg font-medium transition-colors flex items-center gap-2">
-                            <i class="ph ph-file-xls"></i>
+                        <button id="btnExportExcel" class="btn-export-excel">
+                            <i class="ph ph-file-xls text-lg"></i>
                             <span class="hidden sm:inline">Excel</span>
                         </button>
-                        <button id="btnExportPDF" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg font-medium transition-colors flex items-center gap-2">
-                            <i class="ph ph-file-pdf"></i>
+                        <button id="btnExportPDF" class="btn-export-pdf">
+                            <i class="ph ph-file-pdf text-lg"></i>
                             <span class="hidden sm:inline">PDF</span>
                         </button>
                         <button id="btnNewCategory" class="btn btn-primary">
@@ -218,7 +324,7 @@
                 <div class="form-group">
                     <label class="form-label">Imagen de la Categoría</label>
                     <input type="file" id="categoryImage" accept="image/*" class="hidden">
-                    <div id="imagePreview" class="image-upload-area cursor-pointer">
+                    <div id="imagePreview" class="image-upload-area cursor-pointer" onclick="document.getElementById('categoryImage').click();">
                         <i class="ph-duotone ph-image text-6xl text-brand-gray/30"></i>
                         <p class="text-sm text-brand-gray">Arrastra una imagen o haz clic para seleccionar</p>
                         <p class="text-xs text-brand-gray/70 mt-1">PNG, JPG o WEBP (máx. 2MB)</p>

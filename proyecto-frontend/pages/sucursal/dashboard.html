@@ -155,61 +155,49 @@
             <main class="flex-1 overflow-y-auto p-6 lg:p-8 scroll-smooth custom-scrollbar">
                 
                 <!-- KPIs (Estadísticas) -->
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
                     
                     <!-- Card: Ventas Hoy -->
-                    <div class="card flex items-center gap-4">
-                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-brand-primary flex items-center justify-center shadow-lg shadow-blue-500/30">
-                            <i class="ph-fill ph-chart-bar text-2xl text-white"></i>
+                    <div class="kpi-card">
+                        <div class="kpi-icon kpi-icon-primary">
+                            <i class="ph-fill ph-chart-bar"></i>
                         </div>
-                        <div>
-                            <p class="text-sm text-brand-gray font-medium">Ventas Hoy</p>
-                            <h3 class="text-2xl font-bold text-brand-dark">S/ 1,240.50</h3>
-                            <p class="text-xs text-brand-success flex items-center gap-1 font-bold mt-0.5">
-                                <i class="ph-bold ph-trend-up"></i> +12.5%
-                            </p>
+                        <div class="kpi-content">
+                            <p class="kpi-label">Ventas Hoy</p>
+                            <p class="kpi-value">S/ 1,240.50</p>
                         </div>
                     </div>
 
                     <!-- Card: Comprobantes SUNAT -->
-                    <div class="card flex items-center gap-4">
-                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-green-500 to-brand-success flex items-center justify-center shadow-lg shadow-green-500/30">
-                            <i class="ph-fill ph-file-text text-2xl text-white"></i>
+                    <div class="kpi-card">
+                        <div class="kpi-icon kpi-icon-success">
+                            <i class="ph-fill ph-file-text"></i>
                         </div>
-                        <div>
-                            <p class="text-sm text-brand-gray font-medium">Docs SUNAT</p>
-                            <h3 class="text-2xl font-bold text-brand-dark">45</h3>
-                            <span class="badge badge-success text-[10px] mt-1">
-                                <i class="ph-fill ph-check-circle"></i> Aceptados
-                            </span>
+                        <div class="kpi-content">
+                            <p class="kpi-label">Docs SUNAT</p>
+                            <p class="kpi-value">45</p>
                         </div>
                     </div>
 
                     <!-- Card: Stock Bajo -->
-                    <div class="card flex items-center gap-4">
-                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-400 to-brand-warning flex items-center justify-center shadow-lg shadow-orange-500/30">
-                            <i class="ph-fill ph-warning text-2xl text-white"></i>
+                    <div class="kpi-card">
+                        <div class="kpi-icon kpi-icon-warning">
+                            <i class="ph-fill ph-warning"></i>
                         </div>
-                        <div>
-                            <p class="text-sm text-brand-gray font-medium">Stock Bajo</p>
-                            <h3 class="text-2xl font-bold text-brand-dark">12 Items</h3>
-                            <span class="badge badge-warning text-[10px] mt-1">
-                                <i class="ph-bold ph-arrow-right"></i> Reponer
-                            </span>
+                        <div class="kpi-content">
+                            <p class="kpi-label">Stock Bajo</p>
+                            <p class="kpi-value">12</p>
                         </div>
                     </div>
 
                     <!-- Card: Caja -->
-                    <div class="card flex items-center gap-4">
-                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center shadow-lg shadow-purple-500/30">
-                            <i class="ph-fill ph-wallet text-2xl text-white"></i>
+                    <div class="kpi-card">
+                        <div class="kpi-icon kpi-icon-info">
+                            <i class="ph-fill ph-wallet"></i>
                         </div>
-                        <div>
-                            <p class="text-sm text-brand-gray font-medium">Caja Actual</p>
-                            <h3 class="text-2xl font-bold text-brand-dark">S/ 540.00</h3>
-                            <span class="badge badge-success text-[10px] mt-1">
-                                <i class="ph-fill ph-check-circle"></i> ABIERTA
-                            </span>
+                        <div class="kpi-content">
+                            <p class="kpi-label">Caja Actual</p>
+                            <p class="kpi-value">S/ 540.00</p>
                         </div>
                     </div>
                 </div>
